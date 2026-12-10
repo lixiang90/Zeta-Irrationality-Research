@@ -2,33 +2,33 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 32 · 更新 2026-11-25 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 34 · 更新 2026-12-11 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
-最终目标：取得至少一项明确指定ζ/L特殊值的新无理性或有理线性无关结论，付清同对象完整证明与独立复核。
+最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round291_specified_zeta7_review`；轮次 291；状态 `completed`；主路线 `pure_shifted_mellin`。
-- 入口：[research/zeta7_opportunities_round291.md](../research/zeta7_opportunities_round291.md)。
-- 本阶段交付：完成指定 ζ(7) 的全路线比较；给出最优有理根与显式平方各自的实际误差和分母判据，推导全带的八层精确算术。
-- 首问题：能否控制 2n<p<4n 中 T_(n,p) 三阶整除的加权占比，或沿无界子列使完整显式分母的线性指数低于 C*？
-- 通过：已给每阶纯线性正误差、有理根大起点等参数排除、显式平方的准确实率、全带完整局部深度及跨奇权最高层判据。
-- 停止：本轮按任务书正式复盘。两种逼近均缺成功无界子列。单独延长有限扫描或优化实处常数不足以支付尚缺的算术成本。
-- 持久窗口 `zeta7_fixed_n_shift_291`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round292_odd_cube_gram`；轮次 292；状态 `completed`；主路线 `odd_cube_pure_gram`。
+- 入口：[research/odd_cube_round292.md](../research/odd_cube_round292.md)。
+- 本阶段交付：构造对全部有理多项式适用的单奇权正积分，证明满秩张量实率，结算权七全部逐坐标共同端点次数。
+- 首问题：能否用 U10 在权七找到含混合单项式的整多项式 F_D，使一段素数上的真实高层秩下降，并在同一基上取得充分的全素数净收益？
+- 通过：U1–U4 无条件给每权纯性与正性。U5 给准确实率。F1–F4 与有限有理证书完成 U8 的全序列排除。
+- 停止：一轮到期。权七满张量的全部共同端点次数被 U8 排除；保留任意多项式的正泛函，重开需改变实际矩阵算术或真实实率。
+- 持久窗口 `odd_cube_complement_292`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 291；最近正式复盘 291；其后 0 轮。
-- 连续未改善可行性 3 轮；现在须复盘：否。
-- 正式复盘已处理至第291轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
-- 默认复盘 295；最迟 299；两轮核心停滞提前。
+- 完成研究轮 292；最近正式复盘 292；其后 0 轮。
+- 连续未改善可行性 4 轮；现在须复盘：否。
+- 正式复盘已处理至第292轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
+- 默认复盘 296；最迟 300；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 对 n=3d、2n<p<4n 的 P14，研究 p³|T_(n,p) 的逐阶 log p 加权占比。若全序列上极限≤1−C*/12（7.5613641…%），即可排除显式平方的严格指数。也可用 P12 的权无关标量统一控制最高层。
-2. 正向需证明同一显式分母的下极限指数小于 11.09263630…（精确值 C*），包括全部较小素数。最优根需另查 q_out，等斜率的22个块仍以 d* 的 log1024 判据单算。
-3. 备选相邻 Mellin 行须在同一无界子列证明 ζ(7) 系数和实际余项非零，再付本原费用。一般正平方格可凭全模数高度受控的短解重开。
+1. 在 U10 中为常数项1、含混合单项式的 F_D 证明一段正对数权的素数带真实降秩。单项式乘积的同步次数只给分块，仍需证明块失秩。
+2. 对通过首项的同一 F_D 核全部素数的本原乘子及真实 Gram 行列式的实率。只调七个伸缩的一个系数，在权七无端点族至多消去六段单位长度中的一段。
+3. 保留第291轮 P14 的深层约分、实际既约分母作为独立权七备选；见该轮决策和原证明。
 
 ## 全路线状态
 
@@ -55,14 +55,14 @@
 | χ−8 双余类 Markov 逼近的完整分母 | `closed_implementation` | 实际c_s恒奇。扣除全部二处及已证奇素数内容后，完整剩余分母的对数二次率仍为11log2，目标尺度的线性上界未付。 |
 | 全奇权对角Padé正平方的实际分母 | `parked` | 权七至X的可能例外至多O((log X)²)。旧指定射线已排除，真实判别式的奇导子按幂增长。仅以奇素数带控制所有剩余阶数仍缺原Z_d的带内公因数。 |
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
+| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 任意多项式的单值投影及正性已付。权七逐坐标共同端点族的净下率至少10.61326…，混合多项式未取得真实低费矩阵。 |
 
 ## 恢复所需证据
 
-- [research/zeta7_opportunities_round291.md](../research/zeta7_opportunities_round291.md)
-- [research/zeta7_shift_window_round291.md](../research/zeta7_shift_window_round291.md)
-- [research/zeta7_shift_christoffel_round291.md](../research/zeta7_shift_christoffel_round291.md)
-- [research/zeta7_shift_primitive_round291.md](../research/zeta7_shift_primitive_round291.md)
-- [research/zeta7_route_audit_round291.md](../research/zeta7_route_audit_round291.md)
+- [research/odd_cube_round292.md](../research/odd_cube_round292.md)
+- [research/odd_cube_projection_round292.md](../research/odd_cube_projection_round292.md)
+- [research/odd_cube_frobenius_round292.md](../research/odd_cube_frobenius_round292.md)
+- [research/verify_odd_cube_projection_round292.py](../research/verify_odd_cube_projection_round292.py)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。

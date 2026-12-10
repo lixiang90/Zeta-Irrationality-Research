@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "revision": 32,
-  "updated_at": "2026-11-25",
+  "revision": 34,
+  "updated_at": "2026-12-11",
   "goal": {
     "id": "specified_zeta_l_irrationality",
     "status": "active",
     "achieved": false,
     "charter": "docs/RESEARCH_GOAL.md",
-    "objective": "取得至少一项明确指定ζ/L特殊值的新无理性或有理线性无关结论，付清同对象完整证明与独立复核。",
+    "objective": "优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。",
     "success_criteria": [
       "明确数值、完整量词及真实目标投影",
       "同对象完整算术费用与实际非零/函数秩",
@@ -22,45 +22,45 @@
     ]
   },
   "review": {
-    "last_completed_round": 291,
-    "last_global_review_round": 291,
+    "last_completed_round": 292,
+    "last_global_review_round": 292,
     "default_interval": 4,
     "maximum_interval": 8,
-    "rounds_without_feasibility_progress": 3,
+    "rounds_without_feasibility_progress": 4,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
-    "evidence": "research/zeta7_opportunities_round291.md"
+    "evidence": "research/odd_cube_round292.md"
   },
   "current_task": {
-    "id": "round291_specified_zeta7_review",
-    "round": 291,
+    "id": "round292_odd_cube_gram",
+    "round": 292,
     "status": "completed",
-    "route_id": "pure_shifted_mellin",
-    "window_id": "zeta7_fixed_n_shift_291",
-    "entry": "research/zeta7_opportunities_round291.md",
-    "deliverable": "完成指定 ζ(7) 的全路线比较；给出最优有理根与显式平方各自的实际误差和分母判据，推导全带的八层精确算术。",
-    "next_decisive_question": "能否控制 2n<p<4n 中 T_(n,p) 三阶整除的加权占比，或沿无界子列使完整显式分母的线性指数低于 C*？",
-    "pass_condition": "已给每阶纯线性正误差、有理根大起点等参数排除、显式平方的准确实率、全带完整局部深度及跨奇权最高层判据。",
-    "stop_condition": "本轮按任务书正式复盘。两种逼近均缺成功无界子列。单独延长有限扫描或优化实处常数不足以支付尚缺的算术成本。",
+    "route_id": "odd_cube_pure_gram",
+    "window_id": "odd_cube_complement_292",
+    "entry": "research/odd_cube_round292.md",
+    "deliverable": "构造对全部有理多项式适用的单奇权正积分，证明满秩张量实率，结算权七全部逐坐标共同端点次数。",
+    "next_decisive_question": "能否用 U10 在权七找到含混合单项式的整多项式 F_D，使一段素数上的真实高层秩下降，并在同一基上取得充分的全素数净收益？",
+    "pass_condition": "U1–U4 无条件给每权纯性与正性。U5 给准确实率。F1–F4 与有限有理证书完成 U8 的全序列排除。",
+    "stop_condition": "一轮到期。权七满张量的全部共同端点次数被 U8 排除；保留任意多项式的正泛函，重开需改变实际矩阵算术或真实实率。",
     "must_read": [
-      "research/zeta7_opportunities_round291.md",
-      "research/zeta7_shift_window_round291.md",
-      "research/zeta7_shift_christoffel_round291.md",
-      "research/zeta7_shift_primitive_round291.md",
-      "research/zeta7_route_audit_round291.md"
+      "research/odd_cube_round292.md",
+      "research/odd_cube_projection_round292.md",
+      "research/odd_cube_frobenius_round292.md",
+      "research/verify_odd_cube_projection_round292.py"
     ],
     "expected_outputs": [
-      "research/zeta7_opportunities_round291.md",
-      "research/zeta7_shift_window_round291.md",
-      "research/zeta7_shift_christoffel_round291.md",
-      "research/zeta7_shift_primitive_round291.md",
-      "research/zeta7_route_audit_round291.md",
-      "research/verify_zeta7_shift_window_round291.py",
-      "research/zeta7_shift_rank_charter_round291.md"
+      "research/odd_cube_round292.md",
+      "research/odd_cube_projection_round292.md",
+      "research/odd_cube_frobenius_round292.md",
+      "research/verify_odd_cube_projection_round292.py",
+      "research/odd_cube_arithmetic_round292.md",
+      "research/odd_cube_real_round292.md",
+      "research/odd_cube_audit_round292.md",
+      "research/odd_cube_charter_round292.md"
     ],
     "next_actions": [
-      "对 n=3d、2n<p<4n 的 P14，研究 p³|T_(n,p) 的逐阶 log p 加权占比。若全序列上极限≤1−C*/12（7.5613641…%），即可排除显式平方的严格指数。也可用 P12 的权无关标量统一控制最高层。",
-      "正向需证明同一显式分母的下极限指数小于 11.09263630…（精确值 C*），包括全部较小素数。最优根需另查 q_out，等斜率的22个块仍以 d* 的 log1024 判据单算。",
-      "备选相邻 Mellin 行须在同一无界子列证明 ζ(7) 系数和实际余项非零，再付本原费用。一般正平方格可凭全模数高度受控的短解重开。"
+      "在 U10 中为常数项1、含混合单项式的 F_D 证明一段正对数权的素数带真实降秩。单项式乘积的同步次数只给分块，仍需证明块失秩。",
+      "对通过首项的同一 F_D 核全部素数的本原乘子及真实 Gram 行列式的实率。只调七个伸缩的一个系数，在权七无端点族至多消去六段单位长度中的一段。",
+      "保留第291轮 P14 的深层约分、实际既约分母作为独立权七备选；见该轮决策和原证明。"
     ]
   },
   "routes": [
@@ -486,6 +486,25 @@
       ],
       "gap": "显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。",
       "reopen_condition": "对 P14 的模 p² 或 p³ 事件给出跨素数的无界权重或深层约分，或取得同一显式分母的严格净预算。对最优根需 P9 外部部分的无界控制；旧等斜率可由原22个块或实际完整 d* 重开。"
+    },
+    {
+      "id": "odd_cube_pure_gram",
+      "name": "全奇权立方体正积分与本原 Gram 分母",
+      "status": "parked",
+      "target": "对每个指定奇权 ζ(2n+1) 的无理性",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "evidence": [
+        "research/odd_cube_round292.md",
+        "research/odd_cube_projection_round292.md",
+        "research/odd_cube_frobenius_round292.md",
+        "research/verify_odd_cube_projection_round292.py",
+        "research/odd_cube_arithmetic_round292.md",
+        "research/odd_cube_real_round292.md",
+        "research/odd_cube_audit_round292.md",
+        "research/odd_cube_charter_round292.md"
+      ],
+      "gap": "任意多项式的单值投影及正性已付。权七逐坐标共同端点族的净下率至少10.61326…，混合多项式未取得真实低费矩阵。",
+      "reopen_condition": "须改变 U10 的实际矩阵，在宏观素数带证明足额降秩或给同一新行列式更强的本原净预算。"
     }
   ],
   "claims": [
@@ -6358,6 +6377,207 @@
       "status": "current",
       "replaced_by": null,
       "correction": null
+    },
+    {
+      "id": "c292_positive_projection",
+      "type": "reviewed_written_structure",
+      "statement": "每个固定奇权 s≥3 有显式严格正的立方体泛函，使所有有理多项式积分只含有理部分和 ζ(s)。目标系数恰为等指数单项式的系数和。",
+      "scope": "全体多项式、所有次数。U1 的负项伸缩以固定平移恢复严格正性。只孤立一个真实数值，不给其无理性。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/odd_cube_projection_round292.md",
+          "position": "U1–U4",
+          "sha256": "f0154e85e3fd933dd5c10468dc1f12fa500b714c942b99d223a36ccfe9b68b86"
+        }
+      ],
+      "audit": "逐极点伸缩和有限差分复核；换元后独立检验全区正密度、两端与固定权支配。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_real_tensor",
+      "type": "reviewed_written_structure",
+      "statement": "D 为正偶数，N=(D+1)^(s−1)，共同乘逐坐标端点因子。目标矩阵反序后单位上三角。若 L/D→λ 有限，则 log Q(ζ(s))/(DN)→−(s−1)A(λ)。",
+      "scope": "固定奇权 s≥3，所有有限非负比例。U5 的单位按实际阶数和坐标次数计，全部本原费用另算。",
+      "dependencies": [
+        "c292_positive_projection"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_projection_round292.md",
+          "position": "U5–U7",
+          "sha256": "f0154e85e3fd933dd5c10468dc1f12fa500b714c942b99d223a36ccfe9b68b86"
+        }
+      ],
+      "audit": "实处复核者独立重算移位首一 Jacobi 范数、张量指数及 A(0)、A(1)、A(3)。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_frobenius",
+      "type": "reviewed_written_structure",
+      "statement": "权七逐坐标端点因子在 p>D 的有界缩放下，以两个特征空间的张量积分解真正的模 p 矩阵，全部特征值由 F4 的有限有理式给出。",
+      "scope": "需 p² 超过全部移位并使缩小后分母为单位，U8 所选带均满足。左侧可逆乘子保秩。在模 p 有零时，F4 本身不给更深的赋值。",
+      "dependencies": [
+        "c292_positive_projection"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_frobenius_round292.md",
+          "position": "F1–F4",
+          "sha256": "76101209eb84a5fca20a78ec649fa995bb0285f700ee9f8441327c24b0cf5e60"
+        },
+        {
+          "path": "research/odd_cube_projection_round292.md",
+          "position": "U8–U10",
+          "sha256": "f0154e85e3fd933dd5c10468dc1f12fa500b714c942b99d223a36ccfe9b68b86"
+        }
+      ],
+      "audit": "独立复核局部极点重数、两个模 p 空间、取整端点、有理反设的归约。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_types",
+      "type": "finite_certificate",
+      "statement": "s=7 的 1428 个内带取整与次数类型和7个大次数外带类型的有理数全部非零。L=3D 的119项另用直接截断复算。",
+      "scope": "17 个开区间，内带 a=0..11，升阶坐标数0..6；外带 a=1、各 q=0。无界推广需 F1–F4 和素数定理。",
+      "dependencies": [
+        "c292_frobenius"
+      ],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_projection_round292.py",
+          "position": "principal_parts, expansion, modular_uncut_check, certify_all_endpoint_orders",
+          "sha256": "f3cb731d402423a52f64976671e746cc26de5f693d10fe9d64b9675bcaced826"
+        }
+      ],
+      "audit": "Python 标准库精确分数；不经部分分式的模 65537 望远镜插值交叉验证每种未截断常数。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_all_endpoint_stop",
+      "type": "reviewed_written_structure",
+      "statement": "权七、原 U1 有限差分系数及满格基下，全部整数 L≥0 都有统一净下率至少 35−6A(6)=10.61326…>0。",
+      "scope": "D→∞，同一 L 用于全部自由坐标。包括 L/D 无界；只排除此真实本原行列式趋零。",
+      "dependencies": [
+        "c292_real_tensor",
+        "c292_types"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_projection_round292.md",
+          "position": "U8 及其大次数段",
+          "sha256": "f0154e85e3fd933dd5c10468dc1f12fa500b714c942b99d223a36ccfe9b68b86"
+        },
+        {
+          "path": "research/odd_cube_round292.md",
+          "position": "权七对照表",
+          "sha256": "044d9e567976de60896f1398ea24d331d9601cba2e3e65960675061c6aabc53b"
+        }
+      ],
+      "audit": "在 L≤6D 和 L>6D 分别核足额素数带；大比值以小立方体给真实行列式下界；算术和实处分别独立核验。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_complement",
+      "type": "reviewed_written_structure",
+      "statement": "原等差互补矩的精确实率为 −7ζ(3)/π²（N² 尺度）；任两列指数差跨行互异的一般互补单项式族有净下率至少 s−2log4（DN 尺度）。",
+      "scope": "每个固定奇 s≥3。一般互补族的 D 是共同中心，各指数在 [0,D]。两个归一化分别使用各自真实对象。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/odd_cube_arithmetic_round292.md",
+          "position": "(1)–(10) 与两坐标投影",
+          "sha256": "4510eff57590d98e68226ec6516744f935e050bd8d7c891ccf215a813568d037"
+        },
+        {
+          "path": "research/odd_cube_real_round292.md",
+          "position": "R1–R3",
+          "sha256": "208226bf16d89e51d659ac1c52632fc064cea801d0859cf808d5f0ec33e855a5"
+        }
+      ],
+      "audit": "素数全碰撞归约、相似对角占优和真实张量投影；实处以 Fili–Petsche 精确能量与边界质量下界夹逼。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_quadratic_code",
+      "type": "reviewed_written_structure",
+      "statement": "在有限域二次多项式指数配对构造中，反射精确消去 ζ(2)，N=(P²−1)/2；B2 和 R4 合用排除所有固定奇权 s≥5。",
+      "scope": "奇素数 P>s 趋于无穷，仅该二参数 Gram/2，权三未用 B2 处理。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/odd_cube_audit_round292.md",
+          "position": "B1–B3 及 R4 补充",
+          "sha256": "d1ad0a47f257579c958c05f4e62929c3cf6427ed5e6ff886e18626b1aceaa00e"
+        },
+        {
+          "path": "research/odd_cube_real_round292.md",
+          "position": "R4–R5",
+          "sha256": "208226bf16d89e51d659ac1c52632fc064cea801d0859cf808d5f0ec33e855a5"
+        }
+      ],
+      "audit": "独立的有限域双射、局部重极系数与严格对角占优；按同归一化比较两个独立实处下界。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_band_tuning",
+      "type": "reviewed_written_structure",
+      "statement": "权七 L=0 的七伸缩投影在同样最大伸缩下可严格消去一个整带的中心分母；任一固定自由参数至多消去 D<p<7D 中总长 D 的顶层区间。",
+      "scope": "保留非零目标并归一，允许整体变号。显式 t=−162287/29849 的新正测度满足要求。其余带仍至少需 35DN 的对数主项。",
+      "dependencies": [
+        "c292_positive_projection"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_projection_round292.md",
+          "position": "在相同伸缩范围内买到一次真实约分",
+          "sha256": "f0154e85e3fd933dd5c10468dc1f12fa500b714c942b99d223a36ccfe9b68b86"
+        },
+        {
+          "path": "research/verify_odd_cube_projection_round292.py",
+          "position": "check_seven_scale_cancellation",
+          "sha256": "f3cb731d402423a52f64976671e746cc26de5f693d10fe9d64b9675bcaced826"
+        }
+      ],
+      "audit": "七伸缩的 Vandermonde 解空间及17段仿射根均用精确有理数判定；新负项按实际符号平移。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
+    },
+    {
+      "id": "c292_mixed_symbol",
+      "type": "reviewed_written_structure",
+      "statement": "任意常数项1的整多项式 F_D 作为公共因子仍给满秩目标。U10 将真实最高素数层化为 F_D² 的同余系数及有限调和数。",
+      "scope": "每个固定奇权，F_D 各变量次数 O_s(D)，p>D 充分大。支撑分块不会自动给出正比例降秩。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c292_frobenius"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_projection_round292.md",
+          "position": "U10",
+          "sha256": "f0154e85e3fd933dd5c10468dc1f12fa500b714c942b99d223a36ccfe9b68b86"
+        }
+      ],
+      "audit": "用 F1 的逐项有理归约和完整多重指数取系数推导。",
+      "status": "current",
+      "replaced_by": null,
+      "correction": null
     }
   ],
   "decisions": [
@@ -7416,6 +7636,44 @@
       ],
       "scope": "固定 n 的平移 Hankel 与同一批矩中的显式平方，参数可共同增长。两条有理逼近各自结算完整约分、实误差和原反证。",
       "reopen_condition": "对 P14 的模 p² 或 p³ 事件给出跨素数的无界权重或深层约分，或取得同一显式分母的严格净预算。对最优根需 P9 外部部分的无界控制；旧等斜率可由原22个块或实际完整 d* 重开。"
+    },
+    {
+      "id": "d292_cube_open",
+      "round": 292,
+      "decision": "按用户本轮的全奇权优先级，以等差指数单项式使非中心矩只有简单极点，并用互补配对提高目标系数秩。",
+      "claim_ids": [],
+      "evidence": [
+        "research/odd_cube_charter_round292.md"
+      ],
+      "scope": "每个固定奇权 s≥3，所有阶；仅假设当前 ζ(s) 有理。"
+    },
+    {
+      "id": "d292_cube_close_review",
+      "round": 292,
+      "decision": "保留通用正投影和非乘积多项式的局部算式。停止等差互补实现及权七满格所有共同端点次数，按全部路线提前复盘。",
+      "claim_ids": [
+        "c292_positive_projection",
+        "c292_real_tensor",
+        "c292_frobenius",
+        "c292_types",
+        "c292_all_endpoint_stop",
+        "c292_complement",
+        "c292_quadratic_code",
+        "c292_band_tuning",
+        "c292_mixed_symbol"
+      ],
+      "evidence": [
+        "research/odd_cube_round292.md",
+        "research/odd_cube_projection_round292.md",
+        "research/odd_cube_frobenius_round292.md",
+        "research/verify_odd_cube_projection_round292.py",
+        "research/odd_cube_arithmetic_round292.md",
+        "research/odd_cube_real_round292.md",
+        "research/odd_cube_audit_round292.md",
+        "research/odd_cube_charter_round292.md"
+      ],
+      "scope": "每个固定奇权的统一投影，具体停止范围逐项见 U8、B2/R4 与互补单项式下界。",
+      "reopen_condition": "须改变 U10 的实际矩阵，在宏观素数带证明足额降秩或给同一新行列式更强的本原净预算。"
     }
   ],
   "windows": [
@@ -7770,6 +8028,18 @@
       "decision_id": "d291_open_shift_rank",
       "reopening_decision_id": "d291_open_shift_rank",
       "closure_decision_id": "d291_close_shift_and_review"
+    },
+    {
+      "id": "odd_cube_complement_292",
+      "kind": "all_odd_weight_primary",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 292,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d292_cube_open",
+      "closure_decision_id": "d292_cube_close_review"
     }
   ],
   "completed_rounds": [
@@ -8213,6 +8483,25 @@
         "research/zeta7_route_audit_round291.md",
         "research/verify_zeta7_shift_window_round291.py",
         "research/zeta7_shift_rank_charter_round291.md"
+      ]
+    },
+    {
+      "round": 292,
+      "kind": "all_odd_positive_cube_projection_and_global_review",
+      "feasibility_progress": false,
+      "numeric_admission": false,
+      "feasibility_change": "获得能容纳任意多项式的正单值投影和逐权真实实率；受检具体家族在权七仍有正净下界，没有足额本原收益，不重置停滞计数。",
+      "window_id": "odd_cube_complement_292",
+      "report": "research/odd_cube_round292.md",
+      "outputs": [
+        "research/odd_cube_round292.md",
+        "research/odd_cube_projection_round292.md",
+        "research/odd_cube_frobenius_round292.md",
+        "research/verify_odd_cube_projection_round292.py",
+        "research/odd_cube_arithmetic_round292.md",
+        "research/odd_cube_real_round292.md",
+        "research/odd_cube_audit_round292.md",
+        "research/odd_cube_charter_round292.md"
       ]
     }
   ]
