@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 36,
+  "revision": 38,
   "updated_at": "2026-12-11",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,42 +22,44 @@
     ]
   },
   "review": {
-    "last_completed_round": 293,
-    "last_global_review_round": 293,
+    "last_completed_round": 294,
+    "last_global_review_round": 294,
     "default_interval": 4,
     "maximum_interval": 8,
-    "rounds_without_feasibility_progress": 5,
+    "rounds_without_feasibility_progress": 6,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
-    "evidence": "research/odd_cube_mixed_round293.md"
+    "evidence": "research/odd_cube_two_direction_round294.md"
   },
   "current_task": {
-    "id": "round293_mixed_cube_rank",
-    "round": 293,
+    "id": "round294_outer_band_two_directions",
+    "round": 294,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_mixed_pair_293",
-    "entry": "research/odd_cube_mixed_round293.md",
-    "deliverable": "权七固定二项式与每个奇权的整系数因子均已实现真实秩损失。M4、M6、M7 分别裁定同一行列式本原整化与适用的有理评价既约分母。",
-    "next_decisive_question": "能否在权七外带 6(D+1)<p<7D 同时改变实际分母与可支付的实处，使全素数净率为负？",
-    "pass_condition": "M1–M2 确定整带真实秩。M3–M7 的实处与本原下界裁定全序列，代表阶数通过原始有理矩独立复算。",
-    "stop_condition": "一轮到期。已审因子及其指定参数均有正净下界；其他混合方向、深层约分或不同实率仍开放。",
+    "window_id": "odd_cube_two_direction_294",
+    "entry": "research/odd_cube_two_direction_round294.md",
+    "deliverable": "权七全外带费用至少少1，实率 −6log4；同一对象本原及评价后净下率≥28/3−6log4。各奇权主族、完整保留旧内带版本和六带深层抽样均有明确范围。",
+    "next_decisive_question": "能否在保持 −6log4 的真实实率时，对同一确定提升控制下一层，并使 D<p<7D 的平均剩余费用严格低于 N·log4？",
+    "pass_condition": "E1–E4 给出同一行列式的整带零秩与全分母方向，权三、五的额外代表已付高度。L1–L3 把六带典型剩余费用及例外范围分开。",
+    "stop_condition": "一轮到期。已审 E1 与保留旧内带的三带实现均指数增长；仅调整首层点或扩大数值样本不重开。",
     "must_read": [
-      "research/odd_cube_mixed_round293.md",
-      "research/odd_cube_mixed_integer_round293.md"
+      "research/odd_cube_two_direction_round294.md",
+      "research/odd_cube_two_direction_budget_round294.md",
+      "research/odd_cube_two_direction_deeper_round294.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_mixed_round293.md",
-      "research/odd_cube_mixed_integer_round293.md",
-      "research/odd_cube_mixed_local_round293.md",
-      "research/odd_cube_mixed_real_round293.md",
-      "research/odd_cube_mixed_audit_round293.md",
-      "research/verify_odd_cube_mixed_round293.py",
-      "research/odd_cube_mixed_charter_round293.md"
+      "research/odd_cube_two_direction_round294.md",
+      "research/odd_cube_two_direction_budget_round294.md",
+      "research/odd_cube_two_direction_deeper_round294.md",
+      "research/odd_cube_two_direction_local_round294.md",
+      "research/odd_cube_two_direction_real_round294.md",
+      "research/odd_cube_two_direction_audit_round294.md",
+      "research/verify_odd_cube_two_direction_round294.py",
+      "research/odd_cube_two_direction_charter_round294.md"
     ],
     "next_actions": [
-      "若保留 M5 的实率，先证明第二混合方向在权七外带相对满秩费用节省超过每 DN 的 9−6log4，再计其余素数；仅在内带增加零空间不足。",
-      "重开前对同一新因子先核支撑确能进入所需外带，保住目标矩阵、正性和实处衰减；固定换基或重扫已审参数没有这项改变。",
-      "与第291轮 P14 的权七实际既约分母及深层整除作机会成本比较，保留其独立数值出口。"
+      "先在固定首层圆锥点写出下一层矩阵的非标量部分和可调子空间，证明能产生大量高重数根并控制余下各层。",
+      "若保持六带和 −6log4 实率，要从典型六层再省每 DN 超过 36−6log4，且计入带外成本。特殊提升必须用同一整系数因子实现。",
+      "若达不到这项准入条件，对照第291轮权七平移逼近的实际既约分母和深层整除，按下一次全路线比较选择。"
     ]
   },
   "routes": [
@@ -505,10 +507,18 @@
         "research/odd_cube_mixed_local_round293.md",
         "research/odd_cube_mixed_real_round293.md",
         "research/odd_cube_mixed_audit_round293.md",
-        "research/verify_odd_cube_mixed_round293.py"
+        "research/verify_odd_cube_mixed_round293.py",
+        "research/odd_cube_two_direction_charter_round294.md",
+        "research/odd_cube_two_direction_round294.md",
+        "research/odd_cube_two_direction_budget_round294.md",
+        "research/odd_cube_two_direction_deeper_round294.md",
+        "research/odd_cube_two_direction_local_round294.md",
+        "research/odd_cube_two_direction_real_round294.md",
+        "research/odd_cube_two_direction_audit_round294.md",
+        "research/verify_odd_cube_two_direction_round294.py"
       ],
-      "gap": "权七及所有固定奇权已能整带部分降秩，但本轮各明确因子的同一本原行列式仍增长。M5 权七的剩余外带单独已超过实处衰减。",
-      "reopen_condition": "新混合方向须使原单值矩阵在仍满秩的外带产生足额约分或改变真实实率，同时给同一对象其余素数的净预算；既有单方向参数及相同提升不重开。"
+      "gap": "外带整层及权七六段首层可消，主 E1 仍有 28/3−6log4 的严格净下率。六段典型提升费用率36，专门的深层例外提升与带外费用尚无完整负预算。",
+      "reopen_condition": "新的数值准入须在同一个无界整数提升上控制下一层非标量矩阵与其余素数。沿六带版本若保持现实率，六段平均剩余本原层数须严格低于 N·log4 并留余量。"
     }
   ],
   "claims": [
@@ -6757,6 +6767,196 @@
       "status": "current",
       "replaced_by": null,
       "correction": null
+    },
+    {
+      "id": "c294_outer_conic",
+      "type": "reviewed_written_structure",
+      "statement": "在每个固定奇权的最高带，两个独立混合方向的 p 倍位移使实际最高层成为非退化三元二次型的值乘 I。两系数均可取非零，使整张 p^sC 模 p 为零。",
+      "scope": "W=y1y2、V=y1y2² 的原始版本，以及二者同乘 1−y2 的主版本。每个固定 s 与充分大 D，排除固定判别式的有限素因子。",
+      "dependencies": [
+        "c292_mixed_symbol",
+        "c293_diagonal_block"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_two_direction_local_round294.md",
+          "position": "(1)–(6)",
+          "sha256": "5d3045c2af02304fcb4721af0cf19eea12cde3d44178784e46e42200b0ddfc77"
+        },
+        {
+          "path": "research/odd_cube_two_direction_real_round294.md",
+          "position": "T1 的有理二次型",
+          "sha256": "108ff30473f5bb395ae9cb86aed3226e9996545609942b6a943c6570e45bcfc1"
+        },
+        {
+          "path": "research/odd_cube_two_direction_budget_round294.md",
+          "position": "E1–E2",
+          "sha256": "0f8d9a8cb19d8ec2df3e71ee2bdb6c214c7547478a6657986f99bf6b7d53534a"
+        }
+      ],
+      "audit": "分别核实际有理部分、模素数三元型、有限小权、Gram 扰动和非退化有限域圆锥。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c294_outer_real",
+      "type": "reviewed_written_structure",
+      "statement": "主构造 E1 在最高带的加权费用相对每素数 sN 至少省 (1+o(1))DN。系数虽按 CRT 提升，但因子在实立方体上一致趋于1，准确实率为 −(s−1)log4。",
+      "scope": "一个整系数常数项 1 的 F_D，最高带每个素数两系数均非零，真实目标系数为 I_N。小权可采用 E4 后表格的扩充模数。",
+      "dependencies": [
+        "c294_outer_conic",
+        "c292_positive_projection",
+        "c292_real_tensor"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_two_direction_budget_round294.md",
+          "position": "E1–E3",
+          "sha256": "0f8d9a8cb19d8ec2df3e71ee2bdb6c214c7547478a6657986f99bf6b7d53534a"
+        },
+        {
+          "path": "research/odd_cube_two_direction_real_round294.md",
+          "position": "T1",
+          "sha256": "108ff30473f5bb395ae9cb86aed3226e9996545609942b6a943c6570e45bcfc1"
+        }
+      ],
+      "audit": "两项统一上界 1/4 与 4/27 计入全部整数代表的高度，最高层整零逐项给实际费用上界。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c294_global_denominator",
+      "type": "reviewed_written_structure",
+      "statement": "权七的 E1 在 (5(D+1),6D) 和 (14D/3,5D) 两段的真实最高层分别为块上、下三角且满秩。同一本原量与有理反设的既约正分子净下率均至少 28/3−6log4>0。对其余每个固定奇权也有正净下界。",
+      "scope": "s≥7 的 E1 只向最高带指定剩余类。s=3,5 使用增加 B_D 的代表，另付的明确满秩费用为 3、15/2。在 s=9 是 5s/3，s≥11 是 2s。不推所有双向混合因子。",
+      "dependencies": [
+        "c294_outer_real"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_two_direction_budget_round294.md",
+          "position": "E3–E4 及逐权表",
+          "sha256": "0f8d9a8cb19d8ec2df3e71ee2bdb6c214c7547478a6657986f99bf6b7d53534a"
+        },
+        {
+          "path": "research/odd_cube_two_direction_real_round294.md",
+          "position": "T2",
+          "sha256": "108ff30473f5bb395ae9cb86aed3226e9996545609942b6a943c6570e45bcfc1"
+        },
+        {
+          "path": "research/verify_odd_cube_two_direction_round294.py",
+          "position": "check_guards、check_matrices",
+          "sha256": "f24e211eb4d3f10f540ee4bc3aeac4f404d0cf2d84c78070e300b77ac5d2f143"
+        }
+      ],
+      "audit": "以第一坐标 p 或 p+p′ 的有符号余数独立得到三角结构，复核四个小权中心与同一有理评价。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c294_preserve_inner",
+      "type": "reviewed_written_structure",
+      "statement": "权七可在 5(D+1)<p<6D 保留 M5 全带逐素数零空间，在 6(D+1)<p<7D 使两个方向同时贡献并消去整层，保持上一轮实率 2−6log4。固定评价的净下率≥9−6log4，本原净下率≥41/3−6log4。",
+      "scope": "三带 CRT、权七原 U1、四个空余坐标乘固定比例的 Jacobi 端点。同类分半带的其他权构造分别见 D1–D6。",
+      "dependencies": [
+        "c293_integer_lift",
+        "c293_diagonal_block",
+        "c292_real_tensor"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_two_direction_budget_round294.md",
+          "position": "权七同时保留上轮整个内带",
+          "sha256": "0f8d9a8cb19d8ec2df3e71ee2bdb6c214c7547478a6657986f99bf6b7d53534a"
+        },
+        {
+          "path": "research/odd_cube_two_direction_audit_round294.md",
+          "position": "D1–D6",
+          "sha256": "14b3091cbb3a2366f56be2c9a685e0a599da248b7f8658b064cf8af00aafc6e2"
+        },
+        {
+          "path": "research/verify_odd_cube_two_direction_round294.py",
+          "position": "check_guards",
+          "sha256": "f24e211eb4d3f10f540ee4bc3aeac4f404d0cf2d84c78070e300b77ac5d2f143"
+        }
+      ],
+      "audit": "核外带 Frobenius 后的线性标量、旧内带目标逆、三带边界以及同一四坐标端点补偿。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c294_six_band",
+      "type": "reviewed_written_structure",
+      "statement": "权七可同时在 D<p<7D 的六单位宽度消去一整层，保持准确实率 −6log4。固定五单位带的可分离下一位选择有完整本原费用率30。",
+      "scope": "四坐标 W=y1y2、V=y3y4 与 φ=[x(1−x)]^5。可舍去每阶 O(1) 截断端点及固定坏素数。费用30结论对 T3 的特定提升。",
+      "dependencies": [
+        "c292_mixed_symbol",
+        "c294_outer_conic",
+        "c292_real_tensor"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_two_direction_real_round294.md",
+          "position": "17 型与 T3–T4",
+          "sha256": "108ff30473f5bb395ae9cb86aed3226e9996545609942b6a943c6570e45bcfc1"
+        },
+        {
+          "path": "research/verify_odd_cube_two_direction_round294.py",
+          "position": "check_symbol_tables",
+          "sha256": "f24e211eb4d3f10f540ee4bc3aeac4f404d0cf2d84c78070e300b77ac5d2f143"
+        }
+      ],
+      "audit": "17 个有理行列式的模 1009 证书。不同素数下一位可分离时的谱重数与高度按同一对象结算。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c294_deep_evaluation",
+      "type": "reviewed_written_structure",
+      "statement": "在明确的独立 p^8 整数代表模型中，固定有理评价的六带费用以高概率为 (36+o(1))DN。有限选择可给单一确定序列，对每个固定有理数最终都成立，本原取值净下率亦≥36−6log4。",
+      "scope": "限同一六带四坐标构造和 L1–L3 规定的提升分布或确定选择。相对真实素数和的概率误差与素数定理 o(D) 分别处理。最小非负代表及例外定向提升的深层费用未定。",
+      "dependencies": [
+        "c294_six_band"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_two_direction_deeper_round294.md",
+          "position": "L1–L3",
+          "sha256": "0bb76e584ad3ef50439836fdc932401c2ce4d2df1b1f982498bdcf67f39af815"
+        },
+        {
+          "path": "research/odd_cube_two_direction_real_round294.md",
+          "position": "独立的下一位特征多项式比较",
+          "sha256": "108ff30473f5bb395ae9cb86aed3226e9996545609942b6a943c6570e45bcfc1"
+        }
+      ],
+      "audit": "独立核下一个标量偏导、p 进 Gauss 范数的根数界、截断估值的条件期望及对有界高度有理数的并集。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c294_replay",
+      "type": "finite_certificate",
+      "statement": "精确重算两类全权的小权判别、六带17种三元型、可选非零点及下一位非零偏导。权七 D=16 的原始极点矩与有限域消元复核两个满秩及三个零秩素数。",
+      "scope": "有限证书。s=7 的两个活动坐标块为 289 阶；大 D、其他各权的层数与实率依一般证明。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_two_direction_round294.py",
+          "position": "check_symbol_tables、check_local_digit、check_guards、check_matrices",
+          "sha256": "f24e211eb4d3f10f540ee4bc3aeac4f404d0cf2d84c78070e300b77ac5d2f143"
+        }
+      ],
+      "audit": "直接用原尺度部分分式、调和数与低维块矩阵复算，和 U10 的仅同余支撑算法交叉核对。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -7896,6 +8096,50 @@
       ],
       "scope": "单点有理反设，每个固定奇权的所列混合因子。M4 与 M7 另及假设下的实际既约分子。",
       "reopen_condition": "新混合方向须使原单值矩阵在仍满秩的外带产生足额约分或改变真实实率，同时给同一对象其余素数的净预算；既有单方向参数及相同提升不重开。"
+    },
+    {
+      "id": "d294_outer_open",
+      "round": 294,
+      "decision": "在权七外带引入第二独立混合单项式的 p 倍移位或分段二项式，使 U10 的首层整矩阵可直接消去。",
+      "claim_ids": [
+        "c293_diagonal_block",
+        "c293_integer_lift"
+      ],
+      "evidence": [
+        "research/odd_cube_two_direction_charter_round294.md",
+        "research/odd_cube_mixed_integer_round293.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_two_direction_charter_round294.md",
+        "research/odd_cube_mixed_integer_round293.md"
+      ],
+      "scope": "先权七的 6(D+1)<p<7D，再核各固定奇权及未约分的素数。"
+    },
+    {
+      "id": "d294_outer_close_review",
+      "round": 294,
+      "decision": "外带节省兑现且实率改善，主构造及全内带保留变体均由真实分母下界裁定增长。六带一层消去可保留，停做仅首层调参，进行全路线提前复盘。",
+      "claim_ids": [
+        "c294_outer_conic",
+        "c294_outer_real",
+        "c294_global_denominator",
+        "c294_preserve_inner",
+        "c294_six_band",
+        "c294_deep_evaluation",
+        "c294_replay"
+      ],
+      "evidence": [
+        "research/odd_cube_two_direction_round294.md",
+        "research/odd_cube_two_direction_budget_round294.md",
+        "research/odd_cube_two_direction_deeper_round294.md",
+        "research/odd_cube_two_direction_local_round294.md",
+        "research/odd_cube_two_direction_real_round294.md",
+        "research/odd_cube_two_direction_audit_round294.md",
+        "research/verify_odd_cube_two_direction_round294.py",
+        "research/odd_cube_two_direction_charter_round294.md"
+      ],
+      "scope": "固定各奇权的 E1 及明确的小权代表。权七三带内带保留版、六带典型提升与例外边界分别记录。",
+      "reopen_condition": "新的数值准入须在同一个无界整数提升上控制下一层非标量矩阵与其余素数。沿六带版本若保持现实率，六段平均剩余本原层数须严格低于 N·log4 并留余量。"
     }
   ],
   "windows": [
@@ -8275,6 +8519,19 @@
       "decision_id": "d293_mixed_open",
       "reopening_decision_id": "d293_mixed_open",
       "closure_decision_id": "d293_mixed_close_review"
+    },
+    {
+      "id": "odd_cube_two_direction_294",
+      "kind": "outer_band_two_directions",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 294,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d294_outer_open",
+      "reopening_decision_id": "d294_outer_open",
+      "closure_decision_id": "d294_outer_close_review"
     }
   ],
   "completed_rounds": [
@@ -8755,6 +9012,25 @@
         "research/odd_cube_mixed_audit_round293.md",
         "research/verify_odd_cube_mixed_round293.py",
         "research/odd_cube_mixed_charter_round293.md"
+      ]
+    },
+    {
+      "round": 294,
+      "kind": "two_mixed_directions_outer_and_deeper_cost_global_review",
+      "feasibility_progress": false,
+      "numeric_admission": false,
+      "feasibility_change": "已取得超过指定阈值的真实首层节省并消除 CRT 实处高度代价，含六带联合消元。已裁具体因子的整个数值出口仍增长；典型提升有强剩余费用，未给严格负的全素数预算。",
+      "window_id": "odd_cube_two_direction_294",
+      "report": "research/odd_cube_two_direction_round294.md",
+      "outputs": [
+        "research/odd_cube_two_direction_round294.md",
+        "research/odd_cube_two_direction_budget_round294.md",
+        "research/odd_cube_two_direction_deeper_round294.md",
+        "research/odd_cube_two_direction_local_round294.md",
+        "research/odd_cube_two_direction_real_round294.md",
+        "research/odd_cube_two_direction_audit_round294.md",
+        "research/verify_odd_cube_two_direction_round294.py",
+        "research/odd_cube_two_direction_charter_round294.md"
       ]
     }
   ]

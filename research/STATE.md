@@ -2,33 +2,33 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 36 · 更新 2026-12-11 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 38 · 更新 2026-12-11 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round293_mixed_cube_rank`；轮次 293；状态 `completed`；主路线 `odd_cube_pure_gram`。
-- 入口：[research/odd_cube_mixed_round293.md](../research/odd_cube_mixed_round293.md)。
-- 本阶段交付：权七固定二项式与每个奇权的整系数因子均已实现真实秩损失。M4、M6、M7 分别裁定同一行列式本原整化与适用的有理评价既约分母。
-- 首问题：能否在权七外带 6(D+1)<p<7D 同时改变实际分母与可支付的实处，使全素数净率为负？
-- 通过：M1–M2 确定整带真实秩。M3–M7 的实处与本原下界裁定全序列，代表阶数通过原始有理矩独立复算。
-- 停止：一轮到期。已审因子及其指定参数均有正净下界；其他混合方向、深层约分或不同实率仍开放。
-- 持久窗口 `odd_cube_mixed_pair_293`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round294_outer_band_two_directions`；轮次 294；状态 `completed`；主路线 `odd_cube_pure_gram`。
+- 入口：[research/odd_cube_two_direction_round294.md](../research/odd_cube_two_direction_round294.md)。
+- 本阶段交付：权七全外带费用至少少1，实率 −6log4；同一对象本原及评价后净下率≥28/3−6log4。各奇权主族、完整保留旧内带版本和六带深层抽样均有明确范围。
+- 首问题：能否在保持 −6log4 的真实实率时，对同一确定提升控制下一层，并使 D<p<7D 的平均剩余费用严格低于 N·log4？
+- 通过：E1–E4 给出同一行列式的整带零秩与全分母方向，权三、五的额外代表已付高度。L1–L3 把六带典型剩余费用及例外范围分开。
+- 停止：一轮到期。已审 E1 与保留旧内带的三带实现均指数增长；仅调整首层点或扩大数值样本不重开。
+- 持久窗口 `odd_cube_two_direction_294`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 293；最近正式复盘 293；其后 0 轮。
-- 连续未改善可行性 5 轮；现在须复盘：否。
-- 正式复盘已处理至第293轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
-- 默认复盘 297；最迟 301；两轮核心停滞提前。
+- 完成研究轮 294；最近正式复盘 294；其后 0 轮。
+- 连续未改善可行性 6 轮；现在须复盘：否。
+- 正式复盘已处理至第294轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
+- 默认复盘 298；最迟 302；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 若保留 M5 的实率，先证明第二混合方向在权七外带相对满秩费用节省超过每 DN 的 9−6log4，再计其余素数；仅在内带增加零空间不足。
-2. 重开前对同一新因子先核支撑确能进入所需外带，保住目标矩阵、正性和实处衰减；固定换基或重扫已审参数没有这项改变。
-3. 与第291轮 P14 的权七实际既约分母及深层整除作机会成本比较，保留其独立数值出口。
+1. 先在固定首层圆锥点写出下一层矩阵的非标量部分和可调子空间，证明能产生大量高重数根并控制余下各层。
+2. 若保持六带和 −6log4 实率，要从典型六层再省每 DN 超过 36−6log4，且计入带外成本。特殊提升必须用同一整系数因子实现。
+3. 若达不到这项准入条件，对照第291轮权七平移逼近的实际既约分母和深层整除，按下一次全路线比较选择。
 
 ## 全路线状态
 
@@ -55,12 +55,13 @@
 | χ−8 双余类 Markov 逼近的完整分母 | `closed_implementation` | 实际c_s恒奇。扣除全部二处及已证奇素数内容后，完整剩余分母的对数二次率仍为11log2，目标尺度的线性上界未付。 |
 | 全奇权对角Padé正平方的实际分母 | `parked` | 权七至X的可能例外至多O((log X)²)。旧指定射线已排除，真实判别式的奇导子按幂增长。仅以奇素数带控制所有剩余阶数仍缺原Z_d的带内公因数。 |
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
-| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 权七及所有固定奇权已能整带部分降秩，但本轮各明确因子的同一本原行列式仍增长。M5 权七的剩余外带单独已超过实处衰减。 |
+| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 外带整层及权七六段首层可消，主 E1 仍有 28/3−6log4 的严格净下率。六段典型提升费用率36，专门的深层例外提升与带外费用尚无完整负预算。 |
 
 ## 恢复所需证据
 
-- [research/odd_cube_mixed_round293.md](../research/odd_cube_mixed_round293.md)
-- [research/odd_cube_mixed_integer_round293.md](../research/odd_cube_mixed_integer_round293.md)
+- [research/odd_cube_two_direction_round294.md](../research/odd_cube_two_direction_round294.md)
+- [research/odd_cube_two_direction_budget_round294.md](../research/odd_cube_two_direction_budget_round294.md)
+- [research/odd_cube_two_direction_deeper_round294.md](../research/odd_cube_two_direction_deeper_round294.md)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。
