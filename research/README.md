@@ -46,6 +46,7 @@
 | 权七矩行列式的八层共同整除（289） | [结算与完整分母](zeta7_polynomial_content_round289.md)、[局部深度与有限域判别](zeta7_polynomial_depth_round289.md)、[全阶秩界](zeta7_pencil_structure_round289.md)、[连续阶数证书](zeta7_polynomial_census_round289.md)、[判别式下界](zeta7_actual_cost_round289.md) |
 | 等斜率外带的连续零系数（290） | [结算与正式复盘](zeta7_symbol_contact_round290.md)、[统一多项式与公共系数块](zeta7_master_symbol_round290.md)、[带权与精确公因数](zeta7_horizontal_weight_round290.md)、[核链与递推](zeta7_contact_order_round290.md)、[反射与剩余铅笔](zeta7_reflected_symbol_round290.md) |
 | 指定 ζ(7) 的突破口与秩一平移（291） | [结算与全路线选择](zeta7_opportunities_round291.md)、[既约分母、实误差与外带标量判据](zeta7_shift_window_round291.md)、[独立来源核查](zeta7_route_audit_round291.md)、[精确复算](verify_zeta7_shift_window_round291.py) |
+| 全奇权正积分与混合多项式（292–293） | [正积分及纯单值投影](odd_cube_projection_round292.md)、[混合因子与清分母](odd_cube_mixed_integer_round293.md)、[第293轮结算](odd_cube_mixed_round293.md)、[精确复算](verify_odd_cube_mixed_round293.py) |
 
 ## 数据与历史记录
 

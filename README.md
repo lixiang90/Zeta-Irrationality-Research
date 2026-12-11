@@ -4,7 +4,7 @@
 
 **当前结论：ζ(5) 的绝对版沿用固定上游形式化并完成本地桥接；本项目尚未得到 ζ(7)、3ζ(3)+ζ(5) 或后续指定 ζ/L 值的新无理性定理。** 已有成果包括已知定理的具体数值推论、全尺度结构引理、有限尺度的完整参数族排除，以及范围明确的算术和解析障碍。
 
-研究记录更新至第292轮（2026-12-11）。对每个固定奇权 \(s\ge3\)，已构造严格正的积分泛函，将所有有理多项式的积分化为 \(\mathbb Q+\mathbb Q\zeta(s)\)。它给出满秩目标系数和准确的全张量实处衰减率。权七的素数归约证明，同一族逐坐标的公共端点次数任意变化，仍不足以使本原整多项式的取值趋零。[第292轮结算](research/odd_cube_round292.md) · [通用投影与证明](research/odd_cube_projection_round292.md)
+研究记录更新至第293轮（2026-12-11）。在隔离指定奇权的正积分中，权七已有固定混合二项式使整段素数上的矩阵丢失超过四分之一的秩。对应实数行列式趋零，但另外三段素数使清分母后的对数净下率至少为 \(9.0401092\ldots>0\)。对每个固定奇权也已给出常数项为 1 的混合整多项式，证明了整带实际降秩及同一行列式的本原增长。[第293轮结算](research/odd_cube_mixed_round293.md) · [构造与证明](research/odd_cube_mixed_integer_round293.md)
 
 ## 从哪里开始
 
@@ -17,7 +17,7 @@
 | 数据恢复、证书复核与 Lean 构建 | [复现指南](docs/REPRODUCIBILITY.md) |
 | 原始论文、版本与阅读地图 | [文献指南](docs/BIBLIOGRAPHY.md) · [文献库](literature/README.md) |
 | 恢复当前目标、路线与下一命题 | [当前STATE](research/STATE.md) · [长期goal](docs/RESEARCH_GOAL.md) |
-| 最新研究结算与宏观选择 | [第292轮全奇权正积分](research/odd_cube_round292.md) · [第291轮权七突破口与秩一平移](research/zeta7_opportunities_round291.md) · [第290轮连续零系数及复盘](research/zeta7_symbol_contact_round290.md) · [第289轮八层共同整除与实际分母](research/zeta7_polynomial_content_round289.md) · [第288轮纯权七正矩](research/zeta7_contact_round288.md) |
+| 最新研究结算与宏观选择 | [第293轮混合多项式与实际降秩](research/odd_cube_mixed_round293.md) · [第292轮全奇权正积分](research/odd_cube_round292.md) · [第291轮权七突破口与秩一平移](research/zeta7_opportunities_round291.md) · [第290轮连续零系数及复盘](research/zeta7_symbol_contact_round290.md) · [第289轮八层共同整除与实际分母](research/zeta7_polynomial_content_round289.md) · [第288轮纯权七正矩](research/zeta7_contact_round288.md) |
 | 其他长期研究也可复用的组织方法 | [持久工作协议](docs/LONG_RESEARCH_WORKFLOW.md) |
 
 ## 研究成果概览
