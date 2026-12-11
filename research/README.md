@@ -48,6 +48,7 @@
 | 指定 ζ(7) 的突破口与秩一平移（291） | [结算与全路线选择](zeta7_opportunities_round291.md)、[既约分母、实误差与外带标量判据](zeta7_shift_window_round291.md)、[独立来源核查](zeta7_route_audit_round291.md)、[精确复算](verify_zeta7_shift_window_round291.py) |
 | 全奇权正积分与混合多项式（292–293） | [正积分及纯单值投影](odd_cube_projection_round292.md)、[混合因子与清分母](odd_cube_mixed_integer_round293.md)、[第293轮结算](odd_cube_mixed_round293.md)、[精确复算](verify_odd_cube_mixed_round293.py) |
 | 双混合方向与外带分母（294） | [结算](odd_cube_two_direction_round294.md)、[整带消元及同一行列式的分母](odd_cube_two_direction_budget_round294.md)、[六段的深层提升](odd_cube_two_direction_deeper_round294.md)、[精确复算](verify_odd_cube_two_direction_round294.py) |
+| 六段深层约分与带外费用（295） | [结算](odd_cube_second_layer_round295.md)、[模平方提升与全素数预算](odd_cube_second_layer_budget_round295.md)、[全奇权证明](odd_cube_second_layer_control_round295.md)、[原始矩阵复算](verify_odd_cube_second_layer_round295.py) |
 
 ## 数据与历史记录
 

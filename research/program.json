@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 38,
+  "revision": 40,
   "updated_at": "2026-12-11",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,44 +22,45 @@
     ]
   },
   "review": {
-    "last_completed_round": 294,
-    "last_global_review_round": 294,
+    "last_completed_round": 295,
+    "last_global_review_round": 295,
     "default_interval": 4,
     "maximum_interval": 8,
-    "rounds_without_feasibility_progress": 6,
+    "rounds_without_feasibility_progress": 0,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
-    "evidence": "research/odd_cube_two_direction_round294.md"
+    "evidence": "research/odd_cube_second_layer_round295.md"
   },
   "current_task": {
-    "id": "round294_outer_band_two_directions",
-    "round": 294,
+    "id": "round295_second_prime_layer",
+    "round": 295,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_two_direction_294",
-    "entry": "research/odd_cube_two_direction_round294.md",
-    "deliverable": "权七全外带费用至少少1，实率 −6log4；同一对象本原及评价后净下率≥28/3−6log4。各奇权主族、完整保留旧内带版本和六带深层抽样均有明确范围。",
-    "next_decisive_question": "能否在保持 −6log4 的真实实率时，对同一确定提升控制下一层，并使 D<p<7D 的平均剩余费用严格低于 N·log4？",
-    "pass_condition": "E1–E4 给出同一行列式的整带零秩与全分母方向，权三、五的额外代表已付高度。L1–L3 把六带典型剩余费用及例外范围分开。",
-    "stop_condition": "一轮到期。已审 E1 与保留旧内带的三带实现均指数增长；仅调整首层点或扩大数值样本不重开。",
+    "window_id": "odd_cube_second_layer_295",
+    "entry": "research/odd_cube_second_layer_round295.md",
+    "deliverable": "确定的整多项式使权七六带全部分母层消失并保住 −6log4。两位整值也置零的同一因子有至少12的带外费用，指定高带的有理评价变体付14。每个固定奇权均可局部整化。",
+    "next_decisive_question": "恰好整化的提升上，能否让 q≤D 与 q≥7D 的实际本原分母对数之和按 DN 的上率严格小于 6log4？",
+    "pass_condition": "真实模平方矩阵和全部带内层由同一整因子消去。已判两类确定提升的全净符号，给恰好整化的剩余判据和显式安全上界。",
+    "stop_condition": "一轮到期。保留六带整化作为下一数值窗口的准入进展。两位整值也全部置零的本原实现已被严格正净下界排除。",
     "must_read": [
-      "research/odd_cube_two_direction_round294.md",
-      "research/odd_cube_two_direction_budget_round294.md",
-      "research/odd_cube_two_direction_deeper_round294.md"
+      "research/odd_cube_second_layer_budget_round295.md",
+      "research/odd_cube_second_layer_control_round295.md",
+      "research/odd_cube_second_layer_real_round295.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_two_direction_round294.md",
-      "research/odd_cube_two_direction_budget_round294.md",
-      "research/odd_cube_two_direction_deeper_round294.md",
-      "research/odd_cube_two_direction_local_round294.md",
-      "research/odd_cube_two_direction_real_round294.md",
-      "research/odd_cube_two_direction_audit_round294.md",
-      "research/verify_odd_cube_two_direction_round294.py",
-      "research/odd_cube_two_direction_charter_round294.md"
+      "research/odd_cube_second_layer_round295.md",
+      "research/odd_cube_second_layer_budget_round295.md",
+      "research/odd_cube_second_layer_control_round295.md",
+      "research/odd_cube_second_layer_real_round295.md",
+      "research/odd_cube_second_layer_local_round295.md",
+      "research/verify_odd_cube_second_layer_round295.py",
+      "research/verify_odd_cube_axis_round295.py",
+      "research/verify_odd_cube_outside_round295.py",
+      "research/odd_cube_second_layer_charter_round295.md"
     ],
     "next_actions": [
-      "先在固定首层圆锥点写出下一层矩阵的非标量部分和可调子空间，证明能产生大量高重数根并控制余下各层。",
-      "若保持六带和 −6log4 实率，要从典型六层再省每 DN 超过 36−6log4，且计入带外成本。特殊提升必须用同一整系数因子实现。",
-      "若达不到这项准入条件，对照第291轮权七平移逼近的实际既约分母和深层整除，按下一次全路线比较选择。"
+      "在恰好整化的同一因子上求两段实际费用。按 q≤D 的安全上率7计，q≥7D 须有小于 6log4−7 的上率，或联合改进两段。",
+      "用固定有理试值的分子整除判据筛去会转移分母的高位选择，并核先评价后的实际费用。",
+      "若大素数部分只有随支撑增长的安全界，比较第291轮权七平移逼近的既约分母，再选有新完整预算的窗口。"
     ]
   },
   "routes": [
@@ -515,10 +516,19 @@
         "research/odd_cube_two_direction_local_round294.md",
         "research/odd_cube_two_direction_real_round294.md",
         "research/odd_cube_two_direction_audit_round294.md",
-        "research/verify_odd_cube_two_direction_round294.py"
+        "research/verify_odd_cube_two_direction_round294.py",
+        "research/odd_cube_second_layer_charter_round295.md",
+        "research/odd_cube_second_layer_round295.md",
+        "research/odd_cube_second_layer_budget_round295.md",
+        "research/odd_cube_second_layer_control_round295.md",
+        "research/odd_cube_second_layer_real_round295.md",
+        "research/odd_cube_second_layer_local_round295.md",
+        "research/verify_odd_cube_second_layer_round295.py",
+        "research/verify_odd_cube_axis_round295.py",
+        "research/verify_odd_cube_outside_round295.py"
       ],
-      "gap": "外带整层及权七六段首层可消，主 E1 仍有 28/3−6log4 的严格净下率。六段典型提升费用率36，专门的深层例外提升与带外费用尚无完整负预算。",
-      "reopen_condition": "新的数值准入须在同一个无界整数提升上控制下一层非标量矩阵与其余素数。沿六带版本若保持现实率，六段平均剩余本原层数须严格低于 N·log4 并留余量。"
+      "gap": "权七六带、全奇权指定比例带都可逐项整化。恰好整化时带外实际费用未控。六带再置零两位已强制本原净下率≥12−6log4。",
+      "reopen_condition": "在同一个保持实率的因子上对尚未整化的两端给出实际本原或有理评价费用。不得将带内更多分子整除或扩大区间后的旧次数常数充作总节省。"
     }
   ],
   "claims": [
@@ -6957,6 +6967,157 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c295_original_axis",
+      "type": "reviewed_written_structure",
+      "statement": "第294轮四坐标原支撑的每个良好素数与每个允许首层点，次层秩至少为 floor(min(D+1,p−D)/2)(D+1)^5，p>2D 时至少约为整阶的一半。",
+      "scope": "限原两种混合基函数及其整系数提升。此秩界不能直接充当行列式既约分母下界。",
+      "dependencies": [
+        "c294_six_band"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_second_layer_local_round295.md",
+          "position": "十七个四次子式与 Cauchy 块",
+          "sha256": "b76f85d211b281a8fa8b7d7a21e9ffa052fdf564c91e0b60efe381569d634608"
+        },
+        {
+          "path": "research/verify_odd_cube_axis_round295.py",
+          "position": "旧支撑的有限证书",
+          "sha256": "c5f7b16fbb69f6fcdf7b51c3efa45bb349ba2f03f3e5cf5b6f69b3e56011ac16"
+        }
+      ],
+      "audit": "重算 17 型 Macaulay 子式，原大移位处直接复算 48 个矩条目和一个十二阶子行列式。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c295_replay",
+      "type": "finite_certificate",
+      "statement": "D=156,p=1009 的真实二阶次层子块由秩2降为0，修正数字674、379、335。D=700,p=1009 的同余位移响应子式为129。17 种密度导数变号数以整系数精确计数。高带标量为731 mod1009，18型126个小素数块可逆。",
+      "scope": "矩阵条目的数值为单素数原尺度样本。密度的 17 型变号表是全权七该首位所需的有限有理证书。各无界结论另有一般证明。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_second_layer_round295.py",
+          "position": "original_moment、check_lift、check_paired_offsets、check_density_signs 与远带标量",
+          "sha256": "997b9ed301d229c9fac994e496e924d1d2770cbbed1260f2363eb1b811b11def"
+        },
+        {
+          "path": "research/verify_odd_cube_outside_round295.py",
+          "position": "18 型 × 7 个分块与带外最高项",
+          "sha256": "59c70728e0428fd77940de254e7a0035ea5c2747aabb70b571328bf08b54b8d0"
+        },
+        {
+          "path": "research/verify_odd_cube_axis_round295.py",
+          "position": "原支撑十七型与 48 位移",
+          "sha256": "c5f7b16fbb69f6fcdf7b51c3efa45bb349ba2f03f3e5cf5b6f69b3e56011ac16"
+        }
+      ],
+      "audit": "精确二项展开、p² 调和数及未缩放极点 Taylor 系数与符号表交叉核对，无浮点数参与。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c295_local_control",
+      "type": "reviewed_written_structure",
+      "statement": "保留权七六带首位的同一整系数因子，经一位修正使 p⁶C 模 p 零秩，至第六次修正使每个良好 p 的整个 C 矩阵 p 进整，保持真实实率 −6log4。固定的候选指数各至多 12。",
+      "scope": "D 为充分大的正偶数，D<p<7D 中舍去 O(1) 个取整端点和固定子式的有限坏素数。高位允许增加多变量单项式，恰好整化因子的坐标次数≤554D。",
+      "dependencies": [
+        "c294_six_band",
+        "c292_mixed_symbol",
+        "c292_real_tensor",
+        "c295_replay"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_second_layer_budget_round295.md",
+          "position": "(1)–(3)、(2a)–(2b) 与有限次数",
+          "sha256": "5f6281ce405e309051073fae58e765345ff32074d1f676425b3065ece32f6e79"
+        },
+        {
+          "path": "research/odd_cube_second_layer_control_round295.md",
+          "position": "S1–S5 的独立满射和 CRT 提升",
+          "sha256": "d5f88d4d3a3dc72439935103c013eba89872076f0e88a9a573e5ae493d955d5b"
+        },
+        {
+          "path": "research/odd_cube_second_layer_real_round295.md",
+          "position": "P1–P5 的另一个有限列证明",
+          "sha256": "9397b28f7f893e8c19b428349a8b112abaf988c1c08f84da8204aa752968e086"
+        }
+      ],
+      "audit": "两种独立无限矩证明并检查同余类的多个实际位移。以 17 型的 Descartes 表给显式次数界，并直接复核原尺度数例。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c295_exterior_cost",
+      "type": "reviewed_written_structure",
+      "statement": "六带整化后再使 C≡0 mod p²，带外本原费用下率≥12，净下率≥12−6log4。另有确定提升在宽2D的高素数带为所有固定有理评价及本原乘子支出14。",
+      "scope": "两位整值额外为零时，本原下界用同一行列式的常数项证明。先评价再约分的14下界属于带外选择明确的提升。恰好整化的默认因子只有全素数上率≤47688和分区判据。",
+      "dependencies": [
+        "c295_local_control",
+        "c295_replay",
+        "c294_deep_evaluation"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_second_layer_budget_round295.md",
+          "position": "(4)–(6)、高带标量 731、S⁻与S⁺",
+          "sha256": "5f6281ce405e309051073fae58e765345ff32074d1f676425b3065ece32f6e79"
+        },
+        {
+          "path": "research/odd_cube_second_layer_control_round295.md",
+          "position": "S6 的常数项分子和带外变体",
+          "sha256": "d5f88d4d3a3dc72439935103c013eba89872076f0e88a9a573e5ae493d955d5b"
+        },
+        {
+          "path": "research/odd_cube_second_layer_real_round295.md",
+          "position": "P6–P7、7–9 比例带与小素数块",
+          "sha256": "9397b28f7f893e8c19b428349a8b112abaf988c1c08f84da8204aa752968e086"
+        }
+      ],
+      "audit": "核正 Gram 的谱范数、常数项非零及分子分母互素。独立检验逐项费用和真实评价，两个不同带外预算不相加。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c295_all_odd",
+      "type": "reviewed_written_structure",
+      "statement": "每个固定奇权 s≥3 均有 F(0)=1 的整多项式族，使 D<p<sD 整带逐项整化并保持 −(s−1)log4 的实率。自然再压两位会在带外至少付 2(s−1)。允许重选首位时可整化任意预先固定的正比例带。",
+      "scope": "参数、支撑与起始阶允许依赖 s，扩带时另依赖两个端点。固定比例带的结论尚不控制其补集的本原费用。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c292_mixed_symbol",
+        "c292_real_tensor",
+        "c295_local_control"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_second_layer_control_round295.md",
+          "position": "全奇权端点矩、三元型和有限域首位",
+          "sha256": "d5f88d4d3a3dc72439935103c013eba89872076f0e88a9a573e5ae493d955d5b"
+        },
+        {
+          "path": "research/odd_cube_second_layer_budget_round295.md",
+          "position": "一般 s 的显式符号次数与三元型",
+          "sha256": "5f6281ce405e309051073fae58e765345ff32074d1f676425b3065ece32f6e79"
+        },
+        {
+          "path": "research/odd_cube_second_layer_real_round295.md",
+          "position": "固定比例带、二次方程计数与同余类",
+          "sha256": "9397b28f7f893e8c19b428349a8b112abaf988c1c08f84da8204aa752968e086"
+        }
+      ],
+      "audit": "用有符号矩无根空间和有限的符号多项式两种方法得到初始配对。小于 D 的预定带另核负移位、二次特征和和各素数的统一有限测试。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -8140,6 +8301,49 @@
       ],
       "scope": "固定各奇权的 E1 及明确的小权代表。权七三带内带保留版、六带典型提升与例外边界分别记录。",
       "reopen_condition": "新的数值准入须在同一个无界整数提升上控制下一层非标量矩阵与其余素数。沿六带版本若保持现实率，六段平均剩余本原层数须严格低于 N·log4 并留余量。"
+    },
+    {
+      "id": "d295_second_open",
+      "round": 295,
+      "decision": "在相同六带首层剩余类之上控制真正的模 p² 位移矩阵，并尝试确定性的深层相消。",
+      "claim_ids": [
+        "c294_six_band",
+        "c294_deep_evaluation"
+      ],
+      "evidence": [
+        "research/odd_cube_second_layer_charter_round295.md",
+        "research/odd_cube_two_direction_deeper_round294.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_second_layer_charter_round295.md",
+        "research/odd_cube_two_direction_deeper_round294.md"
+      ],
+      "scope": "权七、各固定奇权与全分母。原标量提升和同首位的扩大整多项式分别标明。"
+    },
+    {
+      "id": "d295_complete_and_review",
+      "round": 295,
+      "decision": "六带剩余费用降为零，越过上轮的带内准入门槛。保留恰好整化版本，停止将整值本身再统一置零两位的实现。把两端实际费用列为新的首问题。",
+      "claim_ids": [
+        "c295_original_axis",
+        "c295_replay",
+        "c295_local_control",
+        "c295_exterior_cost",
+        "c295_all_odd"
+      ],
+      "evidence": [
+        "research/odd_cube_second_layer_round295.md",
+        "research/odd_cube_second_layer_budget_round295.md",
+        "research/odd_cube_second_layer_control_round295.md",
+        "research/odd_cube_second_layer_real_round295.md",
+        "research/odd_cube_second_layer_local_round295.md",
+        "research/verify_odd_cube_second_layer_round295.py",
+        "research/verify_odd_cube_axis_round295.py",
+        "research/verify_odd_cube_outside_round295.py",
+        "research/odd_cube_second_layer_charter_round295.md"
+      ],
+      "scope": "原两系数、扩大高位支撑、额外两位整除及指定带外残值分别结算。对所有固定奇权得到带内方法。",
+      "reopen_condition": "在同一个保持实率的因子上对尚未整化的两端给出实际本原或有理评价费用。不得将带内更多分子整除或扩大区间后的旧次数常数充作总节省。"
     }
   ],
   "windows": [
@@ -8532,6 +8736,18 @@
       "decision_id": "d294_outer_open",
       "reopening_decision_id": "d294_outer_open",
       "closure_decision_id": "d294_outer_close_review"
+    },
+    {
+      "id": "odd_cube_second_layer_295",
+      "kind": "second_p_adic_layer",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 295,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d295_second_open",
+      "reopening_decision_id": "d295_second_open"
     }
   ],
   "completed_rounds": [
@@ -9031,6 +9247,26 @@
         "research/odd_cube_two_direction_audit_round294.md",
         "research/verify_odd_cube_two_direction_round294.py",
         "research/odd_cube_two_direction_charter_round294.md"
+      ]
+    },
+    {
+      "round": 295,
+      "kind": "prime_square_displacement_lifts_and_exterior_denominators_global_review",
+      "feasibility_progress": true,
+      "numeric_admission": false,
+      "feasibility_change": "同一确定因子满足第294轮记录的无界准入条件，六带剩余费用从典型36降为0且实率保持−6log4。现在只需核算已定位的带外费用，两位过度整除的方案已有严格反向下界。",
+      "window_id": "odd_cube_second_layer_295",
+      "report": "research/odd_cube_second_layer_round295.md",
+      "outputs": [
+        "research/odd_cube_second_layer_round295.md",
+        "research/odd_cube_second_layer_budget_round295.md",
+        "research/odd_cube_second_layer_control_round295.md",
+        "research/odd_cube_second_layer_real_round295.md",
+        "research/odd_cube_second_layer_local_round295.md",
+        "research/verify_odd_cube_second_layer_round295.py",
+        "research/verify_odd_cube_axis_round295.py",
+        "research/verify_odd_cube_outside_round295.py",
+        "research/odd_cube_second_layer_charter_round295.md"
       ]
     }
   ]
