@@ -49,6 +49,7 @@
 | 全奇权正积分与混合多项式（292–293） | [正积分及纯单值投影](odd_cube_projection_round292.md)、[混合因子与清分母](odd_cube_mixed_integer_round293.md)、[第293轮结算](odd_cube_mixed_round293.md)、[精确复算](verify_odd_cube_mixed_round293.py) |
 | 双混合方向与外带分母（294） | [结算](odd_cube_two_direction_round294.md)、[整带消元及同一行列式的分母](odd_cube_two_direction_budget_round294.md)、[六段的深层提升](odd_cube_two_direction_deeper_round294.md)、[精确复算](verify_odd_cube_two_direction_round294.py) |
 | 六段深层约分与带外费用（295） | [结算](odd_cube_second_layer_round295.md)、[模平方提升与全素数预算](odd_cube_second_layer_budget_round295.md)、[全奇权证明](odd_cube_second_layer_control_round295.md)、[原始矩阵复算](verify_odd_cube_second_layer_round295.py) |
+| 整化后的大素数本原费用（296） | [结算](odd_cube_high_tail_round296.md)、[整数系数与全素数上界](odd_cube_high_tail_construction_round296.md)、[本原谱下界与净率](odd_cube_high_tail_bounds_round296.md)、[裸矩阵的局部费用](odd_cube_high_tail_local_round296.md)、[独立审阅](odd_cube_high_tail_audit_round296.md) |
 
 ## 数据与历史记录
 

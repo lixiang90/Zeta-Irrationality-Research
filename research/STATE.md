@@ -2,33 +2,33 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 40 · 更新 2026-12-11 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 42 · 更新 2026-12-11 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round295_second_prime_layer`；轮次 295；状态 `completed`；主路线 `odd_cube_pure_gram`。
-- 入口：[research/odd_cube_second_layer_round295.md](../research/odd_cube_second_layer_round295.md)。
-- 本阶段交付：确定的整多项式使权七六带全部分母层消失并保住 −6log4。两位整值也置零的同一因子有至少12的带外费用，指定高带的有理评价变体付14。每个固定奇权均可局部整化。
-- 首问题：恰好整化的提升上，能否让 q≤D 与 q≥7D 的实际本原分母对数之和按 DN 的上率严格小于 6log4？
-- 通过：真实模平方矩阵和全部带内层由同一整因子消去。已判两类确定提升的全净符号，给恰好整化的剩余判据和显式安全上界。
-- 停止：一轮到期。保留六带整化作为下一数值窗口的准入进展。两位整值也全部置零的本原实现已被严格正净下界排除。
-- 持久窗口 `odd_cube_second_layer_295`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round296_actual_high_prime_tail`；轮次 296；状态 `completed`；主路线 `odd_cube_pure_gram`。
+- 入口：[research/odd_cube_high_tail_round296.md](../research/odd_cube_high_tail_round296.md)。
+- 本阶段交付：在保持权七实率的同一提升上做到q≤7D零率。全高段实际下率至少1.4979967435，上率界4541。明确单参数提升的净下率为正。
+- 首问题：能否用行列式系数的局部相消把高段上率压到6log4以下，或在允许小素数分担时达到1.317766？
+- 通过：给出完整小素数零率、真正的本原下界、整个高尾支持上界，及明确同一提升的全净符号。
+- 停止：一轮到期。局部结构与完整上界有进展，最优高位的符号及指定奇值无理性仍未决。
+- 持久窗口 `odd_cube_high_prime_296`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 295；最近正式复盘 295；其后 0 轮。
+- 完成研究轮 296；最近正式复盘 295；其后 1 轮。
 - 连续未改善可行性 0 轮；现在须复盘：否。
 - 正式复盘已处理至第295轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
 - 默认复盘 299；最迟 303；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 在恰好整化的同一因子上求两段实际费用。按 q≤D 的安全上率7计，q≥7D 须有小于 6log4−7 的上率，或联合改进两段。
-2. 用固定有理试值的分子整除判据筛去会转移分母的高位选择，并核先评价后的实际费用。
-3. 若大素数部分只有随支撑增长的安全界，比较第291轮权七平移逼近的既约分母，再选有新完整预算的窗口。
+1. 对留有非零活动首项的高带局部矩阵，查能否构造无界的行列式约分上界，并包含新支撑引起的全部素数。
+2. 若坚持高段上率小于1.317766，同一子列的小素数至少须分担0.1802307435。若小素数仍为零率，则直接以总门槛6log4为目标。
+3. 分别核本原乘子和反设有理评价后的最小分母。若缺少新的全高段机制，按原节奏比较第291轮的既约分母路线。
 
 ## 全路线状态
 
@@ -55,13 +55,14 @@
 | χ−8 双余类 Markov 逼近的完整分母 | `closed_implementation` | 实际c_s恒奇。扣除全部二处及已证奇素数内容后，完整剩余分母的对数二次率仍为11log2，目标尺度的线性上界未付。 |
 | 全奇权对角Padé正平方的实际分母 | `parked` | 权七至X的可能例外至多O((log X)²)。旧指定射线已排除，真实判别式的奇导子按幂增长。仅以奇素数带控制所有剩余阶数仍缺原Z_d的带内公因数。 |
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
-| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 权七六带、全奇权指定比例带都可逐项整化。恰好整化时带外实际费用未控。六带再置零两位已强制本原净下率≥12−6log4。 |
+| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 每个固定奇权的q≤sD费用已降至零率。权七大段本原下率≥1.4979967435、现有上界4541，最优选择是否越过6log4仍未决。 |
 
 ## 恢复所需证据
 
-- [research/odd_cube_second_layer_budget_round295.md](../research/odd_cube_second_layer_budget_round295.md)
-- [research/odd_cube_second_layer_control_round295.md](../research/odd_cube_second_layer_control_round295.md)
-- [research/odd_cube_second_layer_real_round295.md](../research/odd_cube_second_layer_real_round295.md)
+- [research/odd_cube_high_tail_round296.md](../research/odd_cube_high_tail_round296.md)
+- [research/odd_cube_high_tail_construction_round296.md](../research/odd_cube_high_tail_construction_round296.md)
+- [research/odd_cube_high_tail_bounds_round296.md](../research/odd_cube_high_tail_bounds_round296.md)
+- [research/odd_cube_high_tail_local_round296.md](../research/odd_cube_high_tail_local_round296.md)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 40,
+  "revision": 42,
   "updated_at": "2026-12-11",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,7 +22,7 @@
     ]
   },
   "review": {
-    "last_completed_round": 295,
+    "last_completed_round": 296,
     "last_global_review_round": 295,
     "default_interval": 4,
     "maximum_interval": 8,
@@ -31,36 +31,37 @@
     "evidence": "research/odd_cube_second_layer_round295.md"
   },
   "current_task": {
-    "id": "round295_second_prime_layer",
-    "round": 295,
+    "id": "round296_actual_high_prime_tail",
+    "round": 296,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_second_layer_295",
-    "entry": "research/odd_cube_second_layer_round295.md",
-    "deliverable": "确定的整多项式使权七六带全部分母层消失并保住 −6log4。两位整值也置零的同一因子有至少12的带外费用，指定高带的有理评价变体付14。每个固定奇权均可局部整化。",
-    "next_decisive_question": "恰好整化的提升上，能否让 q≤D 与 q≥7D 的实际本原分母对数之和按 DN 的上率严格小于 6log4？",
-    "pass_condition": "真实模平方矩阵和全部带内层由同一整因子消去。已判两类确定提升的全净符号，给恰好整化的剩余判据和显式安全上界。",
-    "stop_condition": "一轮到期。保留六带整化作为下一数值窗口的准入进展。两位整值也全部置零的本原实现已被严格正净下界排除。",
+    "window_id": "odd_cube_high_prime_296",
+    "entry": "research/odd_cube_high_tail_round296.md",
+    "deliverable": "在保持权七实率的同一提升上做到q≤7D零率。全高段实际下率至少1.4979967435，上率界4541。明确单参数提升的净下率为正。",
+    "next_decisive_question": "能否用行列式系数的局部相消把高段上率压到6log4以下，或在允许小素数分担时达到1.317766？",
+    "pass_condition": "给出完整小素数零率、真正的本原下界、整个高尾支持上界，及明确同一提升的全净符号。",
+    "stop_condition": "一轮到期。局部结构与完整上界有进展，最优高位的符号及指定奇值无理性仍未决。",
     "must_read": [
-      "research/odd_cube_second_layer_budget_round295.md",
-      "research/odd_cube_second_layer_control_round295.md",
-      "research/odd_cube_second_layer_real_round295.md"
+      "research/odd_cube_high_tail_round296.md",
+      "research/odd_cube_high_tail_construction_round296.md",
+      "research/odd_cube_high_tail_bounds_round296.md",
+      "research/odd_cube_high_tail_local_round296.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_second_layer_round295.md",
-      "research/odd_cube_second_layer_budget_round295.md",
-      "research/odd_cube_second_layer_control_round295.md",
-      "research/odd_cube_second_layer_real_round295.md",
-      "research/odd_cube_second_layer_local_round295.md",
-      "research/verify_odd_cube_second_layer_round295.py",
-      "research/verify_odd_cube_axis_round295.py",
-      "research/verify_odd_cube_outside_round295.py",
-      "research/odd_cube_second_layer_charter_round295.md"
+      "research/odd_cube_high_tail_round296.md",
+      "research/odd_cube_high_tail_construction_round296.md",
+      "research/odd_cube_high_tail_bounds_round296.md",
+      "research/odd_cube_high_tail_local_round296.md",
+      "research/odd_cube_high_tail_real_round296.md",
+      "research/odd_cube_high_tail_audit_round296.md",
+      "research/verify_odd_cube_high_tail_round296.py",
+      "research/verify_odd_cube_high_tail_local_round296.py",
+      "research/odd_cube_high_tail_charter_round296.md"
     ],
     "next_actions": [
-      "在恰好整化的同一因子上求两段实际费用。按 q≤D 的安全上率7计，q≥7D 须有小于 6log4−7 的上率，或联合改进两段。",
-      "用固定有理试值的分子整除判据筛去会转移分母的高位选择，并核先评价后的实际费用。",
-      "若大素数部分只有随支撑增长的安全界，比较第291轮权七平移逼近的既约分母，再选有新完整预算的窗口。"
+      "对留有非零活动首项的高带局部矩阵，查能否构造无界的行列式约分上界，并包含新支撑引起的全部素数。",
+      "若坚持高段上率小于1.317766，同一子列的小素数至少须分担0.1802307435。若小素数仍为零率，则直接以总门槛6log4为目标。",
+      "分别核本原乘子和反设有理评价后的最小分母。若缺少新的全高段机制，按原节奏比较第291轮的既约分母路线。"
     ]
   },
   "routes": [
@@ -525,10 +526,19 @@
         "research/odd_cube_second_layer_local_round295.md",
         "research/verify_odd_cube_second_layer_round295.py",
         "research/verify_odd_cube_axis_round295.py",
-        "research/verify_odd_cube_outside_round295.py"
+        "research/verify_odd_cube_outside_round295.py",
+        "research/odd_cube_high_tail_charter_round296.md",
+        "research/odd_cube_high_tail_round296.md",
+        "research/odd_cube_high_tail_construction_round296.md",
+        "research/odd_cube_high_tail_bounds_round296.md",
+        "research/odd_cube_high_tail_local_round296.md",
+        "research/odd_cube_high_tail_real_round296.md",
+        "research/odd_cube_high_tail_audit_round296.md",
+        "research/verify_odd_cube_high_tail_round296.py",
+        "research/verify_odd_cube_high_tail_local_round296.py"
       ],
-      "gap": "权七六带、全奇权指定比例带都可逐项整化。恰好整化时带外实际费用未控。六带再置零两位已强制本原净下率≥12−6log4。",
-      "reopen_condition": "在同一个保持实率的因子上对尚未整化的两端给出实际本原或有理评价费用。不得将带内更多分子整除或扩大区间后的旧次数常数充作总节省。"
+      "gap": "每个固定奇权的q≤sD费用已降至零率。权七大段本原下率≥1.4979967435、现有上界4541，最优选择是否越过6log4仍未决。",
+      "reopen_condition": "在同一实率保持的因子上，用与裸矩有不同非整部分的局部余类压低整个高段的实际特征多项式或固定评价分母。须处理所有新增极点及真实系数高度。"
     }
   ],
   "claims": [
@@ -7118,6 +7128,148 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c296_finite_checks",
+      "type": "finite_certificate",
+      "statement": "权七小数截断型的18个变号数、24个三阶子式、13条同步链长已精确复算。原裸矩阵在D=24、q=181时的64阶角块秩为59。",
+      "scope": "前述有限域量依所审型归约。另用有理区间核验谱下界常数及全部截断高度，权三四个小规模原矩阵检验分歧扩张中的稳定秩。",
+      "dependencies": [
+        "c295_replay"
+      ],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_high_tail_round296.py",
+          "position": "变号数、三列矩、二项式链、严格有理界",
+          "sha256": "d29620dc855cc24534f1b826031a2d013e6aada3f61a00111a22f833e20926ce"
+        },
+        {
+          "path": "research/verify_odd_cube_high_tail_local_round296.py",
+          "position": "上层余块、稳定像及64阶裸角块",
+          "sha256": "ac5b2db174227b4c5753397ab07c7cf07013c10ad3c7ae047caf39425605a91d"
+        }
+      ],
+      "audit": "两个脚本均运行通过。有限计算参与公式中的明确子式或反例，全序列估计另有证明。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c296_low_prime_control",
+      "type": "reviewed_written_structure",
+      "statement": "权七有确定正因子使q≤7D的真实本原费用为o(DN)，并保实率−6log4。紧次数版的坐标次数≤70D。另一版保持上轮每个良好p的全部模p⁷系数。",
+      "scope": "良好素数逐项整，剩余一次素数、高次幂和端点合计为零率。通用小素数方程与Hensel提升逐个覆盖所有固定奇权，常数可依权而异。",
+      "dependencies": [
+        "c295_local_control",
+        "c295_all_odd",
+        "c296_finite_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_high_tail_construction_round296.md",
+          "position": "式(1)–(3)、缓增K、Bernstein升次和逐权次数",
+          "sha256": "7a906e04c47dc1dcc9b71e17de4ff97451100e74f520865c89fe8cb50b05297c"
+        },
+        {
+          "path": "research/odd_cube_high_tail_audit_round296.md",
+          "position": "覆盖小素数的各项核查",
+          "sha256": "4dcb6abfd0d331b1a4981e2d324a10b9cc4ef30ed8623441d10bbe1e6bf97b16"
+        }
+      ],
+      "audit": "独立核过非平凡复二次组合的秩、剩余域解数、同余实际位移、固定次数、CRT高度。完整旧余类版用不同次数常数。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c296_root_difference_bound",
+      "type": "reviewed_written_structure",
+      "statement": "当F≥1、目标矩阵为I且维持−(s−1)log4实率，全部本原系数费用下率至少为二项尾概率公式(6a)。权七下界1.49799674353379…，小素数与六段零率时全部由大素数承担。",
+      "scope": "比较有理系数行列式的根差，容许重根。此下界用于本原清分母，通常不能转给固定有理评价后的既约分母。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c292_real_tensor",
+        "c296_finite_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_high_tail_bounds_round296.md",
+          "position": "式(6)、(6a)及单边谱比较",
+          "sha256": "ac89179ebb352df39fcdaf5eacd96c14eb19517dc5a3b30533c3fc24afed5a8e"
+        },
+        {
+          "path": "research/odd_cube_high_tail_audit_round296.md",
+          "position": "正负谱、重复根与两端点下界",
+          "sha256": "4dcb6abfd0d331b1a4981e2d324a10b9cc4ef30ed8623441d10bbe1e6bf97b16"
+        },
+        {
+          "path": "research/odd_cube_high_tail_real_round296.md",
+          "position": "对实际本原费用的独立核算",
+          "sha256": "c84687debb1a6d94b0c7dd737683cc0144703562dcefe97f0818d663e816132d"
+        }
+      ],
+      "audit": "独立重做Hilbert子式符号、交叉对数误差、根差分母及张量条件分布，并以有理端点核过数值。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c296_bare_local_tail",
+      "type": "reviewed_written_structure",
+      "statement": "高段若相对裸矩阵只有整扰动，在21D/2<q<14D一段权七本原下率至少186/128。整个7D<q<14D有整扰动时，下界升至6(ζ(2)−ζ(7))。",
+      "scope": "裸矩及归一常数矩阵的整扰动，逐系数F≡1 mod q⁷充分。一般固定奇权相应全段下界(s−1)(ζ(2)−ζ(s))。有理评价另由Schur余块决定。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c296_finite_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_high_tail_local_round296.md",
+          "position": "裸角块、分歧扩张、式(2)–(7)",
+          "sha256": "51226a0ff4e22812d96537d25d0319a454aee7104c57d9858d919fceb6786b34"
+        },
+        {
+          "path": "research/verify_odd_cube_high_tail_local_round296.py",
+          "position": "原始部分分式直接复算",
+          "sha256": "ac5b2db174227b4c5753397ab07c7cf07013c10ad3c7ae047caf39425605a91d"
+        }
+      ],
+      "audit": "分别核饱和置换、同步层及非同步可逆张量块，并检验角块退化实例。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c296_global_high_variants",
+      "type": "reviewed_written_structure",
+      "statement": "权七紧次数族使q>976D终段无实际分母，大段上率至多4541。在同一族内确定一个参数后，115D<q<118D的实际本原和固定评价费用率为21，净下率至少21−6log4。整段CRT付零的另一因子丧失实处衰减。",
+      "scope": "费用及实率按各自同一因子结算。保留上轮原F_int全部内带位的单参数版本在另一条高带付483。全尾同余的实处障碍允许任意符号整数代表。",
+      "dependencies": [
+        "c296_low_prime_control",
+        "c296_finite_checks",
+        "c294_deep_evaluation"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_high_tail_construction_round296.md",
+          "position": "式(4)–(5)的两段系数约束与费率",
+          "sha256": "7a906e04c47dc1dcc9b71e17de4ff97451100e74f520865c89fe8cb50b05297c"
+        },
+        {
+          "path": "research/odd_cube_high_tail_bounds_round296.md",
+          "position": "原支撑二次系数、共同参数与全尾CRT",
+          "sha256": "ac89179ebb352df39fcdaf5eacd96c14eb19517dc5a3b30533c3fc24afed5a8e"
+        },
+        {
+          "path": "research/odd_cube_high_tail_real_round296.md",
+          "position": "实际首项的有限阶投影下界(1)–(4)",
+          "sha256": "c84687debb1a6d94b0c7dd737683cc0144703562dcefe97f0818d663e816132d"
+        }
+      ],
+      "audit": "核原尺度最高层二项式满秩、各素数共用一个参数的赋值尾和，以及高度与实际支撑联动。4541是上界，21属于明确序列。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -8344,6 +8496,49 @@
       ],
       "scope": "原两系数、扩大高位支撑、额外两位整除及指定带外残值分别结算。对所有固定奇权得到带内方法。",
       "reopen_condition": "在同一个保持实率的因子上对尚未整化的两端给出实际本原或有理评价费用。不得将带内更多分子整除或扩大区间后的旧次数常数充作总节省。"
+    },
+    {
+      "id": "d296_high_tail_open",
+      "round": 296,
+      "decision": "保留上轮的六段整性，以不引入新尾部的高位选择、锚极点及全素数实际费用作为新机制。",
+      "claim_ids": [
+        "c295_local_control",
+        "c295_exterior_cost"
+      ],
+      "evidence": [
+        "research/odd_cube_high_tail_charter_round296.md",
+        "research/odd_cube_second_layer_budget_round295.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_high_tail_charter_round296.md",
+        "research/odd_cube_second_layer_budget_round295.md"
+      ],
+      "scope": "以权七为主，固定奇权另核。"
+    },
+    {
+      "id": "d296_high_tail_settlement",
+      "round": 296,
+      "decision": "保留低素数零率构造。裸矩阵整扰动达不到指定高段目标，典型单参数与全尾常数同余也已有严格代价。优化高段是否越过总实率仍未决。",
+      "claim_ids": [
+        "c296_finite_checks",
+        "c296_low_prime_control",
+        "c296_root_difference_bound",
+        "c296_bare_local_tail",
+        "c296_global_high_variants"
+      ],
+      "evidence": [
+        "research/odd_cube_high_tail_round296.md",
+        "research/odd_cube_high_tail_construction_round296.md",
+        "research/odd_cube_high_tail_bounds_round296.md",
+        "research/odd_cube_high_tail_local_round296.md",
+        "research/odd_cube_high_tail_real_round296.md",
+        "research/odd_cube_high_tail_audit_round296.md",
+        "research/verify_odd_cube_high_tail_round296.py",
+        "research/verify_odd_cube_high_tail_local_round296.py",
+        "research/odd_cube_high_tail_charter_round296.md"
+      ],
+      "scope": "对每一对象分别结算本原乘子与固定有理评价。局部和谱必要条件均逐权注明。",
+      "reopen_condition": "在同一实率保持的因子上，用与裸矩有不同非整部分的局部余类压低整个高段的实际特征多项式或固定评价分母。须处理所有新增极点及真实系数高度。"
     }
   ],
   "windows": [
@@ -8748,6 +8943,18 @@
       "status": "closed",
       "decision_id": "d295_second_open",
       "reopening_decision_id": "d295_second_open"
+    },
+    {
+      "id": "odd_cube_high_prime_296",
+      "kind": "global_high_prime_tail",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 296,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d296_high_tail_open",
+      "reopening_decision_id": "d296_high_tail_open"
     }
   ],
   "completed_rounds": [
@@ -9267,6 +9474,26 @@
         "research/verify_odd_cube_axis_round295.py",
         "research/verify_odd_cube_outside_round295.py",
         "research/odd_cube_second_layer_charter_round295.md"
+      ]
+    },
+    {
+      "round": 296,
+      "kind": "actual_high_prime_cost_and_uniform_small_prime_control",
+      "feasibility_progress": true,
+      "numeric_admission": false,
+      "feasibility_change": "同一因子保实率，第295轮的低素数上率7改进为实际零率，全部素数上界由47688改进至4541。首次得到该族整个大段的真实本原费用下界，完整负上率仍缺。",
+      "window_id": "odd_cube_high_prime_296",
+      "report": "research/odd_cube_high_tail_round296.md",
+      "outputs": [
+        "research/odd_cube_high_tail_round296.md",
+        "research/odd_cube_high_tail_construction_round296.md",
+        "research/odd_cube_high_tail_bounds_round296.md",
+        "research/odd_cube_high_tail_local_round296.md",
+        "research/odd_cube_high_tail_real_round296.md",
+        "research/odd_cube_high_tail_audit_round296.md",
+        "research/verify_odd_cube_high_tail_round296.py",
+        "research/verify_odd_cube_high_tail_local_round296.py",
+        "research/odd_cube_high_tail_charter_round296.md"
       ]
     }
   ]

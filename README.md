@@ -4,7 +4,7 @@
 
 **当前结论：ζ(5) 的绝对版沿用固定上游形式化并完成本地桥接；本项目尚未得到 ζ(7)、3ζ(3)+ζ(5) 或后续指定 ζ/L 值的新无理性定理。** 已有成果包括已知定理的具体数值推论、全尺度结构引理、有限尺度的完整参数族排除，以及范围明确的算术和解析障碍。
 
-研究记录更新至第295轮（2026-12-11）。对权七，一组确定的混合多项式提升可将 \(D<p<7D\) 的六段分母全部消去，保留真实行列式的 \(-6\log4\) 对数衰减率。若整化后再把两位整值置零，带外的本原分母费用下率至少为 12，清分母后的净下率严格为正。恰好整化时的全素数净符号仍未定。每个固定奇权都有对应的局部构造。[第295轮结算](research/odd_cube_second_layer_round295.md) · [确定提升与全素数预算](research/odd_cube_second_layer_budget_round295.md)
+研究记录更新至第296轮（2026-12-11）。对权七，一组确定的高位系数使 \(q\le7D\) 的本原分母合计只有 \(o(DN)\) 的对数费用，同时保留实处率 \(-6\log4\)。在这组条件下，大素数费用除以 \(DN\) 的下极限至少为 \(1.4979967435\ldots\)，超过指定门槛 \(1.317766\)。对一个明确的单参数提升，单独一段大素数就付 \(21+o(1)\)，清分母后增长。优化所有高位能否使总费用低于 \(6\log4\) 仍待证明。小素数整化与谱下界对每个固定奇权成立。[第296轮结算](research/odd_cube_high_tail_round296.md) · [本原分母下界与实处证明](research/odd_cube_high_tail_bounds_round296.md)
 
 ## 从哪里开始
 
@@ -17,7 +17,7 @@
 | 数据恢复、证书复核与 Lean 构建 | [复现指南](docs/REPRODUCIBILITY.md) |
 | 原始论文、版本与阅读地图 | [文献指南](docs/BIBLIOGRAPHY.md) · [文献库](literature/README.md) |
 | 恢复当前目标、路线与下一命题 | [当前STATE](research/STATE.md) · [长期goal](docs/RESEARCH_GOAL.md) |
-| 最新研究结算与宏观选择 | [第295轮六段深层约分与带外费用](research/odd_cube_second_layer_round295.md) · [第294轮双混合方向与外带分母](research/odd_cube_two_direction_round294.md) · [第293轮混合多项式与实际降秩](research/odd_cube_mixed_round293.md) · [第292轮全奇权正积分](research/odd_cube_round292.md) · [第291轮权七突破口与秩一平移](research/zeta7_opportunities_round291.md) · [第290轮连续零系数及复盘](research/zeta7_symbol_contact_round290.md) · [第289轮八层共同整除与实际分母](research/zeta7_polynomial_content_round289.md) · [第288轮纯权七正矩](research/zeta7_contact_round288.md) |
+| 最新研究结算与宏观选择 | [第296轮全部大素数的本原费用](research/odd_cube_high_tail_round296.md) · [第295轮六段深层约分](research/odd_cube_second_layer_round295.md) · [第294轮双混合方向与外带分母](research/odd_cube_two_direction_round294.md) · [第293轮混合多项式与实际降秩](research/odd_cube_mixed_round293.md) · [第292轮全奇权正积分](research/odd_cube_round292.md) · [第291轮权七突破口与秩一平移](research/zeta7_opportunities_round291.md) · [第290轮连续零系数及复盘](research/zeta7_symbol_contact_round290.md) · [第289轮八层共同整除与实际分母](research/zeta7_polynomial_content_round289.md) · [第288轮纯权七正矩](research/zeta7_contact_round288.md) |
 | 其他长期研究也可复用的组织方法 | [持久工作协议](docs/LONG_RESEARCH_WORKFLOW.md) |
 
 ## 研究成果概览
