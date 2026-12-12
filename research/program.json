@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 45,
+  "revision": 46,
   "updated_at": "2026-12-12",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,44 +22,46 @@
     ]
   },
   "review": {
-    "last_completed_round": 298,
-    "last_global_review_round": 295,
+    "last_completed_round": 299,
+    "last_global_review_round": 299,
     "default_interval": 4,
     "maximum_interval": 8,
     "rounds_without_feasibility_progress": 0,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
-    "evidence": "research/odd_cube_second_layer_round295.md"
+    "evidence": "research/odd_cube_content_round299.md"
   },
   "current_task": {
-    "id": "round298_linear_gram_weight",
-    "round": 298,
+    "id": "round299_determinant_content",
+    "round": 299,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_linear_298",
-    "entry": "research/odd_cube_linear_round298.md",
-    "deliverable": "任意固定奇权可用辅助素数证明局部线性响应可逆，次数常数随权至多约2s。权七六伸缩全费用上界从4520降至2934/7，原目标带和相邻带均整。",
-    "next_decisive_question": "令H为条目最小公分母，g为清整后特征多项式的内容。能否沿同一子列使 log(g)/(DN) 严格超过 log(H)/D−(s−1)log4 一个正余量？",
-    "pass_condition": "证明通用满射、低段零费率、全素数上界和正行列式实率。权七另核42个六伸缩有理矩和15个原矩。",
-    "stop_condition": "一轮到期。上界仍高于所需阈值，单靠条目共同分母已不足。未认定任一新数值结论。",
+    "window_id": "odd_cube_content_299",
+    "entry": "research/odd_cube_content_round299.md",
+    "deliverable": "权七同一新权的系数共同约分率至少188/7，其中8为新增节省。逐权另得随权二次增长的约分保证。已正式复盘。",
+    "next_decisive_question": "能否在同一权上用有理恒等式同时消去12D<q<69D各重极点的多层，或直接实现特征多项式高次共同整除？",
+    "pass_condition": "已定位实际条目分母、证明全部系数共同约分，算出指定参数盒通常选择的两段准确深度，并核查全素数余量。",
+    "stop_condition": "一轮到期。通常选择在两段付45，超过6log4。尚未排除全部特殊选择，亦未取得无理性定理。",
     "must_read": [
-      "research/odd_cube_linear_round298.md",
-      "research/odd_cube_linear_uniform_round298.md",
-      "research/odd_cube_linear_six_round298.md",
-      "research/odd_cube_linear_tail_round298.md"
+      "research/odd_cube_content_round299.md",
+      "research/odd_cube_content_full_round299.md",
+      "research/odd_cube_content_depth_round299.md",
+      "research/odd_cube_content_matching_round299.md",
+      "research/odd_cube_content_uniform_round299.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_linear_round298.md",
-      "research/odd_cube_linear_uniform_round298.md",
-      "research/odd_cube_linear_local_round298.md",
-      "research/odd_cube_linear_six_round298.md",
-      "research/odd_cube_linear_tail_round298.md",
-      "research/verify_odd_cube_linear_round298.py",
-      "research/odd_cube_linear_charter_round298.md"
+      "research/odd_cube_content_round299.md",
+      "research/odd_cube_content_full_round299.md",
+      "research/odd_cube_content_depth_round299.md",
+      "research/odd_cube_content_uniform_round299.md",
+      "research/odd_cube_content_inner_round299.md",
+      "research/odd_cube_content_matching_round299.md",
+      "research/verify_odd_cube_content_round299.py",
+      "research/odd_cube_content_charter_round299.md"
     ],
     "next_actions": [
-      "第299轮按期正式复盘，比较全奇权本原内容与纯权七既约分母等路线。",
-      "对六伸缩线性权检查6D<q≤78D+6的系数实际约分，区分共同分母、特征多项式内容与固定评价。",
-      "逐权需要超过(s−1)log(5/4)的本原约分收益，实际所需阈值随同一H变化。"
+      "优先研究在整段同时生效的高阶有理消去。对H率438的权七族，中间段单独就需平均约掉超过6−6log4/57层。",
+      "对任何新权重算真实H、系数公因数、其余素数和实处率。避免以局部秩亏替代本原费用。",
+      "若仍只能逐素数节省一层，回到权七平移矩的完整既约分母比较。"
     ]
   },
   "routes": [
@@ -550,10 +552,18 @@
         "research/odd_cube_linear_six_round298.md",
         "research/odd_cube_linear_tail_round298.md",
         "research/verify_odd_cube_linear_round298.py",
-        "research/odd_cube_linear_charter_round298.md"
+        "research/odd_cube_linear_charter_round298.md",
+        "research/odd_cube_content_round299.md",
+        "research/odd_cube_content_full_round299.md",
+        "research/odd_cube_content_depth_round299.md",
+        "research/odd_cube_content_uniform_round299.md",
+        "research/odd_cube_content_inner_round299.md",
+        "research/odd_cube_content_matching_round299.md",
+        "research/verify_odd_cube_content_round299.py",
+        "research/odd_cube_content_charter_round299.md"
       ],
-      "gap": "各奇权已有线性修正和辅助素数满秩证明。权七全费用上界2934/7，仍须在同一序列上使本原费用低于6log4。",
-      "reopen_condition": "须直接估计实际特征多项式内容或给出跨越条目通分障碍的新机制。权七六伸缩版主量在6D<q≤78D+6。"
+      "gap": "权七新代表的最小条目公分母率438，系数共同约分下率188/7，本原费用上率2878/7。指定参数盒中比例趋于1的选择仅两段就付45。尚未找到足额约分的特殊选择。",
+      "reopen_condition": "需用同一权在大段同时消去多个极点阶数或直接控制系数的高次共同整除，并重算全部费用。单层单角的重复不够。"
     }
   ],
   "claims": [
@@ -7611,6 +7621,141 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c299_checks",
+      "type": "finite_certificate",
+      "statement": "权三实际九阶铅笔十个系数在67处给v(H)=2,v(g)=12,v(u)=6。熵界、内段秩和276个调和跳点检验通过。",
+      "scope": "固定算例及常数，只核具体项。",
+      "dependencies": [
+        "c298_certificates"
+      ],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_content_round299.py",
+          "position": "完整脚本",
+          "sha256": "f1e6e8da09eb86d9ebb6c9b59c38046fcd00bc40852ab1c86de45cb0de2300e9"
+        }
+      ],
+      "audit": "直接取原极点的有理矩和全部系数的最大公因数。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c299_corner",
+      "type": "reviewed_written_structure",
+      "statement": "六伸缩下可保留七层实际条目分母，把第七层压到单角。另在8.9D至10D加一位的独立族有内容下率7.1。",
+      "scope": "新代表，10D以上只保证指定可达位移的最高层。原最小代表仅有判据。",
+      "dependencies": [
+        "c298_linear_response",
+        "c298_six",
+        "c299_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_content_inner_round299.md",
+          "position": "式(1)至(8)",
+          "sha256": "0fee00ce2c37a120bfa6726dc8e618a75c2313589c6c991a99636ef4092f0bf5"
+        }
+      ],
+      "audit": "核对了缺项引理条件、变端点、实处余量和第二位可达范围。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c299_faces",
+      "type": "reviewed_written_structure",
+      "statement": "外段给出匹配取等的面矩阵判据与总秩亏的一半下界。两组正交族在最外段实现额外26/7和54/7的节省。",
+      "scope": "正交族扩大支撑至12D、20D，完整上界不敌旧界。",
+      "dependencies": [
+        "c298_row_bound",
+        "c298_six",
+        "c299_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_content_matching_round299.md",
+          "position": "分歧缩放、面矩阵与Rodrigues正交",
+          "sha256": "fd57a732fdddcf2e3ce6eefe4e7d09fcb405e80ff7f2d1ba1d4bba574f2646bf"
+        }
+      ],
+      "audit": "独立排列分析，按坐标核极点真实消阶。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c299_full",
+      "type": "reviewed_written_structure",
+      "statement": "权七11D支撑中有确定序列使最小条目公分母率为438，系数内容下率至少188/7，本原上率至多2878/7。",
+      "scope": "六伸缩的重新选择，保持正性及原实率。未推断第298轮原代表的未知余类。",
+      "dependencies": [
+        "c298_content",
+        "c299_corner",
+        "c299_faces",
+        "c299_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_content_full_round299.md",
+          "position": "两段单角、Euler跳点与全体系数",
+          "sha256": "d0b8365cd0d144cd897a9f40174e9e5b435303e1e4a4ce667fb87294e7223d39"
+        },
+        {
+          "path": "research/verify_odd_cube_content_round299.py",
+          "position": "熵与跳点检验",
+          "sha256": "f1e6e8da09eb86d9ebb6c9b59c38046fcd00bc40852ab1c86de45cb0de2300e9"
+        }
+      ],
+      "audit": "差分前后各自的Euler算子次序及跳点非零经独审。旧界已有的18+6/7没有重复扣减。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c299_depth",
+      "type": "reviewed_written_structure",
+      "statement": "在指定参数盒内比例趋于1的选择可同时满足全H，且两段内容率恰为5与3，剩余本原费用率为30与15。",
+      "scope": "存在确定选择，兼顾每个固定有理评价。排除该类通常参数，未排除所有特选。",
+      "dependencies": [
+        "c299_full",
+        "c296_global_high_variants"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_content_depth_round299.md",
+          "position": "正特征矩阵铅笔、第二段三角响应与截断期望",
+          "sha256": "24407d073279023528bb02eedd3a59b19fb4ee7818a281562a0fb9c42aadd037"
+        }
+      ],
+      "audit": "独审核过正特征Wronskian退化、两变量截断和共同参数计数。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c299_uniform",
+      "type": "reviewed_written_structure",
+      "statement": "任意固定奇权有正权使同一最小公分母下的内容下率至少dL/2+3L²/5。随权该保证值为(11/10+o(1))s²。",
+      "scope": "先固定权，后比较常数。全费用上界仍按三次增长。与权七六伸缩版分别核算。",
+      "dependencies": [
+        "c298_uniform",
+        "c299_full",
+        "c299_depth"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_content_uniform_round299.md",
+          "position": "单角、最外段和大权实处熵",
+          "sha256": "a7e3543aad257cc7c4b9f035a95fb64a0088aedf1ccbce944c36a1477ac1279d"
+        }
+      ],
+      "audit": "逐权核算。补明第298轮原尾界中M≤s条件在固定M>s时的推广。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -8967,6 +9112,49 @@
       ],
       "scope": "全费用上界改善。未得负净率，未完成数值目标。",
       "reopen_condition": "须直接估计实际特征多项式内容或给出跨越条目通分障碍的新机制。权七六伸缩版主量在6D<q≤78D+6。"
+    },
+    {
+      "id": "d299_content_open",
+      "round": 299,
+      "decision": "按用户要求在同一条目最小公分母下研究特征多项式的内容，以角项保留最高分母并显式压缩其余行。",
+      "claim_ids": [
+        "c298_content",
+        "c298_six"
+      ],
+      "evidence": [
+        "research/odd_cube_content_charter_round299.md",
+        "research/odd_cube_linear_round298.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_content_charter_round299.md",
+        "research/odd_cube_content_inner_round299.md"
+      ],
+      "scope": "固定奇权的单值正Gram及权七六伸缩。"
+    },
+    {
+      "id": "d299_content_and_review",
+      "round": 299,
+      "decision": "结束单角窗口并复盘全部22条路线。保留直接研究共同约分的优先级，要求可跨素数同时高阶消去的新机制。平移矩保留为对照。",
+      "claim_ids": [
+        "c299_checks",
+        "c299_corner",
+        "c299_faces",
+        "c299_full",
+        "c299_depth",
+        "c299_uniform"
+      ],
+      "evidence": [
+        "research/odd_cube_content_round299.md",
+        "research/odd_cube_content_full_round299.md",
+        "research/odd_cube_content_depth_round299.md",
+        "research/odd_cube_content_uniform_round299.md",
+        "research/odd_cube_content_inner_round299.md",
+        "research/odd_cube_content_matching_round299.md",
+        "research/verify_odd_cube_content_round299.py",
+        "research/odd_cube_content_charter_round299.md"
+      ],
+      "scope": "新增节省8，未达数值目标。两段通常参数下界与特殊参数分开。",
+      "reopen_condition": "需用同一权在大段同时消去多个极点阶数或直接控制系数的高次共同整除，并重算全部费用。单层单角的重复不够。"
     }
   ],
   "windows": [
@@ -9407,6 +9595,18 @@
       "status": "closed",
       "decision_id": "d298_linear_open",
       "reopening_decision_id": "d298_linear_open"
+    },
+    {
+      "id": "odd_cube_content_299",
+      "kind": "actual_characteristic_content",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 299,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d299_content_open",
+      "reopening_decision_id": "d299_content_open"
     }
   ],
   "completed_rounds": [
@@ -9985,6 +10185,25 @@
         "research/odd_cube_linear_tail_round298.md",
         "research/verify_odd_cube_linear_round298.py",
         "research/odd_cube_linear_charter_round298.md"
+      ]
+    },
+    {
+      "round": 299,
+      "kind": "common_content_and_review",
+      "feasibility_progress": true,
+      "numeric_admission": false,
+      "feasibility_change": "权七同一对象的完整本原费用上界从2934/7降为2878/7。证明实际H率438、内容下率188/7及通常选择的两段准确内容。",
+      "window_id": "odd_cube_content_299",
+      "report": "research/odd_cube_content_round299.md",
+      "outputs": [
+        "research/odd_cube_content_round299.md",
+        "research/odd_cube_content_full_round299.md",
+        "research/odd_cube_content_depth_round299.md",
+        "research/odd_cube_content_uniform_round299.md",
+        "research/odd_cube_content_inner_round299.md",
+        "research/odd_cube_content_matching_round299.md",
+        "research/verify_odd_cube_content_round299.py",
+        "research/odd_cube_content_charter_round299.md"
       ]
     }
   ]
