@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 47,
+  "revision": 48,
   "updated_at": "2026-12-12",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,7 +22,7 @@
     ]
   },
   "review": {
-    "last_completed_round": 300,
+    "last_completed_round": 301,
     "last_global_review_round": 299,
     "default_interval": 4,
     "maximum_interval": 8,
@@ -31,35 +31,36 @@
     "evidence": "research/odd_cube_content_round299.md"
   },
   "current_task": {
-    "id": "round300_synchronized_content",
-    "round": 300,
+    "id": "round301_dyadic_lifting",
+    "round": 301,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_sync_300",
-    "entry": "research/odd_cube_sync_round300.md",
-    "deliverable": "同一新 Hankel 行列式在两段六、七层同时约掉各自的N−1份，X^(N−2)统一见证。各固定奇权本原费用率达到临界值d log4。",
-    "next_decisive_question": "二处能否在模2仍有大秩时，利用反序后的特征多项式高次整除，在保持正性和实处衰减的条件下取得严格净收益？",
-    "pass_condition": "已算出全素数准确H、g、u及同一正行列式的次阶净增长，给出带奇分母时的二处秩限制。",
-    "stop_condition": "一轮到期。所选代表清整后增长，旧权的内容未决，未证明新的无理性定理。",
+    "window_id": "odd_cube_dyadic_301",
+    "entry": "research/odd_cube_dyadic_round301.md",
+    "deliverable": "成对正投影的高阶二处整除及本原值判别。全盒另有仿射赋值障碍、Hankel 条件负率和一般正定修正的次阶改进。",
+    "next_decisive_question": "能否不用无理性或二进数字分布假设，独立推出某个指定奇值的本原值沿子列至多为D的固定负次幂？",
+    "pass_condition": "核算全部系数与实际正测度，给出反设奇分母的准确最低正整数，另算保留全盒的净量。",
+    "stop_condition": "一轮到期。有理反设可取等号1，无理分支仍以无理性为前提。未获得新的无理性证明。",
     "must_read": [
-      "research/odd_cube_sync_round300.md",
-      "research/odd_cube_sync_rank_one_round300.md",
-      "research/odd_cube_sync_audit_round300.md"
+      "research/odd_cube_dyadic_round301.md",
+      "research/odd_cube_dyadic_lift_round301.md",
+      "research/odd_cube_dyadic_limit_round301.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_sync_round300.md",
-      "research/odd_cube_sync_rank_one_round300.md",
-      "research/odd_cube_sync_audit_round300.md",
-      "research/odd_cube_sync_edges_round300.md",
-      "research/odd_cube_sync_profile_round300.md",
-      "research/odd_cube_sync_hilbert_round300.md",
-      "research/verify_odd_cube_sync_round300.py",
-      "research/odd_cube_sync_charter_round300.md"
+      "research/odd_cube_dyadic_round301.md",
+      "research/odd_cube_dyadic_lift_round301.md",
+      "research/odd_cube_dyadic_limit_round301.md",
+      "research/odd_cube_dyadic_audit_round301.md",
+      "research/odd_cube_dyadic_buffer_round301.md",
+      "research/odd_cube_dyadic_local_round301.md",
+      "research/odd_cube_dyadic_rational_round301.md",
+      "research/verify_odd_cube_dyadic_round301.py",
+      "research/odd_cube_dyadic_charter_round301.md"
     ],
     "next_actions": [
-      "研究二处反序矩阵的大秩幂零约化及其高次提升。需要控制全部系数的赋值，不能只看模2的秩。",
-      "任何候选需重算实际H、g、u和正行列式的实处净量。区分改变有理矩与原权约分。",
-      "若仍须低秩或支付等量实处费用，转回权七平移矩的完整既约分母比较。"
+      "优先核查来自原有理部分分式的独立算术信息。用第301轮式(3)检验候选能否避开低分母有理邻域。",
+      "须推到本原值沿无界子列的幂次衰减，不能只证明本原值趋零或重复倍增轨道判别。",
+      "如无新的独立输入，按既定决策比较权七平移矩的完整既约分母。"
     ]
   },
   "routes": [
@@ -566,10 +567,19 @@
         "research/odd_cube_sync_profile_round300.md",
         "research/odd_cube_sync_hilbert_round300.md",
         "research/verify_odd_cube_sync_round300.py",
-        "research/odd_cube_sync_charter_round300.md"
+        "research/odd_cube_sync_charter_round300.md",
+        "research/odd_cube_dyadic_round301.md",
+        "research/odd_cube_dyadic_lift_round301.md",
+        "research/odd_cube_dyadic_limit_round301.md",
+        "research/odd_cube_dyadic_audit_round301.md",
+        "research/odd_cube_dyadic_buffer_round301.md",
+        "research/odd_cube_dyadic_local_round301.md",
+        "research/odd_cube_dyadic_rational_round301.md",
+        "research/verify_odd_cube_dyadic_round301.py",
+        "research/odd_cube_dyadic_charter_round301.md"
       ],
-      "gap": "新 Hankel 矩的奇分母全部合为秩一极点，六、七层各处仅付6、7次。本原费用率与实处衰减率同为d log4。所选正修正清整后仍有正的(d/2)N log D项。",
-      "reopen_condition": "需在二处以大秩矩阵实现特征多项式高次整除并保留实处衰减，或改变测度下界并证明严格净收益。单纯增加奇素数层数无益。"
+      "gap": "成对投影实现模二半秩、模2^k反序平方零、准确内容2^{kN}。同一选择规则在有理反设下清整最终恰为1。未知指定值的严格本原衰减仍需独立证明。",
+      "reopen_condition": "须有原部分分式或其他独立算术输入，支撑指定值的本原衰减或足够强的低分母邻域排除。仅假定二进轨道不最终周期、重做提升或增大k不够。"
     }
   ],
   "claims": [
@@ -7886,6 +7896,148 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c301_checks",
+      "type": "finite_certificate",
+      "statement": "权三D=12,16样本分别由3、10个正权有理原子实现。另核24个铅笔及有理校准和模素数同余。",
+      "scope": "小规模可行代表。未验证全序列或最小化枚举。",
+      "dependencies": [
+        "c300_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_dyadic_round301.py",
+          "position": "完整脚本",
+          "sha256": "6e1e9dba7522f874ff78213ae322c35edfc51128aef1fd7422aad914ed1dea0d"
+        }
+      ],
+      "audit": "原部分分式与精确有理回代。线性规划仅供选取节点。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c301_lift",
+      "type": "reviewed_written_structure",
+      "statement": "固定奇权的成对正投影达到模二半秩、反序后模2^k平方零，v2([Z^j]det(A+ZJ))≥k(N−j)，实际H=L，g=2^{kN}。",
+      "scope": "新压缩空间N约为sqrt(log2 D)/4。可提取的行列因子占(k−1)N次。另加非负有理原子测度。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c300_dyadic"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_dyadic_lift_round301.md",
+          "position": "式(1)至(8)",
+          "sha256": "301cf0aee872f4a9c6941dedd756a07c783c99f4b14bbdbe8e74acfca2457215"
+        }
+      ],
+      "audit": "独立审查纠正了早期构想中第二轴配对方向，核对实处锥、频率网及行列归一化。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c301_limit",
+      "type": "reviewed_written_structure",
+      "statement": "同一有理最小化规则若目标有理且分母奇部为B，B^N P_D最终恰为1；若无理则log P_D/log D的下极限为−1/8。",
+      "scope": "分支判别。没有识别未知数值属于哪一支，不能循环使用无理分支。",
+      "dependencies": [
+        "c301_lift"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_dyadic_limit_round301.md",
+          "position": "式(1)至(3)",
+          "sha256": "8b4762318e7b222d31d32d6b8490ca596c329a47bdece36693246b5d8c717d8d"
+        }
+      ],
+      "audit": "独立核查模B整提升和定量逼近，将相邻D的指数差上界改为8d。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c301_affine",
+      "type": "reviewed_written_structure",
+      "statement": "d≥4时，保留原全盒实率的条目仿射赋值提升必须截距o(D)、斜率o(1)。",
+      "scope": "保留下界的全盒，允许高角例外。不涵盖一般系数相消。",
+      "dependencies": [
+        "c300_rank_one"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_dyadic_audit_round301.md",
+          "position": "式(3)至(7)",
+          "sha256": "4fd3d7be536226561f6e0660a6b1a5c00aaa18e9d15cc11c7a916747cf7bbe71"
+        }
+      ],
+      "audit": "独立子空间证明，核对加权体积、斜率范围及常数。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c301_buffer",
+      "type": "reviewed_written_structure",
+      "statement": "全盒反设奇部为p且满足所列有限同余时，Hankel 修正的本原净率为−κ，0<κ<1/2，仍须支付log p。纯二幂分母另有净整数1。",
+      "scope": "反设下构造。前六节t=h(N−1)，第七节重新计算。",
+      "dependencies": [
+        "c300_dyadic"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_dyadic_buffer_round301.md",
+          "position": "第1至7节，特别是式(7)至(9)",
+          "sha256": "768ea81633be9640112112cc44baac235d709c58298afdff5c53b263ef739100"
+        }
+      ],
+      "audit": "独立核查第6节单频矩、首一基、模p同余及秩误差。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c301_local",
+      "type": "reviewed_written_structure",
+      "statement": "一般有理正定修正的全盒半秩提升达到t=h(N+1)/2。h与D同阶时净对数的N logD系数为(d−1)/4。",
+      "scope": "允许非 Hankel 修正，实际净量增长。",
+      "dependencies": [
+        "c300_dyadic",
+        "c300_profile"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_dyadic_local_round301.md",
+          "position": "式(1)至(7)",
+          "sha256": "fc22739253f7fac11a02c0605c4f609f4c21ad45ca69f90751c07a16c553b1e9"
+        }
+      ],
+      "audit": "独立Schur补构造。核查二阶矩控逆及前半块主导。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c301_rational",
+      "type": "reviewed_written_structure",
+      "statement": "按有理反设分子分母校准的一般正定全盒，统一平移版清整后为1至2B的奇数。",
+      "scope": "反设依赖的选择与成对投影的无条件规则分开。",
+      "dependencies": [
+        "c301_local"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_dyadic_rational_round301.md",
+          "position": "式(1)至(6)",
+          "sha256": "32145a1b3e70ad9024472e83de90a445778ed55727fe499857fde164a79ba90a"
+        }
+      ],
+      "audit": "核查奇模数提升、二处端点及实际Schur补。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -9329,6 +9481,51 @@
       ],
       "scope": "已证明所选代表仍增长。未排除全部新权或改变实率的构造。",
       "reopen_condition": "需在二处以大秩矩阵实现特征多项式高次整除并保留实处衰减，或改变测度下界并证明严格净收益。单纯增加奇素数层数无益。"
+    },
+    {
+      "id": "d301_dyadic_open",
+      "round": 301,
+      "decision": "按用户要求集中研究素数2的高阶共同整除。用半秩模二约化、二次Schur补提升及成对正投影打破单外积限制。",
+      "claim_ids": [
+        "c300_rank_one",
+        "c300_dyadic"
+      ],
+      "evidence": [
+        "research/odd_cube_dyadic_charter_round301.md",
+        "research/odd_cube_sync_round300.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_dyadic_charter_round301.md",
+        "research/odd_cube_dyadic_lift_round301.md"
+      ],
+      "scope": "每个固定奇权的单值投影，压缩空间与原全盒分开核算。"
+    },
+    {
+      "id": "d301_dyadic_close",
+      "round": 301,
+      "decision": "关闭本轮。模二大秩提升已实现，有理反设下最终清整为1。下一项须提供独立于无理假设的目标特有算术输入。",
+      "claim_ids": [
+        "c301_checks",
+        "c301_lift",
+        "c301_limit",
+        "c301_affine",
+        "c301_buffer",
+        "c301_local",
+        "c301_rational"
+      ],
+      "evidence": [
+        "research/odd_cube_dyadic_round301.md",
+        "research/odd_cube_dyadic_lift_round301.md",
+        "research/odd_cube_dyadic_limit_round301.md",
+        "research/odd_cube_dyadic_audit_round301.md",
+        "research/odd_cube_dyadic_buffer_round301.md",
+        "research/odd_cube_dyadic_local_round301.md",
+        "research/odd_cube_dyadic_rational_round301.md",
+        "research/verify_odd_cube_dyadic_round301.py",
+        "research/odd_cube_dyadic_charter_round301.md"
+      ],
+      "scope": "本原净费用和条件判别有改进，尚未识别未知指定值的无理分支。",
+      "reopen_condition": "须有原部分分式或其他独立算术输入，支撑指定值的本原衰减或足够强的低分母邻域排除。仅假定二进轨道不最终周期、重做提升或增大k不够。"
     }
   ],
   "windows": [
@@ -9793,6 +9990,18 @@
       "status": "closed",
       "decision_id": "d300_sync_open",
       "reopening_decision_id": "d300_sync_open"
+    },
+    {
+      "id": "odd_cube_dyadic_301",
+      "kind": "dyadic_high_rank_lift",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 301,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d301_dyadic_open",
+      "reopening_decision_id": "d301_dyadic_open"
     }
   ],
   "completed_rounds": [
@@ -10409,6 +10618,26 @@
         "research/odd_cube_sync_hilbert_round300.md",
         "research/verify_odd_cube_sync_round300.py",
         "research/odd_cube_sync_charter_round300.md"
+      ]
+    },
+    {
+      "round": 301,
+      "kind": "dyadic_high_rank_lift",
+      "feasibility_progress": true,
+      "numeric_admission": false,
+      "feasibility_change": "压缩正投影的准确整除与统一最小化规则把反设清整结果降至1。全盒一般正定修正的次阶系数由d/2降到(d−1)/4。尚无严格反证。",
+      "window_id": "odd_cube_dyadic_301",
+      "report": "research/odd_cube_dyadic_round301.md",
+      "outputs": [
+        "research/odd_cube_dyadic_round301.md",
+        "research/odd_cube_dyadic_lift_round301.md",
+        "research/odd_cube_dyadic_limit_round301.md",
+        "research/odd_cube_dyadic_audit_round301.md",
+        "research/odd_cube_dyadic_buffer_round301.md",
+        "research/odd_cube_dyadic_local_round301.md",
+        "research/odd_cube_dyadic_rational_round301.md",
+        "research/verify_odd_cube_dyadic_round301.py",
+        "research/odd_cube_dyadic_charter_round301.md"
       ]
     }
   ]

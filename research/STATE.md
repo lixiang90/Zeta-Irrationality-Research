@@ -2,33 +2,33 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 47 · 更新 2026-12-12 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 48 · 更新 2026-12-12 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round300_synchronized_content`；轮次 300；状态 `completed`；主路线 `odd_cube_pure_gram`。
-- 入口：[research/odd_cube_sync_round300.md](../research/odd_cube_sync_round300.md)。
-- 本阶段交付：同一新 Hankel 行列式在两段六、七层同时约掉各自的N−1份，X^(N−2)统一见证。各固定奇权本原费用率达到临界值d log4。
-- 首问题：二处能否在模2仍有大秩时，利用反序后的特征多项式高次整除，在保持正性和实处衰减的条件下取得严格净收益？
-- 通过：已算出全素数准确H、g、u及同一正行列式的次阶净增长，给出带奇分母时的二处秩限制。
-- 停止：一轮到期。所选代表清整后增长，旧权的内容未决，未证明新的无理性定理。
-- 持久窗口 `odd_cube_sync_300`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round301_dyadic_lifting`；轮次 301；状态 `completed`；主路线 `odd_cube_pure_gram`。
+- 入口：[research/odd_cube_dyadic_round301.md](../research/odd_cube_dyadic_round301.md)。
+- 本阶段交付：成对正投影的高阶二处整除及本原值判别。全盒另有仿射赋值障碍、Hankel 条件负率和一般正定修正的次阶改进。
+- 首问题：能否不用无理性或二进数字分布假设，独立推出某个指定奇值的本原值沿子列至多为D的固定负次幂？
+- 通过：核算全部系数与实际正测度，给出反设奇分母的准确最低正整数，另算保留全盒的净量。
+- 停止：一轮到期。有理反设可取等号1，无理分支仍以无理性为前提。未获得新的无理性证明。
+- 持久窗口 `odd_cube_dyadic_301`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 300；最近正式复盘 299；其后 1 轮。
+- 完成研究轮 301；最近正式复盘 299；其后 2 轮。
 - 连续未改善可行性 0 轮；现在须复盘：否。
 - 正式复盘已处理至第299轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
 - 默认复盘 303；最迟 307；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 研究二处反序矩阵的大秩幂零约化及其高次提升。需要控制全部系数的赋值，不能只看模2的秩。
-2. 任何候选需重算实际H、g、u和正行列式的实处净量。区分改变有理矩与原权约分。
-3. 若仍须低秩或支付等量实处费用，转回权七平移矩的完整既约分母比较。
+1. 优先核查来自原有理部分分式的独立算术信息。用第301轮式(3)检验候选能否避开低分母有理邻域。
+2. 须推到本原值沿无界子列的幂次衰减，不能只证明本原值趋零或重复倍增轨道判别。
+3. 如无新的独立输入，按既定决策比较权七平移矩的完整既约分母。
 
 ## 全路线状态
 
@@ -55,13 +55,13 @@
 | χ−8 双余类 Markov 逼近的完整分母 | `closed_implementation` | 实际c_s恒奇。扣除全部二处及已证奇素数内容后，完整剩余分母的对数二次率仍为11log2，目标尺度的线性上界未付。 |
 | 全奇权对角Padé正平方的实际分母 | `parked` | 权七至X的可能例外至多O((log X)²)。旧指定射线已排除，真实判别式的奇导子按幂增长。仅以奇素数带控制所有剩余阶数仍缺原Z_d的带内公因数。 |
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
-| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 新 Hankel 矩的奇分母全部合为秩一极点，六、七层各处仅付6、7次。本原费用率与实处衰减率同为d log4。所选正修正清整后仍有正的(d/2)N log D项。 |
+| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 成对投影实现模二半秩、模2^k反序平方零、准确内容2^{kN}。同一选择规则在有理反设下清整最终恰为1。未知指定值的严格本原衰减仍需独立证明。 |
 
 ## 恢复所需证据
 
-- [research/odd_cube_sync_round300.md](../research/odd_cube_sync_round300.md)
-- [research/odd_cube_sync_rank_one_round300.md](../research/odd_cube_sync_rank_one_round300.md)
-- [research/odd_cube_sync_audit_round300.md](../research/odd_cube_sync_audit_round300.md)
+- [research/odd_cube_dyadic_round301.md](../research/odd_cube_dyadic_round301.md)
+- [research/odd_cube_dyadic_lift_round301.md](../research/odd_cube_dyadic_lift_round301.md)
+- [research/odd_cube_dyadic_limit_round301.md](../research/odd_cube_dyadic_limit_round301.md)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。
