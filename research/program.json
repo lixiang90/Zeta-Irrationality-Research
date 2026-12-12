@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 44,
-  "updated_at": "2026-12-11",
+  "revision": 45,
+  "updated_at": "2026-12-12",
   "goal": {
     "id": "specified_zeta_l_irrationality",
     "status": "active",
@@ -22,7 +22,7 @@
     ]
   },
   "review": {
-    "last_completed_round": 297,
+    "last_completed_round": 298,
     "last_global_review_round": 295,
     "default_interval": 4,
     "maximum_interval": 8,
@@ -31,38 +31,35 @@
     "evidence": "research/odd_cube_second_layer_round295.md"
   },
   "current_task": {
-    "id": "round297_two_high_coefficients",
-    "round": 297,
+    "id": "round298_linear_gram_weight",
+    "round": 298,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_two_high_297",
-    "entry": "research/odd_cube_two_high_round297.md",
-    "deliverable": "整段真降秩并可将实际费用由21降到0，低段零率及实率不变。对非标量整余，其他大素数至少付9。另一紧支撑序列在邻带付154。",
-    "next_decisive_question": "恰好整化的同一提升能否使剩余大素数费率严格低于6log4，特别是抑制118D以上相邻带的实际本原分母？",
-    "pass_condition": "已证明整个目标带的真实秩及准确层数，验证全尾支撑、全素数精确公式和明确提升的净符号。",
-    "stop_condition": "一轮到期。尚未找到负净预算，不把局部整化或逐阶计算式计作数值定理。",
+    "window_id": "odd_cube_linear_298",
+    "entry": "research/odd_cube_linear_round298.md",
+    "deliverable": "任意固定奇权可用辅助素数证明局部线性响应可逆，次数常数随权至多约2s。权七六伸缩全费用上界从4520降至2934/7，原目标带和相邻带均整。",
+    "next_decisive_question": "令H为条目最小公分母，g为清整后特征多项式的内容。能否沿同一子列使 log(g)/(DN) 严格超过 log(H)/D−(s−1)log4 一个正余量？",
+    "pass_condition": "证明通用满射、低段零费率、全素数上界和正行列式实率。权七另核42个六伸缩有理矩和15个原矩。",
+    "stop_condition": "一轮到期。上界仍高于所需阈值，单靠条目共同分母已不足。未认定任一新数值结论。",
     "must_read": [
-      "research/odd_cube_two_high_round297.md",
-      "research/odd_cube_two_high_pencil_round297.md",
-      "research/odd_cube_two_high_denominator_round297.md",
-      "research/odd_cube_two_high_real_round297.md"
+      "research/odd_cube_linear_round298.md",
+      "research/odd_cube_linear_uniform_round298.md",
+      "research/odd_cube_linear_six_round298.md",
+      "research/odd_cube_linear_tail_round298.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_two_high_round297.md",
-      "research/odd_cube_two_high_pencil_round297.md",
-      "research/odd_cube_two_high_denominator_round297.md",
-      "research/odd_cube_two_high_real_round297.md",
-      "research/odd_cube_two_high_local_round297.md",
-      "research/odd_cube_two_high_audit_round297.md",
-      "research/verify_odd_cube_two_high_round297.py",
-      "research/verify_odd_cube_two_high_local_round297.py",
-      "research/verify_odd_cube_two_high_real_round297.py",
-      "research/odd_cube_two_high_charter_round297.md"
+      "research/odd_cube_linear_round298.md",
+      "research/odd_cube_linear_uniform_round298.md",
+      "research/odd_cube_linear_local_round298.md",
+      "research/odd_cube_linear_six_round298.md",
+      "research/odd_cube_linear_tail_round298.md",
+      "research/verify_odd_cube_linear_round298.py",
+      "research/odd_cube_linear_charter_round298.md"
     ],
     "next_actions": [
-      "以仅逐项整化、保低段零率与实率的因子为对象，分析剩余大素数对同一整数Z的真实约分。",
-      "对70D次数的版本，需以确定选择抑制118D<q<20p_*中的二项式满秩贡献，同时覆盖其他大素数。",
-      "如无全区间本原收益的新机制，按原复盘节奏与权七既约分母等现有路线比较。"
+      "第299轮按期正式复盘，比较全奇权本原内容与纯权七既约分母等路线。",
+      "对六伸缩线性权检查6D<q≤78D+6的系数实际约分，区分共同分母、特征多项式内容与固定评价。",
+      "逐权需要超过(s−1)log(5/4)的本原约分收益，实际所需阈值随同一H变化。"
     ]
   },
   "routes": [
@@ -546,10 +543,17 @@
         "research/odd_cube_two_high_audit_round297.md",
         "research/verify_odd_cube_two_high_round297.py",
         "research/verify_odd_cube_two_high_local_round297.py",
-        "research/verify_odd_cube_two_high_real_round297.py"
+        "research/verify_odd_cube_two_high_real_round297.py",
+        "research/odd_cube_linear_round298.md",
+        "research/odd_cube_linear_uniform_round298.md",
+        "research/odd_cube_linear_local_round298.md",
+        "research/odd_cube_linear_six_round298.md",
+        "research/odd_cube_linear_tail_round298.md",
+        "research/verify_odd_cube_linear_round298.py",
+        "research/odd_cube_linear_charter_round298.md"
       ],
-      "gap": "权七目标高段115D<q<118D可以逐项整化，各固定奇权有相应方法。紧次数全大素数上率界4520，恰好整化时能否低于6log4未定。",
-      "reopen_condition": "须在同一恰好整化的无界序列上，控制整个余下高段的实际分母。可从单一整数Z的大素数公因数，或118D以上相邻带的联合局部约分入手。"
+      "gap": "各奇权已有线性修正和辅助素数满秩证明。权七全费用上界2934/7，仍须在同一序列上使本原费用低于6log4。",
+      "reopen_condition": "须直接估计实际特征多项式内容或给出跨越条目通分障碍的新机制。权七六伸缩版主量在6D<q≤78D+6。"
     }
   ],
   "claims": [
@@ -7458,6 +7462,155 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c298_certificates",
+      "type": "finite_certificate",
+      "statement": "权七六伸缩的12种变号数、42个有理响应及七伸缩的15个响应均通过。权三九阶响应行列式模101为30。",
+      "scope": "有限证书。仅证明列出的有理数非零、熵端点和一个位移块。",
+      "dependencies": [
+        "c292_positive_projection"
+      ],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_linear_round298.py",
+          "position": "全部断言与有理部分分式",
+          "sha256": "04b916c1e827a6d4d4f9ad19bb7f78bcf4747196fe8460587cfba426675b743e"
+        }
+      ],
+      "audit": "有理运算结合两种模数。无界提升依赖另列的证明。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c298_linear_response",
+      "type": "reviewed_written_structure",
+      "statement": "直接在配对插入正权，用逐坐标最大位移代表得到每一位相同的线性响应。另有非整倍端点的卷积可逆判据。",
+      "scope": "固定奇权，未舍去的素数。权七七伸缩次数至多14D。",
+      "dependencies": [
+        "c292_frobenius",
+        "c295_local_control",
+        "c296_finite_checks",
+        "c298_certificates"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_linear_local_round298.md",
+          "position": "式(1)至(4)及递增素数提升",
+          "sha256": "862374d88df6915ac01eae6e824f9f804a23d638eaa42e3176f4433dce6fdfd1"
+        }
+      ],
+      "audit": "独立局部推导，检查了负位移及2D+1维卷积。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c298_row_bound",
+      "type": "reviewed_written_structure",
+      "statement": "最大伸缩M、低段截止λD且全部修正每坐标次数介于D与CD之间时，可按行计数扣掉第s层和最外调和尾段的部分费用。",
+      "scope": "修正次数严格大于D。C≥λ≥M，式(4)上界适用于本原乘子及固定有理评价。",
+      "dependencies": [
+        "c292_positive_projection"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_linear_tail_round298.md",
+          "position": "两端逐行估计及式(4)",
+          "sha256": "e36294eea2b33de11af5516a6a1c19bbbc02065991d251ac72215e99101dd912"
+        }
+      ],
+      "audit": "独立逐极点审计，未声称费用上界取满。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c298_uniform",
+      "type": "reviewed_written_structure",
+      "statement": "每个固定奇权有辅助素数三角判据及实际线性权，低段至L_s D零费率，L_s/s趋于1，最大坐标次数常数与s之比趋于2。完整费用上界为(2+o(1))s³。",
+      "scope": "先固定s让D趋于无穷，再比较随s增长的上界。三次界高于所需线性实率。",
+      "dependencies": [
+        "c298_linear_response",
+        "c298_row_bound",
+        "c292_real_tensor"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_linear_uniform_round298.md",
+          "position": "单值投影、辅助素数判别和大权缩短支撑",
+          "sha256": "8454a14d14204cc48d0c28e613dffd91792bc1193e4ece9f568bf0ccb45589ef"
+        },
+        {
+          "path": "research/verify_odd_cube_linear_round298.py",
+          "position": "权三的全九阶响应",
+          "sha256": "04b916c1e827a6d4d4f9ad19bb7f78bcf4747196fe8460587cfba426675b743e"
+        }
+      ],
+      "audit": "辅助素数判别经独审。非零极点差为R单位，未假设伸缩后的差小于R。大权次数优化为书面推导。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c298_six",
+      "type": "reviewed_written_structure",
+      "statement": "权七六伸缩正线性权支撑11D，低段至6D零费率，78D+6以上逐项整。全费用上界2934/7，实率−6log4。",
+      "scope": "更改伸缩与正权，重新计算6D至7D。原七伸缩版本保留至7D的零费率，费用上界617−6/7。",
+      "dependencies": [
+        "c298_certificates",
+        "c298_linear_response",
+        "c298_row_bound"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_linear_six_round298.md",
+          "position": "六伸缩、变端点与全费用",
+          "sha256": "a77a57924d4658aaa4f7d09e5e300a78fd170a8bc3f0f2c9cb5d37d7cb6a481c"
+        },
+        {
+          "path": "research/odd_cube_linear_tail_round298.md",
+          "position": "全段积分结算",
+          "sha256": "e36294eea2b33de11af5516a6a1c19bbbc02065991d251ac72215e99101dd912"
+        },
+        {
+          "path": "research/odd_cube_linear_local_round298.md",
+          "position": "七伸缩版本",
+          "sha256": "862374d88df6915ac01eae6e824f9f804a23d638eaa42e3176f4433dce6fdfd1"
+        }
+      ],
+      "audit": "变端点整三角换列及实处端点另核，两个数值上界分别结算。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c298_content",
+      "type": "reviewed_written_structure",
+      "statement": "同一线性权的条目通分下率至少(s−1)log5。严格负指数要求清整后系数内容的对数率超过log(H)/D−(s−1)log4一个正余量。",
+      "scope": "仅针对所构造的正Gram权和本原指数判据，未裁判精确内容。",
+      "dependencies": [
+        "c298_uniform",
+        "c298_six",
+        "c296_root_difference_bound"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_linear_round298.md",
+          "position": "必须出现的约分",
+          "sha256": "7742f50046c6b68eb6729a52c9dcb2a8053bb704a528791eb09291ebeeb25f1d"
+        },
+        {
+          "path": "research/odd_cube_high_tail_bounds_round296.md",
+          "position": "式(7)试验多项式",
+          "sha256": "ac89179ebb352df39fcdaf5eacd96c14eb19517dc5a3b30533c3fc24afed5a8e"
+        }
+      ],
+      "audit": "核过峰值估计所需密度上下条件及整多项式首项。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -8772,6 +8925,48 @@
       ],
       "scope": "所有费用按同一对象DN结算。紧支撑与按位移预置的固定背景分别记账。",
       "reopen_condition": "须在同一恰好整化的无界序列上，控制整个余下高段的实际分母。可从单一整数Z的大素数公因数，或118D以上相邻带的联合局部约分入手。"
+    },
+    {
+      "id": "d298_linear_open",
+      "round": 298,
+      "decision": "直接对正测度作线性修正，消除平方交叉支撑，检验原相邻段及完整预算。",
+      "claim_ids": [
+        "c297_compact_outside",
+        "c295_local_control"
+      ],
+      "evidence": [
+        "research/odd_cube_linear_charter_round298.md",
+        "research/odd_cube_two_high_round297.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_linear_charter_round298.md",
+        "research/odd_cube_linear_local_round298.md"
+      ],
+      "scope": "任意指定奇权及权七紧次数。"
+    },
+    {
+      "id": "d298_linear_settlement",
+      "round": 298,
+      "decision": "保留辅助素数通用证明与六伸缩权七版本，结束本轮。下一步比较实际内容与其他既约分母路线。",
+      "claim_ids": [
+        "c298_certificates",
+        "c298_linear_response",
+        "c298_row_bound",
+        "c298_uniform",
+        "c298_six",
+        "c298_content"
+      ],
+      "evidence": [
+        "research/odd_cube_linear_round298.md",
+        "research/odd_cube_linear_uniform_round298.md",
+        "research/odd_cube_linear_local_round298.md",
+        "research/odd_cube_linear_six_round298.md",
+        "research/odd_cube_linear_tail_round298.md",
+        "research/verify_odd_cube_linear_round298.py",
+        "research/odd_cube_linear_charter_round298.md"
+      ],
+      "scope": "全费用上界改善。未得负净率，未完成数值目标。",
+      "reopen_condition": "须直接估计实际特征多项式内容或给出跨越条目通分障碍的新机制。权七六伸缩版主量在6D<q≤78D+6。"
     }
   ],
   "windows": [
@@ -9200,6 +9395,18 @@
       "status": "closed",
       "decision_id": "d297_two_high_open",
       "reopening_decision_id": "d297_two_high_open"
+    },
+    {
+      "id": "odd_cube_linear_298",
+      "kind": "linear_positive_weight",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 298,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d298_linear_open",
+      "reopening_decision_id": "d298_linear_open"
     }
   ],
   "completed_rounds": [
@@ -9760,6 +9967,24 @@
         "research/verify_odd_cube_two_high_local_round297.py",
         "research/verify_odd_cube_two_high_real_round297.py",
         "research/odd_cube_two_high_charter_round297.md"
+      ]
+    },
+    {
+      "round": 298,
+      "kind": "linear_weight_and_auxiliary_prime",
+      "feasibility_progress": true,
+      "numeric_admission": false,
+      "feasibility_change": "权七全费用上界由4520降为2934/7，原相邻段完全整化。各固定奇权有统一可逆性证明和随权线性增长的次数常数。",
+      "window_id": "odd_cube_linear_298",
+      "report": "research/odd_cube_linear_round298.md",
+      "outputs": [
+        "research/odd_cube_linear_round298.md",
+        "research/odd_cube_linear_uniform_round298.md",
+        "research/odd_cube_linear_local_round298.md",
+        "research/odd_cube_linear_six_round298.md",
+        "research/odd_cube_linear_tail_round298.md",
+        "research/verify_odd_cube_linear_round298.py",
+        "research/odd_cube_linear_charter_round298.md"
       ]
     }
   ]

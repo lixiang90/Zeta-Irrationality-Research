@@ -2,33 +2,33 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 44 · 更新 2026-12-11 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 45 · 更新 2026-12-12 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round297_two_high_coefficients`；轮次 297；状态 `completed`；主路线 `odd_cube_pure_gram`。
-- 入口：[research/odd_cube_two_high_round297.md](../research/odd_cube_two_high_round297.md)。
-- 本阶段交付：整段真降秩并可将实际费用由21降到0，低段零率及实率不变。对非标量整余，其他大素数至少付9。另一紧支撑序列在邻带付154。
-- 首问题：恰好整化的同一提升能否使剩余大素数费率严格低于6log4，特别是抑制118D以上相邻带的实际本原分母？
-- 通过：已证明整个目标带的真实秩及准确层数，验证全尾支撑、全素数精确公式和明确提升的净符号。
-- 停止：一轮到期。尚未找到负净预算，不把局部整化或逐阶计算式计作数值定理。
-- 持久窗口 `odd_cube_two_high_297`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round298_linear_gram_weight`；轮次 298；状态 `completed`；主路线 `odd_cube_pure_gram`。
+- 入口：[research/odd_cube_linear_round298.md](../research/odd_cube_linear_round298.md)。
+- 本阶段交付：任意固定奇权可用辅助素数证明局部线性响应可逆，次数常数随权至多约2s。权七六伸缩全费用上界从4520降至2934/7，原目标带和相邻带均整。
+- 首问题：令H为条目最小公分母，g为清整后特征多项式的内容。能否沿同一子列使 log(g)/(DN) 严格超过 log(H)/D−(s−1)log4 一个正余量？
+- 通过：证明通用满射、低段零费率、全素数上界和正行列式实率。权七另核42个六伸缩有理矩和15个原矩。
+- 停止：一轮到期。上界仍高于所需阈值，单靠条目共同分母已不足。未认定任一新数值结论。
+- 持久窗口 `odd_cube_linear_298`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 297；最近正式复盘 295；其后 2 轮。
+- 完成研究轮 298；最近正式复盘 295；其后 3 轮。
 - 连续未改善可行性 0 轮；现在须复盘：否。
 - 正式复盘已处理至第295轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
 - 默认复盘 299；最迟 303；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 以仅逐项整化、保低段零率与实率的因子为对象，分析剩余大素数对同一整数Z的真实约分。
-2. 对70D次数的版本，需以确定选择抑制118D<q<20p_*中的二项式满秩贡献，同时覆盖其他大素数。
-3. 如无全区间本原收益的新机制，按原复盘节奏与权七既约分母等现有路线比较。
+1. 第299轮按期正式复盘，比较全奇权本原内容与纯权七既约分母等路线。
+2. 对六伸缩线性权检查6D<q≤78D+6的系数实际约分，区分共同分母、特征多项式内容与固定评价。
+3. 逐权需要超过(s−1)log(5/4)的本原约分收益，实际所需阈值随同一H变化。
 
 ## 全路线状态
 
@@ -55,14 +55,14 @@
 | χ−8 双余类 Markov 逼近的完整分母 | `closed_implementation` | 实际c_s恒奇。扣除全部二处及已证奇素数内容后，完整剩余分母的对数二次率仍为11log2，目标尺度的线性上界未付。 |
 | 全奇权对角Padé正平方的实际分母 | `parked` | 权七至X的可能例外至多O((log X)²)。旧指定射线已排除，真实判别式的奇导子按幂增长。仅以奇素数带控制所有剩余阶数仍缺原Z_d的带内公因数。 |
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
-| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 权七目标高段115D<q<118D可以逐项整化，各固定奇权有相应方法。紧次数全大素数上率界4520，恰好整化时能否低于6log4未定。 |
+| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 各奇权已有线性修正和辅助素数满秩证明。权七全费用上界2934/7，仍须在同一序列上使本原费用低于6log4。 |
 
 ## 恢复所需证据
 
-- [research/odd_cube_two_high_round297.md](../research/odd_cube_two_high_round297.md)
-- [research/odd_cube_two_high_pencil_round297.md](../research/odd_cube_two_high_pencil_round297.md)
-- [research/odd_cube_two_high_denominator_round297.md](../research/odd_cube_two_high_denominator_round297.md)
-- [research/odd_cube_two_high_real_round297.md](../research/odd_cube_two_high_real_round297.md)
+- [research/odd_cube_linear_round298.md](../research/odd_cube_linear_round298.md)
+- [research/odd_cube_linear_uniform_round298.md](../research/odd_cube_linear_uniform_round298.md)
+- [research/odd_cube_linear_six_round298.md](../research/odd_cube_linear_six_round298.md)
+- [research/odd_cube_linear_tail_round298.md](../research/odd_cube_linear_tail_round298.md)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。
