@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 46,
+  "revision": 47,
   "updated_at": "2026-12-12",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,7 +22,7 @@
     ]
   },
   "review": {
-    "last_completed_round": 299,
+    "last_completed_round": 300,
     "last_global_review_round": 299,
     "default_interval": 4,
     "maximum_interval": 8,
@@ -31,37 +31,35 @@
     "evidence": "research/odd_cube_content_round299.md"
   },
   "current_task": {
-    "id": "round299_determinant_content",
-    "round": 299,
+    "id": "round300_synchronized_content",
+    "round": 300,
     "status": "completed",
     "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_content_299",
-    "entry": "research/odd_cube_content_round299.md",
-    "deliverable": "权七同一新权的系数共同约分率至少188/7，其中8为新增节省。逐权另得随权二次增长的约分保证。已正式复盘。",
-    "next_decisive_question": "能否在同一权上用有理恒等式同时消去12D<q<69D各重极点的多层，或直接实现特征多项式高次共同整除？",
-    "pass_condition": "已定位实际条目分母、证明全部系数共同约分，算出指定参数盒通常选择的两段准确深度，并核查全素数余量。",
-    "stop_condition": "一轮到期。通常选择在两段付45，超过6log4。尚未排除全部特殊选择，亦未取得无理性定理。",
+    "window_id": "odd_cube_sync_300",
+    "entry": "research/odd_cube_sync_round300.md",
+    "deliverable": "同一新 Hankel 行列式在两段六、七层同时约掉各自的N−1份，X^(N−2)统一见证。各固定奇权本原费用率达到临界值d log4。",
+    "next_decisive_question": "二处能否在模2仍有大秩时，利用反序后的特征多项式高次整除，在保持正性和实处衰减的条件下取得严格净收益？",
+    "pass_condition": "已算出全素数准确H、g、u及同一正行列式的次阶净增长，给出带奇分母时的二处秩限制。",
+    "stop_condition": "一轮到期。所选代表清整后增长，旧权的内容未决，未证明新的无理性定理。",
     "must_read": [
-      "research/odd_cube_content_round299.md",
-      "research/odd_cube_content_full_round299.md",
-      "research/odd_cube_content_depth_round299.md",
-      "research/odd_cube_content_matching_round299.md",
-      "research/odd_cube_content_uniform_round299.md"
+      "research/odd_cube_sync_round300.md",
+      "research/odd_cube_sync_rank_one_round300.md",
+      "research/odd_cube_sync_audit_round300.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_content_round299.md",
-      "research/odd_cube_content_full_round299.md",
-      "research/odd_cube_content_depth_round299.md",
-      "research/odd_cube_content_uniform_round299.md",
-      "research/odd_cube_content_inner_round299.md",
-      "research/odd_cube_content_matching_round299.md",
-      "research/verify_odd_cube_content_round299.py",
-      "research/odd_cube_content_charter_round299.md"
+      "research/odd_cube_sync_round300.md",
+      "research/odd_cube_sync_rank_one_round300.md",
+      "research/odd_cube_sync_audit_round300.md",
+      "research/odd_cube_sync_edges_round300.md",
+      "research/odd_cube_sync_profile_round300.md",
+      "research/odd_cube_sync_hilbert_round300.md",
+      "research/verify_odd_cube_sync_round300.py",
+      "research/odd_cube_sync_charter_round300.md"
     ],
     "next_actions": [
-      "优先研究在整段同时生效的高阶有理消去。对H率438的权七族，中间段单独就需平均约掉超过6−6log4/57层。",
-      "对任何新权重算真实H、系数公因数、其余素数和实处率。避免以局部秩亏替代本原费用。",
-      "若仍只能逐素数节省一层，回到权七平移矩的完整既约分母比较。"
+      "研究二处反序矩阵的大秩幂零约化及其高次提升。需要控制全部系数的赋值，不能只看模2的秩。",
+      "任何候选需重算实际H、g、u和正行列式的实处净量。区分改变有理矩与原权约分。",
+      "若仍须低秩或支付等量实处费用，转回权七平移矩的完整既约分母比较。"
     ]
   },
   "routes": [
@@ -560,10 +558,18 @@
         "research/odd_cube_content_inner_round299.md",
         "research/odd_cube_content_matching_round299.md",
         "research/verify_odd_cube_content_round299.py",
-        "research/odd_cube_content_charter_round299.md"
+        "research/odd_cube_content_charter_round299.md",
+        "research/odd_cube_sync_round300.md",
+        "research/odd_cube_sync_rank_one_round300.md",
+        "research/odd_cube_sync_audit_round300.md",
+        "research/odd_cube_sync_edges_round300.md",
+        "research/odd_cube_sync_profile_round300.md",
+        "research/odd_cube_sync_hilbert_round300.md",
+        "research/verify_odd_cube_sync_round300.py",
+        "research/odd_cube_sync_charter_round300.md"
       ],
-      "gap": "权七新代表的最小条目公分母率438，系数共同约分下率188/7，本原费用上率2878/7。指定参数盒中比例趋于1的选择仅两段就付45。尚未找到足额约分的特殊选择。",
-      "reopen_condition": "需用同一权在大段同时消去多个极点阶数或直接控制系数的高次共同整除，并重算全部费用。单层单角的重复不够。"
+      "gap": "新 Hankel 矩的奇分母全部合为秩一极点，六、七层各处仅付6、7次。本原费用率与实处衰减率同为d log4。所选正修正清整后仍有正的(d/2)N log D项。",
+      "reopen_condition": "需在二处以大秩矩阵实现特征多项式高次整除并保留实处衰减，或改变测度下界并证明严格净收益。单纯增加奇素数层数无益。"
     }
   ],
   "claims": [
@@ -7756,6 +7762,130 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c300_checks",
+      "type": "finite_certificate",
+      "statement": "九阶、二十五阶全部系数的公因数与公式相符。权三D=4五个奇素数共用X^23见证。",
+      "scope": "具体有限样本，另有双边42阶局部块和一般正定例。",
+      "dependencies": [
+        "c299_checks"
+      ],
+      "evidence": [
+        {
+          "path": "research/verify_odd_cube_sync_round300.py",
+          "position": "完整脚本",
+          "sha256": "5a7f030d62257b5257d79fd7f5d812bc61425859c5e26c69d9cb1133a228f7c8"
+        }
+      ],
+      "audit": "由原部分分式算有理矩，以整特征多项式逐系数取公因数。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c300_dyadic",
+      "type": "reviewed_written_structure",
+      "statement": "反正弦矩格可同时去掉所有奇分母，二处实际内容为L^N 2^{h(N−1)}。平衡取整后净对数为h log2+(d/2)N log D+O_s(N)。",
+      "scope": "新正测度，固定任一奇权，0≤h≤2dD。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c292_real_tensor"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_sync_audit_round300.md",
+          "position": "第二至六节",
+          "sha256": "67086d58928040007c4f7027c2f8ad8874052b5b53d302501aa18c36b9b8d454"
+        }
+      ],
+      "audit": "独立推导，复核三角逆、h=0端块、符号平衡及实处夹界。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c300_hilbert",
+      "type": "reviewed_written_structure",
+      "statement": "Lebesgue 矩格的分次取整消去q>2D+1的全部层。所选序列本原费用率为d(3/2+1/(2log4))。",
+      "scope": "固定奇权，指定参数盒中的典型取整及确定选择。",
+      "dependencies": [
+        "c292_positive_projection",
+        "c299_depth"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_sync_hilbert_round300.md",
+          "position": "分次取整及上界的实现",
+          "sha256": "186a8ae02b4e181543f8112fb9bd43ebe83086d229d06349fcdb5e2c5e34adf2"
+        }
+      ],
+      "audit": "独立对照，复核清行和Cauchy块。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c300_edges",
+      "type": "reviewed_written_structure",
+      "statement": "双边分块在六、七层两段共用X^(N−84)见证，各素数剩余次数分别294和336。",
+      "scope": "新 Hankel 正测度，固定两段，r=42。",
+      "dependencies": [
+        "c300_dyadic"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_sync_edges_round300.md",
+          "position": "极点权和与首项不消失",
+          "sha256": "31d2823047e7ae0ef6987ed1fad317cc7af927703d2f37f2ef58fc6049e6efee"
+        }
+      ],
+      "audit": "独立复核块号及零权指标，局部矩阵精确验算。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c300_rank_one",
+      "type": "reviewed_written_structure",
+      "statement": "指定奇素数全体负幂项合为外积，v_q(g)=ℓ_q(N−1)，X^(N−2)统一实现v_q(u)=ℓ_q。两段下h=0时本原费用率等于d log4。",
+      "scope": "保留目标及 Hankel 结构的新有理矩。保持原实率和测度下界时，线性深度二处约化至少需要N/2−o(N)个外积。",
+      "dependencies": [
+        "c300_dyadic",
+        "c300_edges"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_sync_rank_one_round300.md",
+          "position": "公式(1)至(4)",
+          "sha256": "e8fe09c97e087dd870c9d36e6d9f1446e6e37b1c96b9c5c0cc7aa95292efde32"
+        }
+      ],
+      "audit": "复核外积整余项、余子式、同时避开坏余类的正缓冲及带奇分母的Schur补。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c300_profile",
+      "type": "reviewed_written_structure",
+      "statement": "一般正定修正保留权七分母率438，系数公因数率为438−6log4，净主指数为零，清整后仍增长。",
+      "scope": "同一新铅笔，不要求 Hankel 结构。",
+      "dependencies": [
+        "c299_full",
+        "c292_positive_projection"
+      ],
+      "evidence": [
+        {
+          "path": "research/odd_cube_sync_profile_round300.md",
+          "position": "逐素数公式及临界净率",
+          "sha256": "591524af4f1286033040acd6ce5e50c95e3d1885483bb2737fff25d4e30d14cb"
+        }
+      ],
+      "audit": "复核模素数可逆性概率、最小H及常数项见证。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -9155,6 +9285,50 @@
       ],
       "scope": "新增节省8，未达数值目标。两段通常参数下界与特殊参数分开。",
       "reopen_condition": "需用同一权在大段同时消去多个极点阶数或直接控制系数的高次共同整除，并重算全部费用。单层单角的重复不够。"
+    },
+    {
+      "id": "d300_sync_open",
+      "round": 300,
+      "decision": "按用户要求研究跨素数区间的多层同步约分。通过有理矩逆像取整同时指定整段的全部极点层。",
+      "claim_ids": [
+        "c299_full",
+        "c299_depth"
+      ],
+      "evidence": [
+        "research/odd_cube_sync_charter_round300.md",
+        "research/odd_cube_content_round299.md"
+      ],
+      "reopening_evidence": [
+        "research/odd_cube_sync_charter_round300.md",
+        "research/odd_cube_sync_audit_round300.md",
+        "research/odd_cube_sync_rank_one_round300.md"
+      ],
+      "scope": "固定奇权的单值投影，保留原张量空间，重算改变有理矩后的全费用。"
+    },
+    {
+      "id": "d300_sync_close",
+      "round": 300,
+      "decision": "结束本轮。主指数已到临界值，奇分母贡献仅O(D)。下一步优先研究二处高秩时的系数整除。",
+      "claim_ids": [
+        "c300_checks",
+        "c300_dyadic",
+        "c300_hilbert",
+        "c300_edges",
+        "c300_rank_one",
+        "c300_profile"
+      ],
+      "evidence": [
+        "research/odd_cube_sync_round300.md",
+        "research/odd_cube_sync_rank_one_round300.md",
+        "research/odd_cube_sync_audit_round300.md",
+        "research/odd_cube_sync_edges_round300.md",
+        "research/odd_cube_sync_profile_round300.md",
+        "research/odd_cube_sync_hilbert_round300.md",
+        "research/verify_odd_cube_sync_round300.py",
+        "research/odd_cube_sync_charter_round300.md"
+      ],
+      "scope": "已证明所选代表仍增长。未排除全部新权或改变实率的构造。",
+      "reopen_condition": "需在二处以大秩矩阵实现特征多项式高次整除并保留实处衰减，或改变测度下界并证明严格净收益。单纯增加奇素数层数无益。"
     }
   ],
   "windows": [
@@ -9607,6 +9781,18 @@
       "status": "closed",
       "decision_id": "d299_content_open",
       "reopening_decision_id": "d299_content_open"
+    },
+    {
+      "id": "odd_cube_sync_300",
+      "kind": "synchronized_prime_powers",
+      "source_key": "cube_geometric_series_distinct_slopes_complement_gram",
+      "route_id": "odd_cube_pure_gram",
+      "first_round": 300,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d300_sync_open",
+      "reopening_decision_id": "d300_sync_open"
     }
   ],
   "completed_rounds": [
@@ -10204,6 +10390,25 @@
         "research/odd_cube_content_matching_round299.md",
         "research/verify_odd_cube_content_round299.py",
         "research/odd_cube_content_charter_round299.md"
+      ]
+    },
+    {
+      "round": 300,
+      "kind": "synchronized_prime_powers",
+      "feasibility_progress": true,
+      "numeric_admission": false,
+      "feasibility_change": "改变有理矩后，固定任一奇权的本原费用率降到d log4，净主指数达零。给出全部奇素数与二处的准确共同约分，仍缺严格负净值。",
+      "window_id": "odd_cube_sync_300",
+      "report": "research/odd_cube_sync_round300.md",
+      "outputs": [
+        "research/odd_cube_sync_round300.md",
+        "research/odd_cube_sync_rank_one_round300.md",
+        "research/odd_cube_sync_audit_round300.md",
+        "research/odd_cube_sync_edges_round300.md",
+        "research/odd_cube_sync_profile_round300.md",
+        "research/odd_cube_sync_hilbert_round300.md",
+        "research/verify_odd_cube_sync_round300.py",
+        "research/odd_cube_sync_charter_round300.md"
       ]
     }
   ]

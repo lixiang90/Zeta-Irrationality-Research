@@ -2,33 +2,33 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 46 · 更新 2026-12-12 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 47 · 更新 2026-12-12 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round299_determinant_content`；轮次 299；状态 `completed`；主路线 `odd_cube_pure_gram`。
-- 入口：[research/odd_cube_content_round299.md](../research/odd_cube_content_round299.md)。
-- 本阶段交付：权七同一新权的系数共同约分率至少188/7，其中8为新增节省。逐权另得随权二次增长的约分保证。已正式复盘。
-- 首问题：能否在同一权上用有理恒等式同时消去12D<q<69D各重极点的多层，或直接实现特征多项式高次共同整除？
-- 通过：已定位实际条目分母、证明全部系数共同约分，算出指定参数盒通常选择的两段准确深度，并核查全素数余量。
-- 停止：一轮到期。通常选择在两段付45，超过6log4。尚未排除全部特殊选择，亦未取得无理性定理。
-- 持久窗口 `odd_cube_content_299`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round300_synchronized_content`；轮次 300；状态 `completed`；主路线 `odd_cube_pure_gram`。
+- 入口：[research/odd_cube_sync_round300.md](../research/odd_cube_sync_round300.md)。
+- 本阶段交付：同一新 Hankel 行列式在两段六、七层同时约掉各自的N−1份，X^(N−2)统一见证。各固定奇权本原费用率达到临界值d log4。
+- 首问题：二处能否在模2仍有大秩时，利用反序后的特征多项式高次整除，在保持正性和实处衰减的条件下取得严格净收益？
+- 通过：已算出全素数准确H、g、u及同一正行列式的次阶净增长，给出带奇分母时的二处秩限制。
+- 停止：一轮到期。所选代表清整后增长，旧权的内容未决，未证明新的无理性定理。
+- 持久窗口 `odd_cube_sync_300`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 299；最近正式复盘 299；其后 0 轮。
+- 完成研究轮 300；最近正式复盘 299；其后 1 轮。
 - 连续未改善可行性 0 轮；现在须复盘：否。
 - 正式复盘已处理至第299轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
 - 默认复盘 303；最迟 307；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 优先研究在整段同时生效的高阶有理消去。对H率438的权七族，中间段单独就需平均约掉超过6−6log4/57层。
-2. 对任何新权重算真实H、系数公因数、其余素数和实处率。避免以局部秩亏替代本原费用。
-3. 若仍只能逐素数节省一层，回到权七平移矩的完整既约分母比较。
+1. 研究二处反序矩阵的大秩幂零约化及其高次提升。需要控制全部系数的赋值，不能只看模2的秩。
+2. 任何候选需重算实际H、g、u和正行列式的实处净量。区分改变有理矩与原权约分。
+3. 若仍须低秩或支付等量实处费用，转回权七平移矩的完整既约分母比较。
 
 ## 全路线状态
 
@@ -55,15 +55,13 @@
 | χ−8 双余类 Markov 逼近的完整分母 | `closed_implementation` | 实际c_s恒奇。扣除全部二处及已证奇素数内容后，完整剩余分母的对数二次率仍为11log2，目标尺度的线性上界未付。 |
 | 全奇权对角Padé正平方的实际分母 | `parked` | 权七至X的可能例外至多O((log X)²)。旧指定射线已排除，真实判别式的奇导子按幂增长。仅以奇素数带控制所有剩余阶数仍缺原Z_d的带内公因数。 |
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
-| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 权七新代表的最小条目公分母率438，系数共同约分下率188/7，本原费用上率2878/7。指定参数盒中比例趋于1的选择仅两段就付45。尚未找到足额约分的特殊选择。 |
+| 全奇权立方体正积分与本原 Gram 分母 | `parked` | 新 Hankel 矩的奇分母全部合为秩一极点，六、七层各处仅付6、7次。本原费用率与实处衰减率同为d log4。所选正修正清整后仍有正的(d/2)N log D项。 |
 
 ## 恢复所需证据
 
-- [research/odd_cube_content_round299.md](../research/odd_cube_content_round299.md)
-- [research/odd_cube_content_full_round299.md](../research/odd_cube_content_full_round299.md)
-- [research/odd_cube_content_depth_round299.md](../research/odd_cube_content_depth_round299.md)
-- [research/odd_cube_content_matching_round299.md](../research/odd_cube_content_matching_round299.md)
-- [research/odd_cube_content_uniform_round299.md](../research/odd_cube_content_uniform_round299.md)
+- [research/odd_cube_sync_round300.md](../research/odd_cube_sync_round300.md)
+- [research/odd_cube_sync_rank_one_round300.md](../research/odd_cube_sync_rank_one_round300.md)
+- [research/odd_cube_sync_audit_round300.md](../research/odd_cube_sync_audit_round300.md)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。

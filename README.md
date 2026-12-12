@@ -4,7 +4,7 @@
 
 **当前结论：ζ(5) 的绝对版沿用固定上游形式化并完成本地桥接；本项目尚未得到 ζ(7)、3ζ(3)+ζ(5) 或后续指定 ζ/L 值的新无理性定理。** 已有成果包括已知定理的具体数值推论、全尺度结构引理、有限尺度的完整参数族排除，以及范围明确的算术和解析障碍。
 
-研究记录更新至第299轮（2026-12-12）。本轮在同一个行列式上计算最小条目公分母和所有系数的共同约分。权七的一组新构造中，条目公分母率为 438，系数公因数的对数率至少为 \(188/7\)。本原费用上界降至 \(2878/7\)，距离 \(6\log4\) 仍远。指定参数盒中比例趋于 1 的选择，仅两段素数就付 45。另对每个固定奇权给出随权二次增长的共同约分下界。[第299轮结算与复盘](research/odd_cube_content_round299.md) · [任意奇权的证明](research/odd_cube_content_uniform_round299.md)
+研究记录更新至第300轮（2026-12-12）。在保留 Hankel 结构的新正测度上，跨两个素数区间的六、七层分母分别约掉了 \(6(N-1)\)、\(7(N-1)\) 次。所有指定奇素数共用同一个系数见证。对每个固定奇权，全部本原费用与实处衰减在主指数上相抵，清整后的量仍增长。[第300轮结算](research/odd_cube_sync_round300.md) · [秩一约分证明](research/odd_cube_sync_rank_one_round300.md)
 
 ## 从哪里开始
 
@@ -17,7 +17,7 @@
 | 数据恢复、证书复核与 Lean 构建 | [复现指南](docs/REPRODUCIBILITY.md) |
 | 原始论文、版本与阅读地图 | [文献指南](docs/BIBLIOGRAPHY.md) · [文献库](literature/README.md) |
 | 恢复当前目标、路线与下一命题 | [当前STATE](research/STATE.md) · [长期goal](docs/RESEARCH_GOAL.md) |
-| 最新研究结算与宏观选择 | [第299轮行列式共同约分与复盘](research/odd_cube_content_round299.md) · [第298轮通用线性修正](research/odd_cube_linear_round298.md) · [第297轮两个高位与整段实际降秩](research/odd_cube_two_high_round297.md) · [第296轮全部大素数的本原费用](research/odd_cube_high_tail_round296.md) · [第295轮六段深层约分](research/odd_cube_second_layer_round295.md) · [第294轮双混合方向与外带分母](research/odd_cube_two_direction_round294.md) · [第293轮混合多项式与实际降秩](research/odd_cube_mixed_round293.md) · [第292轮全奇权正积分](research/odd_cube_round292.md) · [第291轮权七突破口与秩一平移](research/zeta7_opportunities_round291.md) · [第290轮连续零系数及复盘](research/zeta7_symbol_contact_round290.md) · [第289轮八层共同整除与实际分母](research/zeta7_polynomial_content_round289.md) · [第288轮纯权七正矩](research/zeta7_contact_round288.md) |
+| 最新研究结算与宏观选择 | [第300轮跨素数多层同步约分](research/odd_cube_sync_round300.md) · [第299轮行列式共同约分与复盘](research/odd_cube_content_round299.md) · [第298轮通用线性修正](research/odd_cube_linear_round298.md) · [第297轮两个高位与整段实际降秩](research/odd_cube_two_high_round297.md) · [第296轮全部大素数的本原费用](research/odd_cube_high_tail_round296.md) · [第295轮六段深层约分](research/odd_cube_second_layer_round295.md) · [第294轮双混合方向与外带分母](research/odd_cube_two_direction_round294.md) · [第293轮混合多项式与实际降秩](research/odd_cube_mixed_round293.md) · [第292轮全奇权正积分](research/odd_cube_round292.md) · [第291轮权七突破口与秩一平移](research/zeta7_opportunities_round291.md) · [第290轮连续零系数及复盘](research/zeta7_symbol_contact_round290.md) · [第289轮八层共同整除与实际分母](research/zeta7_polynomial_content_round289.md) · [第288轮纯权七正矩](research/zeta7_contact_round288.md) |
 | 其他长期研究也可复用的组织方法 | [持久工作协议](docs/LONG_RESEARCH_WORKFLOW.md) |
 
 ## 研究成果概览
