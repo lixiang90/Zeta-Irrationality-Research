@@ -2,9 +2,11 @@
 
 ζ 与 Dirichlet L 函数特殊值无理性的研究档案，包含方法总结、证明尝试、计算证书、原始文献和 Lean 形式化资产。
 
-**当前结论：ζ(5) 的绝对版沿用固定上游形式化并完成本地桥接；本项目尚未得到 ζ(7)、3ζ(3)+ζ(5) 或后续指定 ζ/L 值的新无理性定理。** 已有成果包括已知定理的具体数值推论、全尺度结构引理、有限尺度的完整参数族排除，以及范围明确的算术和解析障碍。
+**第304轮（2026-12-14）**　Lean 4.34.1 已检查 π、所有素数实对数、第303轮相容参数表中的全体 Γ 值、所有大于 1 的奇整数处的 ζ 值与所有正偶整数处的 Dirichlet β 值，在复代数数域上联合代数无关。该结论涵盖任意有限支撑的非零多项式。[总定理](lean304/FourRows.lean) · [13 项公理报告](lean304/verification.txt) · [复核步骤与上游适配](lean304/README.md) · [第304轮结算](research/four_rows_round304.md)
 
-研究记录更新至第303轮（2026-12-13）。给出跨所有分母相容的 Γ 参数选取，能同时保留奇素数分母半组、1/4 及所有允许新增方向的 1/d。整数消元与显式函数方程无条件成立，四行数的联合代数无关性依赖所列外部定理。Lean 本地验证了带假设的推论。[第303轮结算与复盘](research/gamma_basis_round303.md) · [证明与选取规则](research/gamma_basis_proof_round303.md) · [精确还原程序](research/verify_gamma_basis_round303.py) · [上游核验范围](research/gamma_basis_upstream_round303.md)
+本次把 OpenAI/math 固定版本中的 Γ 标签、周期域与 Dirichlet 定理的证明项接入同一工程，消去了第303轮推论所列的额外前提。此处的数学结论属于上游结果与本项目选取定理的推论。已有覆盖下的形式化不计作长期研究目标所要求的新数值定理。此前 ζ(5) 的本地桥接仍作为独立基线保留。
+
+第303轮（2026-12-13）给出了跨所有分母相容的 Γ 参数选取、整数消元与显式函数方程。该轮的 Lean 证明只验证了带前提的推论。[第303轮结算与复盘](research/gamma_basis_round303.md) · [证明与选取规则](research/gamma_basis_proof_round303.md) · [精确还原程序](research/verify_gamma_basis_round303.py) · [上游核验范围](research/gamma_basis_upstream_round303.md)
 
 第302轮研究了有理点 Γ、奇 ζ、偶 Dirichlet β 和素数对数的联合代数关系，给出互素半组的模幂判据。[第302轮结算](research/period_join_round302.md) · [联合证明](research/period_join_proof_round302.md) · [已有覆盖](research/period_join_sources_round302.md)
 

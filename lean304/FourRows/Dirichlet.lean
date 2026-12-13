@@ -17,7 +17,7 @@ theorem dirichlet_F1 : AlgebraicIndependent F1 DLIndex.val :=
   DirichletOver.all DirichletOverOne.assembled
 
 theorem primeLogs_F1 (p : Nat.Primes) : primeLog p ∈ F1 := by
-  letI : OneKummerTheory := OneKummerTheory.assembled
+  let : OneKummerTheory := OneKummerTheory.assembled
   exact logField_le_F1 (mem_logField (primeLog_mem_logSpace p))
 
 theorem zeta_beta_F1 : AlgebraicIndependent F1 PeriodJoin302.values :=
@@ -26,7 +26,7 @@ theorem zeta_beta_F1 : AlgebraicIndependent F1 PeriodJoin302.values :=
 theorem jointBase :
     AlgebraicIndependent qbar (Sum.elim PeriodJoin302.values
       (fun i : Option Nat.Primes => i.elim (Real.pi : ℂ) primeLog)) := by
-  letI : OneKummerTheory := OneKummerTheory.assembled
+  let : OneKummerTheory := OneKummerTheory.assembled
   apply PeriodJoin302.joint dirichlet_F1
   · exact Exponential.PiAndPrimeLogs.assembled
   · rintro (_|p)

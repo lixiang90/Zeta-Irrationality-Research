@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from prepare import (MANIFEST, OMEGA, OMEGA_SHA, SLICE_SHA, PROJ, PROJ_SHA,
+from prepare import (MANIFEST, OMEGA, OMEGA_SHA, SLICE_SHA, PROJ, PROJ_SHA, PROOFS,
                      HYPER_SHA, CHART, CHART_SHA, CHART_SLICE_SHA)
 
 ROOT = Path(__file__).resolve().parent
@@ -27,6 +27,10 @@ def check_export():
     for name, expected in entries.items():
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         if actual == expected:
+            continue
+        if (name in PROOFS and expected == PROOFS[name]["before"] and
+                actual == PROOFS[name]["after"]):
+            changes.append(f"factored proof in {name}, SHA256 {actual}")
             continue
         if (name == OMEGA.replace(".", "/") + ".lean" and
                 expected == OMEGA_SHA and actual == SLICE_SHA):
@@ -48,7 +52,7 @@ def check_export():
 
 def verify(weights, gamma=False):
     check_export()
-    os.environ.setdefault("LEAN_NUM_THREADS", "2")
+    os.environ.setdefault("LEAN_NUM_THREADS", "1")
     if weights:
         target, audit, required = "FourRows.Tower", "AuditWeights.lean", "FourRows.CRT.original_independent"
     elif gamma:
@@ -56,8 +60,11 @@ def verify(weights, gamma=False):
     else:
         target, audit, required = "FourRows", "Audit.lean", "FourRows.joint_independence"
     names = set(re.findall(r"^#print axioms ([\w.]+)$", (ROOT / audit).read_text(encoding="utf8"), re.M))
-    if required not in names:
-        raise ValueError("Missing required audit target")
+    required_names = {required}
+    if not (weights or gamma):
+        required_names.update({"FourRows.no_polynomial_relation", "FourRows.joint_iff_finite_matrices"})
+    if required_names - names:
+        raise ValueError(f"Missing required audit targets: {required_names - names}")
     subprocess.run(["lake", "build", target], cwd=ROOT, check=True)
     result = subprocess.run(
         ["lake", "env", "lean", "-j2", "-DautoImplicit=false", audit],

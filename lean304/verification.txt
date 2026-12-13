@@ -1,0 +1,47 @@
+Lean 4.34.1
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+2026-12-14 (Asia/Shanghai)
+python prepare.py /path/to/math --low-memory
+python verify.py
+
+Selected output (source checks, build result and complete Audit.lean output)
+Checked 4054 upstream files, 10 adaptations
+two unused declarations omitted in OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction, SHA256 0ced8fea7d618af69a69493375f9629238d4c0137e413f398c7475ee359e1d9b
+factored comparison in OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective, SHA256 2147b5a09661ed798144ec64bc1dbb2561ade693bfaa695159b19c57a36c59f3
+factored proof in OAI/NumberTheory/Transcendence/Deep/Absolute/UnitComparison.lean, SHA256 5ec53b825da71cf7987e6bb8ac2651cdee1f64ae3bc20c8e49ae76b99fa96b79
+factored proof in OAI/NumberTheory/Transcendence/Deep/Frob/Evaluation.lean, SHA256 8236e9a9efddfeba5ec3bd3f527ac81294d7fe6ec029ee01d5876a4b61c9c422
+factored proof in OAI/NumberTheory/Transcendence/Deep/Frob/RelayEval.lean, SHA256 f8788c0d47034fb63cd3cb93f2ca692cbfe258cba83626a40a832172bd0ce827
+one unused declaration omitted in OAI.NumberTheory.Transcendence.Deep.Relative.ChartModel, SHA256 f47bec773c9dcb46e26111fe5e29530e4b91afb7003f336174f65289c216f757
+factored proof in OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean, SHA256 af925db417edbca4603993c7d8e8b82f1a379a4a51ce7db0d03dd2993a38fd0e
+factored proof in OAI/NumberTheory/Transcendence/Geo/Deligne/MixedLog.lean, SHA256 ff061e746340dd393ebfe89e9f9e7e5ad4c893c0aca1b08c338f9a41b75195a9
+factored proof in OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean, SHA256 50c998210745d0647dbbc044f1227146b3af2f8b6111d3fbf5fd1a55fae8f546
+factored proof in OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean, SHA256 b85a90a4f0bc7a512e3fb12c5baa18dad97a48b9ba4ba58b847e32dee6c21bd1
+Build completed successfully (9551 jobs).
+
+FourRows.joint_independence :
+  AlgebraicIndependent (↥(algebraicClosure ℚ ℂ))
+    (Sum.elim (Sum.elim (fun n => riemannZeta (2 * ↑n + 3)) fun n => ∑' (r : ℕ), (-1) ^ r / (2 * ↑r + 1) ^ (2 * n + 2))
+      (Sum.elim (fun p => ↑(Real.log ↑↑p)) fun i => i.elim ↑Real.pi fun j => Complex.Gamma ↑(↑j).x))
+FourRows.no_polynomial_relation
+  (P : MvPolynomial ((ℕ ⊕ ℕ) ⊕ Nat.Primes ⊕ Option FourRows.CRT.Offered) ↥(algebraicClosure ℚ ℂ)) (hP : P ≠ 0) :
+  (MvPolynomial.aeval (FourRows.numerical fun i => (↑i).x)) P ≠ 0
+FourRows.joint_iff_finite_matrices {ι : Type} (x : ι → ℚ) (hx : ∀ (i : ι), Int.fract (x i) ≠ 0) :
+  AlgebraicIndependent (↥OAI.NumberTheory.Transcendence.qbar) (FourRows.numerical x) ↔
+    ∀ (s : Finset ι) (N : ℕ),
+      0 < N → (∀ (i : ↥s), (x ↑i).den ∣ N) → LinearIndependent ℚ fun i u => Int.fract (↑(↑u).val * x ↑i) - 1 / 2
+'FourRows.CRT.original_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.piGamma_ai_iff_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.piGamma_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.pi_pureOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.gamma_power_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.primeLogs_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.primeLogs_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.dirichlet_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.zeta_beta_F1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.joint_iff_finite_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.joint_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.no_polynomial_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified 13 reports including FourRows.joint_independence

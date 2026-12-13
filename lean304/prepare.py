@@ -11,6 +11,7 @@ PIN = "0a7d702ba75db81ba09de7600adeefcd637588c1"
 TREE = "af2469e86b22f8630945633eb306d60c2b5c0575"
 MANIFEST = "910774d188bf2eeea62e010e4fa55f17f9b5310795d38b6fd9067143fec4fc7b"
 ROOT = Path(__file__).resolve().parent
+PROOFS = json.loads((ROOT / "adapt" / "proofs.json").read_bytes())
 PREFIX = "OAI.NumberTheory.Transcendence."
 OMEGA = PREFIX + "Deep.Absolute.PPOmegaAction"
 OMEGA_SHA = "5f21f6e356de98a0829ffaedbdc5bdd422fc8cef38fbd263d593fefd0dbff9cc"
@@ -41,6 +42,43 @@ def write_if_new(path, data):
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+
+def factor_proof(name, data):
+    """Apply an exact, zero-context unified diff without invoking a shell."""
+    spec = PROOFS[name]
+    if hashlib.sha256(data).hexdigest() != spec["before"]:
+        raise ValueError(f"Unexpected source for {name}")
+    changes = (ROOT / "adapt" / spec["patch"]).read_text(encoding="utf8").splitlines(True)
+    if changes[:2] != [f"--- a/{name}\n", f"+++ b/{name}\n"]:
+        raise ValueError(f"Unexpected patch headers for {name}")
+    lines = data.decode("utf8").splitlines(True)
+    result, pos, i = [], 0, 2
+    while i < len(changes):
+        m = re.fullmatch(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@\n", changes[i])
+        if not m:
+            raise ValueError(f"Invalid patch hunk for {name}")
+        old, remove, new, add = (int(x or 1) for x in m.groups())
+        start = old - int(remove != 0)
+        if not pos <= start <= len(lines):
+            raise ValueError(f"Invalid source range for {name}")
+        result.extend(lines[pos:start])
+        i += 1
+        if (len(result) != new - int(add != 0) or
+                changes[i:i+remove] != ["-" + line for line in lines[start:start+remove]]):
+            raise ValueError(f"Patch does not match {name}")
+        i += remove
+        for line in changes[i:i+add]:
+            if not line.startswith("+"):
+                raise ValueError(f"Unexpected replacement in {name}")
+            result.append(line[1:])
+        i += add
+        pos = start + remove
+    result.extend(lines[pos:])
+    output = "".join(result).encode("utf8")
+    if hashlib.sha256(output).hexdigest() != spec["after"]:
+        raise ValueError(f"Unexpected patched source for {name}")
+    return output
 
 
 def omega_slice(data):
@@ -137,6 +175,9 @@ def main(repo, omit_unused=False, low_memory=False):
             if low_memory and mod == CHART:
                 data = chart_slice(data)
                 print("Omitted one unused declaration in", mod, CHART_SLICE_SHA)
+            if low_memory and name in PROOFS:
+                data = factor_proof(name, data)
+                print("Factored proof in", mod, PROOFS[name]["after"])
             write_if_new(ROOT / name, data)
             for dep in imports(data.decode("utf8")):
                 if dep.startswith("OAI."):
@@ -173,7 +214,7 @@ if __name__ == "__main__":
     parser.add_argument("--omit-unused", action="store_true",
                         help="omit two unused, memory-intensive lemmas in PPOmegaAction")
     parser.add_argument("--low-memory", action="store_true",
-                        help="omit three unused lemmas and factor the PPProjective comparison")
+                        help="omit three unused lemmas and split expensive type conversions")
     options = parser.parse_args()
     main(options.repo, options.omit_unused, options.low_memory)
     if options.mathlib_cache:

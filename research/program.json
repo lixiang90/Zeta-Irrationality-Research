@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 55,
-  "updated_at": "2026-12-13",
+  "revision": 56,
+  "updated_at": "2026-12-14",
   "goal": {
     "id": "specified_zeta_l_irrationality",
     "status": "active",
@@ -22,32 +22,34 @@
     ]
   },
   "review": {
-    "last_completed_round": 303,
-    "last_global_review_round": 303,
+    "last_completed_round": 304,
+    "last_global_review_round": 304,
     "default_interval": 4,
     "maximum_interval": 8,
-    "rounds_without_feasibility_progress": 2,
+    "rounds_without_feasibility_progress": 3,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
-    "evidence": "research/gamma_basis_round303.md"
+    "evidence": "research/four_rows_round304.md"
   },
   "current_task": {
     "id": "round304_four_rows_formal",
     "round": 304,
-    "status": "in_progress",
+    "status": "completed",
     "route_id": "four_rows_formal",
     "window_id": "four_rows_formal_304",
-    "entry": "research/four_rows_charter_round304.md",
+    "entry": "research/four_rows_round304.md",
     "deliverable": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性",
-    "next_decisive_question": "π 与 Γ 子族已通过无外加前提的检查。能否用实际两域和一般 Dirichlet 证明项合并其余各行并只依赖标准公理？",
+    "next_decisive_question": "具体数族的形式化已闭合。后续新数值出口能否超出已覆盖的直接推论？",
     "pass_condition": "封闭定理编译并核公理与实际指标。",
     "stop_condition": "一轮检验后按实际闭合范围结算并复盘。",
     "must_read": [
-      "research/four_rows_charter_round304.md",
+      "research/four_rows_round304.md",
       "lean304/README.md",
-      "lean304/FourRows/Full.lean",
-      "lean304/FourRows/Tower.lean"
+      "lean304/FourRows.lean",
+      "lean304/verification.txt"
     ],
     "expected_outputs": [
+      "research/four_rows_round304.md",
+      "research/four_rows_periods_round304.md",
       "research/four_rows_charter_round304.md",
       "lean304/README.md",
       "lean304/FourRows/Full.lean",
@@ -58,11 +60,31 @@
       "lean304/FourRows/Gamma.lean",
       "lean304/FourRows/PiGamma.lean",
       "lean304/AuditGamma.lean",
-      "lean304/gamma-verification.txt"
+      "lean304/gamma-verification.txt",
+      "lean304/FourRows/Periods.lean",
+      "lean304/FourRows/Logs.lean",
+      "lean304/FourRows/Dirichlet.lean",
+      "research/PeriodJoin302.lean",
+      "lean304/FourRows/Joint.lean",
+      "lean304/FourRows.lean",
+      "lean304/FourRows/Table.lean",
+      "lean304/FourRows/Selected.lean",
+      "lean304/Audit.lean",
+      "lean304/verification.txt",
+      "lean304/lakefile.lean",
+      "lean304/adapt/proofs.json",
+      "lean304/adapt/Evaluation.patch",
+      "lean304/adapt/Fiber.patch",
+      "lean304/adapt/HyperView.lean.in",
+      "lean304/adapt/MarkMarkerSpread.patch",
+      "lean304/adapt/MixedLog.patch",
+      "lean304/adapt/Reflect.patch",
+      "lean304/adapt/RelayEval.patch",
+      "lean304/adapt/UnitComparison.patch"
     ],
     "next_actions": [
-      "完成固定提交的大型 Lean 构建，核对实际代码和每项公理输出。",
-      "在全局复盘中区分形式化成果、已有覆盖和新数值准入。"
+      "以本轮的联合独立定理及一般 Dirichlet 定理作覆盖核查。",
+      "下一数值窗口须给出明确未覆盖的目标与改变原障碍的新机制。"
     ]
   },
   "routes": [
@@ -626,10 +648,12 @@
     {
       "id": "four_rows_formal",
       "name": "四行联合代数无关性的 Lean 形式化",
-      "status": "investigating",
+      "status": "completed_known_corollaries",
       "target": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性",
       "source_key": "openai_period_lean_integration",
       "evidence": [
+        "research/four_rows_round304.md",
+        "research/four_rows_periods_round304.md",
         "research/four_rows_charter_round304.md",
         "lean304/README.md",
         "lean304/FourRows/Full.lean",
@@ -640,10 +664,30 @@
         "lean304/FourRows/Gamma.lean",
         "lean304/FourRows/PiGamma.lean",
         "lean304/AuditGamma.lean",
-        "lean304/gamma-verification.txt"
+        "lean304/gamma-verification.txt",
+        "lean304/FourRows/Periods.lean",
+        "lean304/FourRows/Logs.lean",
+        "lean304/FourRows/Dirichlet.lean",
+        "research/PeriodJoin302.lean",
+        "lean304/FourRows/Joint.lean",
+        "lean304/FourRows.lean",
+        "lean304/FourRows/Table.lean",
+        "lean304/FourRows/Selected.lean",
+        "lean304/Audit.lean",
+        "lean304/verification.txt",
+        "lean304/lakefile.lean",
+        "lean304/adapt/proofs.json",
+        "lean304/adapt/Evaluation.patch",
+        "lean304/adapt/Fiber.patch",
+        "lean304/adapt/HyperView.lean.in",
+        "lean304/adapt/MarkMarkerSpread.patch",
+        "lean304/adapt/MixedLog.patch",
+        "lean304/adapt/Reflect.patch",
+        "lean304/adapt/RelayEval.patch",
+        "lean304/adapt/UnitComparison.patch"
       ],
-      "gap": "π 与整张 Γ 表已在 Lean 中封闭。待合并对数、奇 ζ、偶 β 与两域装配项，并核验总定理公理。",
-      "reopen_condition": "补足上游实例或构建证据。"
+      "gap": "本轮的封闭 Lean 证明已完成。未主张独立的新数值首证，未逐声明独立重放上游全库。",
+      "reopen_condition": "具体的证明或来源纠错，或改变数值范围的新指令。"
     }
   ],
   "claims": [
@@ -8554,6 +8598,116 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c304_periods",
+      "type": "formal_verified",
+      "statement": "π 与 Γ 的正幂在两域交中，素数对数在纯周期域上代数无关并属于一动机周期域，一般 Dirichlet 全族在一动机周期域上代数无关。",
+      "scope": "Γ 对所有非整数有理参数取逐项正幂。Dirichlet 指标按 DLIndex。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "lean304/FourRows/Periods.lean",
+          "position": "pi_pureOne、gamma_power_mem、gamma_F1",
+          "sha256": "358236e4436621840fd62639d110f9cc984cfb5003e453522e17a0a8fb7c869c"
+        },
+        {
+          "path": "lean304/FourRows/Logs.lean",
+          "position": "primeLogs_pure",
+          "sha256": "cb820d8066f96c64f2f3e38110b2a1791f78884be3d7c7674b8c97af5ad871fe"
+        },
+        {
+          "path": "lean304/FourRows/Dirichlet.lean",
+          "position": "dirichlet_F1、primeLogs_F1、zeta_beta_F1",
+          "sha256": "e39bfff7d279eb01c318598479fca154d02147ab2af577b3f9a1b12036619c21"
+        },
+        {
+          "path": "research/PeriodJoin302.lean",
+          "position": "beta、indices_injective、specialize",
+          "sha256": "626eb2ec14f3be25d2ee2a66b25df3804aa45ab462b6c605d853bd4a48539e0c"
+        },
+        {
+          "path": "lean304/Audit.lean",
+          "position": "三个类型与十三个公理检查",
+          "sha256": "93459f45bacec32adab7336ac40f07d32686997aabf306f4bd1d23faf3feb5d3"
+        },
+        {
+          "path": "lean304/verification.txt",
+          "position": "最终构建及公理报告",
+          "sha256": "74dceb01f92246f7697e8f772c9cec3af4535de663bf2a3cb3a0325819993ad4"
+        }
+      ],
+      "audit": "Lean 4.34.1 实例化，上游固定版本 4,054 个所需模块中 10 个有可复现内存适配。两次完整检查通过，最终 13 项只用标准三公理。独立只读复核指标与首份报告，未独立重放上游全库。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c304_joint",
+      "type": "formal_verified",
+      "statement": "π、全部素数实对数、全分母 CRT 原表 Γ 值、全部奇 ζ 和偶 β 联合代数无关。另有一般 Γ 选取的有限矩阵充要条件。",
+      "scope": "复代数数域、任意有限支撑、任意次数，ζ 从 3 起，β 从 2 起。Γ 原表按 CRT.Offered，无额外筛选。",
+      "dependencies": [
+        "c304_piGamma",
+        "c304_tower",
+        "c304_periods"
+      ],
+      "evidence": [
+        {
+          "path": "lean304/FourRows/Joint.lean",
+          "position": "joint_iff、joint_iff_finite_matrices、original_iff",
+          "sha256": "c835f4254b30da9a13c6fafdb3f20ecdb03966d1aa5b0eca31a5b855793a352e"
+        },
+        {
+          "path": "lean304/FourRows.lean",
+          "position": "joint_independence、no_polynomial_relation",
+          "sha256": "ffa520e47b8cf1b0b3025cb22300de1569795643b3f30c2f482b398d2d7ea383"
+        },
+        {
+          "path": "lean304/FourRows/Table.lean",
+          "position": "Point、CRT.offered",
+          "sha256": "8f3b53563dca7d1b1a3b5fa995dc8e0d0474e9cf4145523b3b580390bafedfdb"
+        },
+        {
+          "path": "lean304/FourRows/Selected.lean",
+          "position": "Offered 的指标定义",
+          "sha256": "3fcdcfaeabc10d0e904b5481a6974f0423925e475a333ea60297c1a0e050fdbf"
+        },
+        {
+          "path": "lean304/Audit.lean",
+          "position": "三个类型与十三个公理检查",
+          "sha256": "93459f45bacec32adab7336ac40f07d32686997aabf306f4bd1d23faf3feb5d3"
+        },
+        {
+          "path": "lean304/verification.txt",
+          "position": "最终构建及公理报告",
+          "sha256": "74dceb01f92246f7697e8f772c9cec3af4535de663bf2a3cb3a0325819993ad4"
+        },
+        {
+          "path": "lean304/prepare.py",
+          "position": "固定提交导出与源码校验",
+          "sha256": "f4e0e7217bb6a4a1def5399c9727ee35f8897212b335a497bf6fbdbde2f630a9"
+        },
+        {
+          "path": "lean304/verify.py",
+          "position": "构建及公理白名单",
+          "sha256": "37dd9b821c689defe272e15e0ee960d5aea914d55b527045b960dbddde632d31"
+        },
+        {
+          "path": "lean304/lakefile.lean",
+          "position": "同一 Lake 工程与上游编译参数",
+          "sha256": "ddaf06e712a8bae36283185bdb2ae476a80274f85eb7d03ba7337933bc362782"
+        },
+        {
+          "path": "lean304/adapt/proofs.json",
+          "position": "上游补丁的双向校验值",
+          "sha256": "eaf589c5f6e968a57da16df43b8007a9c450eb62b35af8d7d677d404290d3940"
+        }
+      ],
+      "audit": "Lean 4.34.1 实例化，上游固定版本 4,054 个所需模块中 10 个有可复现内存适配。两次完整检查通过，最终 13 项只用标准三公理。独立只读复核指标与首份报告，未独立重放上游全库。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -10165,6 +10319,54 @@
         "lean304/gamma-verification.txt"
       ],
       "scope": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性"
+    },
+    {
+      "id": "d304_formal_and_review",
+      "round": 304,
+      "decision": "完成四行联合代数无关性的形式核验，关闭一轮窗口。正式比较 25 条路线，后续准入先查上游覆盖。",
+      "claim_ids": [
+        "c304_weights",
+        "c304_tower",
+        "c304_piGamma",
+        "c304_periods",
+        "c304_joint"
+      ],
+      "evidence": [
+        "research/four_rows_round304.md",
+        "research/four_rows_periods_round304.md",
+        "research/four_rows_charter_round304.md",
+        "lean304/README.md",
+        "lean304/FourRows/Full.lean",
+        "lean304/FourRows/Tower.lean",
+        "lean304/AuditWeights.lean",
+        "lean304/prepare.py",
+        "lean304/verify.py",
+        "lean304/FourRows/Gamma.lean",
+        "lean304/FourRows/PiGamma.lean",
+        "lean304/AuditGamma.lean",
+        "lean304/gamma-verification.txt",
+        "lean304/FourRows/Periods.lean",
+        "lean304/FourRows/Logs.lean",
+        "lean304/FourRows/Dirichlet.lean",
+        "research/PeriodJoin302.lean",
+        "lean304/FourRows/Joint.lean",
+        "lean304/FourRows.lean",
+        "lean304/FourRows/Table.lean",
+        "lean304/FourRows/Selected.lean",
+        "lean304/Audit.lean",
+        "lean304/verification.txt",
+        "lean304/lakefile.lean",
+        "lean304/adapt/proofs.json",
+        "lean304/adapt/Evaluation.patch",
+        "lean304/adapt/Fiber.patch",
+        "lean304/adapt/HyperView.lean.in",
+        "lean304/adapt/MarkMarkerSpread.patch",
+        "lean304/adapt/MixedLog.patch",
+        "lean304/adapt/Reflect.patch",
+        "lean304/adapt/RelayEval.patch",
+        "lean304/adapt/UnitComparison.patch"
+      ],
+      "scope": "本轮目标完成，已有覆盖的形式证明不计入长期数值新颖性目标。"
     }
   ],
   "windows": [
@@ -10671,8 +10873,8 @@
       "route_id": "four_rows_formal",
       "first_round": 304,
       "maximum_completed_rounds": 1,
-      "completed_rounds": 0,
-      "status": "active",
+      "completed_rounds": 1,
+      "status": "closed",
       "decision_id": "d304_open"
     }
   ],
@@ -11350,6 +11552,50 @@
         "research/prepare_gamma_basis_lean303.py",
         "research/verify_gamma_basis_round303.py",
         "research/gamma_basis_charter_round303.md"
+      ]
+    },
+    {
+      "round": 304,
+      "kind": "four_rows_formal",
+      "feasibility_progress": false,
+      "numeric_admission": false,
+      "feasibility_change": "同一 Lean 工程验证了任意有限支撑的联合独立和全称有限矩阵判据，未增加超出上游已覆盖推论的数值准入。",
+      "window_id": "four_rows_formal_304",
+      "report": "research/four_rows_round304.md",
+      "outputs": [
+        "research/four_rows_round304.md",
+        "research/four_rows_periods_round304.md",
+        "research/four_rows_charter_round304.md",
+        "lean304/README.md",
+        "lean304/FourRows/Full.lean",
+        "lean304/FourRows/Tower.lean",
+        "lean304/AuditWeights.lean",
+        "lean304/prepare.py",
+        "lean304/verify.py",
+        "lean304/FourRows/Gamma.lean",
+        "lean304/FourRows/PiGamma.lean",
+        "lean304/AuditGamma.lean",
+        "lean304/gamma-verification.txt",
+        "lean304/FourRows/Periods.lean",
+        "lean304/FourRows/Logs.lean",
+        "lean304/FourRows/Dirichlet.lean",
+        "research/PeriodJoin302.lean",
+        "lean304/FourRows/Joint.lean",
+        "lean304/FourRows.lean",
+        "lean304/FourRows/Table.lean",
+        "lean304/FourRows/Selected.lean",
+        "lean304/Audit.lean",
+        "lean304/verification.txt",
+        "lean304/lakefile.lean",
+        "lean304/adapt/proofs.json",
+        "lean304/adapt/Evaluation.patch",
+        "lean304/adapt/Fiber.patch",
+        "lean304/adapt/HyperView.lean.in",
+        "lean304/adapt/MarkMarkerSpread.patch",
+        "lean304/adapt/MixedLog.patch",
+        "lean304/adapt/Reflect.patch",
+        "lean304/adapt/RelayEval.patch",
+        "lean304/adapt/UnitComparison.patch"
       ]
     }
   ]

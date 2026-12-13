@@ -44,7 +44,7 @@ open OAI.NumberTheory.Transcendence.MumfordTate
 private theorem entry_mem {n : Type} [DecidableEq n] [Fintype n] {X : HSys n}
     {w : ℤ} (h : MixedTate.IsOneMotivic X) (hw : X.PureWeight id w) (i j : n) :
     X.P i j ∈ pureOneField := by
-  letI : MixedTate.GeometricGeneric := MixedTate.GeometricGeneric.assembled
+  let : MixedTate.GeometricGeneric := MixedTate.GeometricGeneric.assembled
   have hg : HGeometric X := MixedTate.OneGeometric.assembled _ _ _ _ h
   have hs : X.Semipure id :=
     (MixedTate.geometric_generic.exhausts hg).semipure_iff.mpr hw.isHom_diagTwo
@@ -52,7 +52,7 @@ private theorem entry_mem {n : Type} [DecidableEq n] [Fintype n] {X : HSys n}
     RSys.Pred.mem_periodField (p := @MixedTate.IsOneMotivic) h i j⟩
 
 private theorem tate_mem : tatePeriod ∈ pureOneField := by
-  letI : MixedTate.OneKummerTheory := MixedTate.OneKummerTheory.assembled
+  let : MixedTate.OneKummerTheory := MixedTate.OneKummerTheory.assembled
   exact entry_mem MixedTate.isOneMotivic_tate hTate_tateAction.pureWeight () ()
 
 public theorem pi_pureOne : (Real.pi : ℂ) ∈ pureOneField :=
@@ -68,7 +68,7 @@ private theorem coordinates {A : AGp (Sp qbar)} {n : Type} [DecidableEq n] [Fint
     {X : HSys n} {f : A.Frame n} (h : f.Model X)
     (v : f.E.total.latticeQ AGp.qbarPt) :
     ∃ z : n → ℚ, f.dr (X.P.val *ᵥ fun j => (z j : ℂ)) = v.val := by
-  letI : AGp.ExpTheory := AGp.ExpTheory.assembled
+  let : AGp.ExpTheory := AGp.ExpTheory.assembled
   obtain ⟨z, hz⟩ := f.mark.rat.surjective (f.E.p.dQ AGp.qbarPt v)
   let w : f.E.total.latticeQ AGp.qbarPt := ⟨_, h.mem z⟩
   have he : f.E.p.dQ AGp.qbarPt w = f.E.p.dQ AGp.qbarPt v := by
@@ -93,7 +93,7 @@ private theorem eval_mem {n : Type} {V : Type*} [Fintype n] [AddCommGroup V] [Mo
 /-- A CM eigenperiod is the evaluation of an algebraic linear form
 on a rational cycle in a pure abelian realization. -/
 public theorem eigenperiod_mem {p : ℂ} (hp : IsEigenperiod p) : p ∈ pureOneField := by
-  letI : RealizationTheory := RealizationTheory.assembled
+  let : RealizationTheory := RealizationTheory.assembled
   obtain ⟨E, _, _, _, D, x, _, U, hU, ω, hω, _, v, hv, rfl⟩ := hp
   obtain ⟨g⟩ := D.av.exists_frame (n := Fin (2 * D.A.dim)) (Fintype.card_fin _)
   obtain ⟨b⟩ := D.av.realizationGood.complete g.mark hU

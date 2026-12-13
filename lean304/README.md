@@ -1,6 +1,6 @@
 # 四类特殊值的联合代数无关性
 
-**当前核验范围**　π 与全分母原表中所有 Γ 值的联合代数无关性已经通过 Lean 4.34.1 检查，见[封闭定理](FourRows/PiGamma.lean)和[公理报告](gamma-verification.txt)。素数对数、奇 ζ 与偶 β 的合并仍在构建，尚未取得下列总命题的最终公理报告。
+**核验结果（2026-12-14）**　[联合独立定理和非零多项式推论](FourRows.lean)已在同一工程编译通过。联合定理没有外加前提。[公理报告](verification.txt)列出这两项和一般参数判据的实际类型，以及 13 项检查的公理依赖，均只有 `propext`、`Classical.choice`、`Quot.sound`。[π 与全部选定 Γ 值的子定理](FourRows/PiGamma.lean)和[单独报告](gamma-verification.txt)也可分别复核。
 
 本工程使用 Lean 4.34.1、[OpenAI/math 固定提交](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean)与 [Mathlib 固定提交](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612)。[总命题](FourRows.lean)直接写出以下复数族。底域是复数中有理数的代数闭包。
 
@@ -22,20 +22,25 @@ python verify.py --gamma
 python verify.py
 ~~~
 
-`--mathlib-cache` 可省略，届时由 Lake 从源码构建缺少的依赖。初次构建可能需要数小时，需预留磁盘和内存。编译产物不提交。`verify.py` 默认设置 `LEAN_NUM_THREADS=2`，已有环境变量时沿用原值。该参数控制并发量，不限制单个进程的内存。本项目使用 `.lake/pinned` 作为依赖目录。Mathlib 的缓存会把部分辅助包解压到默认路径，脚本在请求缓存时将对应构建文件复制到使用中的包目录。
+`--mathlib-cache` 可省略，届时由 Lake 从源码构建缺少的依赖。初次构建可能需要数小时，需预留磁盘和内存。编译产物不提交。`verify.py` 默认设置 `LEAN_NUM_THREADS=1`，已有环境变量时沿用原值。该参数控制 Lake 的并发量。上游 OAI 模块的 Lean 进程另用 `-j1 -DElab.async=false -M13500` 串行检查，内存参数是软限制。本项目使用 `.lake/pinned` 作为依赖目录。Mathlib 的缓存会把部分辅助包解压到默认路径，脚本在请求缓存时将对应构建文件复制到使用中的包目录。
 
 ### 此次验证使用的上游源码
 
-本机内核检查涉及大型定义展开时超出可用内存。`--low-memory` 仅调整导出副本。原始 Git 仓库只读，4,051 个文件逐字节保留，另三处差异如下。
+本机内核检查涉及大型定义展开时超出可用内存。`--low-memory` 仅调整导出副本。原始 Git 仓库只读，4,044 个文件逐字节保留。其余 10 个文件的差异和复核范围如下。
 
 1. 省去 [PPOmegaAction.lean 第 68–82 和 91–97 行](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean#L68-L97) 的 `trunc_preserves` 和 `snTruncate_zero` 两条完整声明，未添加替代声明。实际用到的 [ComparisonProof.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean#L57-L130) 自行证明带显式类型转换的 `logTruncate_zero` 和 `logTruncate_preserves`。这里不声称已验证那两个未使用的声明。
 2. [PPProjective.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean#L27-L66) 的 `openView` 与 `openView_snJ` 先在一般层理论上应用 `Piece.view`、`Piece.view_over`，再特化到对数 de Rham 复形。[新增的两条声明](adapt/HyperView.lean.in) 一条是透明定义，一条是有证明的引理。保持所有原声明的类型，`openView` 展开辅助定义后与原值定义相等。
 3. 省去 [ChartModel.lean 第 164–168 行](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Relative/ChartModel.lean#L164-L168) 未引用的 `toBundle_apply`，保留 `toBundle` 的定义、一般公式 `wrapped_apply` 和自然性证明 `wrapped_nat`。本次没有验证 `toBundle_apply`。
+4. [Fiber](adapt/Fiber.patch) 与 [MixedLog](adapt/MixedLog.patch) 分步证明层系数与上同调比较的相容性，先在一般图表上验证自然变换和常数映射，再传到具体几何对象。
+5. [Evaluation](adapt/Evaluation.patch) 把重索引的比较分为传输和实际求值的相容性。
+6. [MarkMarkerSpread](adapt/MarkMarkerSpread.patch) 分开处理标记和仿射基的相容性，统一写出立方体与基胞类型，再组装整模型。
+7. [UnitComparison](adapt/UnitComparison.patch) 在一般微分空间上定义对数类。单位比较中的中间等式使用显式传输，直接给出 `witness_single` 所需的等式。原来的单独引理 `sn_matches` 改由私有证明提供，最终的 `witness_unit` 和 `TateCalculation.assemblyStep` 保持原来的类型。
+8. [RelayEval](adapt/RelayEval.patch) 和 [Reflect](adapt/Reflect.patch) 的两组比较引理使用透明的恒等映射 `asCoeffs304`，显式地从对数 de Rham 上同调转到层系数给出的上同调。在一般族上证明重索引与限制相容，然后再代入具体的 p 进底域。两处 `ticket` 保留原定理类型。
 
-`upstream.sha256` 记录固定提交的原始文件哈希。`verify.py` 在构建前重新检查文件集、清单和每个文件，只接受原始版本或 [prepare.py](prepare.py) 中固定的上述版本。若要尝试逐字节原版，另用干净目录省略 `--low-memory`，注意该版本在本机出现过严重内存压力。
+[七份补丁的校验值](adapt/proofs.json)列出应用前后各文件的 SHA-256。`upstream.sha256` 记录固定提交的原始文件哈希。`verify.py` 在构建前重新检查文件集、清单和每个文件，只接受原始版本或 [prepare.py](prepare.py) 中固定的上述版本。若要尝试逐字节原版，另用干净目录省略 `--low-memory`，注意该版本在本机出现过严重内存压力。
 
 - [AuditWeights.lean](AuditWeights.lean) 审核整张表的独立性和一般系数域推论。最后一条等价式按定义检查下标和实际值。这个测试可以先于大型几何证明构建完成。
-- [AuditGamma.lean](AuditGamma.lean) 独立检查 [π 与原表全部 Γ 值](FourRows/PiGamma.lean)的联合代数无关性。该子工程不导入上述删节模块。
+- [AuditGamma.lean](AuditGamma.lean) 独立检查 [π 与原表全部 Γ 值](FourRows/PiGamma.lean)的联合代数无关性。该子工程只导入 1,726 个未经修改的 OAI 模块。
 - [Audit.lean](Audit.lean) 审核完整命题及关键中间定理。[verify.py](verify.py) 要求每条指定声明均有公理输出，且只允许 `propext`、`Classical.choice`、`Quot.sound`。仅有条件定理的公理报告无法证明其前提。须结合[总命题的类型和证明项](FourRows.lean)阅读。
 
 ## 为什么不同分母之间不会相互抵消
@@ -64,4 +69,6 @@ $$
 | [Dirichlet](FourRows/Dirichlet.lean) | 实例化一般 Dirichlet 全族在 $F_1$ 上的独立性，并证明各素数对数属于 $F_1$。复用 [PeriodJoin302](../research/PeriodJoin302.lean) 对导子 1 与 4 的特化。 |
 | [Tower](FourRows/Tower.lean) 与 [Joint](FourRows/Joint.lean) | 先在 $P$ 的相对代数闭包上接入对数，再在 $F_1$ 的相对代数闭包上接入奇 ζ 和偶 β。没有要求这两个周期域彼此包含。 |
 
-上游的大型证明直接通过导入使用。独立研究贡献的范围是参数选择、跨分母分离和把数值输入合并到同一命题，相关先例见[来源核查](../research/gamma_basis_sources_round303.md)。本地构建与上游各个挑战的独立重放是不同检查。
+[joint_iff_finite_matrices](FourRows/Joint.lean) 也允许更换 Γ 下标。其余各行保持不变，Γ 参数可以是任意一族非整数有理数。四行联合代数无关的充要条件是对每个有限指标集、每个正公分母 $N$，中心化权矩阵在 $\mathbb Q$ 上满列秩。矩阵的行是模 $N$ 的可逆剩余类，每类一行。
+
+上游的主要定理通过导入使用。上面说明了低内存副本与原始源码的全部差异。独立研究贡献的范围是参数选择、跨分母分离和把数值输入合并到同一命题，相关先例见[来源核查](../research/gamma_basis_sources_round303.md)。本地构建与上游各个挑战的独立重放是不同检查。
