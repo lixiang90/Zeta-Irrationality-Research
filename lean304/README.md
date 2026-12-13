@@ -16,7 +16,7 @@ $$
 从本研究仓库的 `lean304` 子目录运行，另准备含上述提交的 openai/math 本地 Git 仓库。Python 只用标准库。生成步骤读取固定 Git 对象，在隔离目录导出 4,054 个 OAI 模块，检查 Git 树、逐文件对象、汇总 SHA-256、工具链及 9 个依赖版本，拒绝覆盖有改动的既有源码。上游许可证一同导出。
 
 ~~~sh
-python prepare.py /path/to/math --omit-unused --mathlib-cache
+python prepare.py /path/to/math --low-memory --mathlib-cache
 python verify.py --weights
 python verify.py --gamma
 python verify.py
@@ -26,9 +26,13 @@ python verify.py
 
 ### 此次验证使用的上游源码
 
-在本机检查两个未被引用的声明时，Lean 内核超出内存上限。为复核本命题，`--omit-unused` 只在导出副本中省去 [PPOmegaAction.lean 第 68–82 和 91–97 行](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean#L68-L97) 的 `trunc_preserves` 和 `snTruncate_zero` 两条完整声明，未添加替代声明。实际用到的 [ComparisonProof.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean#L57-L130) 自行证明带显式类型转换的 `logTruncate_zero` 和 `logTruncate_preserves`。其余 4,053 个文件逐字节保留。原始 Git 仓库只读。这里不声称已验证那两个未使用的声明。
+本机内核检查涉及大型定义展开时超出可用内存。`--low-memory` 仅调整导出副本。原始 Git 仓库只读，4,051 个文件逐字节保留，另三处差异如下。
 
-`upstream.sha256` 记录固定提交的原始文件哈希。`verify.py` 在构建前重新检查文件集、清单和每个文件，只接受原始版本或 [prepare.py](prepare.py) 中固定的上述删节版本。若要尝试逐字节原版，另用干净目录省略 `--omit-unused`，注意该版本在本机出现过严重内存压力。
+1. 省去 [PPOmegaAction.lean 第 68–82 和 91–97 行](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean#L68-L97) 的 `trunc_preserves` 和 `snTruncate_zero` 两条完整声明，未添加替代声明。实际用到的 [ComparisonProof.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean#L57-L130) 自行证明带显式类型转换的 `logTruncate_zero` 和 `logTruncate_preserves`。这里不声称已验证那两个未使用的声明。
+2. [PPProjective.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean#L27-L66) 的 `openView` 与 `openView_snJ` 先在一般层理论上应用 `Piece.view`、`Piece.view_over`，再特化到对数 de Rham 复形。[新增的两条声明](adapt/HyperView.lean.in) 一条是透明定义，一条是有证明的引理。保持所有原声明的类型，`openView` 展开辅助定义后与原值定义相等。
+3. 省去 [ChartModel.lean 第 164–168 行](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Relative/ChartModel.lean#L164-L168) 未引用的 `toBundle_apply`，保留 `toBundle` 的定义、一般公式 `wrapped_apply` 和自然性证明 `wrapped_nat`。本次没有验证 `toBundle_apply`。
+
+`upstream.sha256` 记录固定提交的原始文件哈希。`verify.py` 在构建前重新检查文件集、清单和每个文件，只接受原始版本或 [prepare.py](prepare.py) 中固定的上述版本。若要尝试逐字节原版，另用干净目录省略 `--low-memory`，注意该版本在本机出现过严重内存压力。
 
 - [AuditWeights.lean](AuditWeights.lean) 审核整张表的独立性和一般系数域推论。最后一条等价式按定义检查下标和实际值。这个测试可以先于大型几何证明构建完成。
 - [AuditGamma.lean](AuditGamma.lean) 独立检查 [π 与原表全部 Γ 值](FourRows/PiGamma.lean)的联合代数无关性。该子工程不导入上述删节模块。
@@ -40,7 +44,7 @@ python verify.py
 
 1. [分圆作用](FourRows/Cyclotomic.lean) 将这些列在单位群上的值写为 $\{ux\}-1/2$。对导子恰为 $d$ 的本原奇特征 $\chi$，[特征投影](FourRows/Projection.lean)消灭所有分母 $e<d$ 的列，包括 $e\nmid d$ 的情形。理由是非零投影会迫使提升后的特征经模 $e$ 分解，因而其导子整除 $e$。
 2. 同分母上的特征系数是分子处的特征值，乘一个不为零的常数。[非零证明](FourRows/Nonvanishing.lean)用线性插值余项证明 $\zeta(0,x)=1/2-x$ 的所需范围，再对逆特征使用函数方程及 $L(1,\chi)\ne0$。[傅里叶展开](FourRows/Fourier.lean) 与 [提取引理](FourRows/Extract.lean) 把特征推广为一切奇函数，只需它在每个 $d/p$ 的约化纤维上和为零。
-3. [局部选择](FourRows/Local.lean) 为每个保留坐标 $a_p$ 在同一约化纤维中找出一个已删位置 $c_p$。在单位群上取
+3. 在分子和它的负元中选出符合取向规则的代表，仍记作 $a$。这只可能改变奇函数取值的符号。[局部选择](FourRows/Local.lean) 为每个保留坐标 $a_p$ 在同一约化纤维中找出一个已删位置 $c_p$。在单位群上取
 $$
 H_a(u)=\prod_{p\mid d}
   \left(\mathbf 1_{u_p=a_p}-\mathbf 1_{u_p=c_p}\right),\qquad

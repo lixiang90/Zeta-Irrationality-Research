@@ -15,6 +15,12 @@ PREFIX = "OAI.NumberTheory.Transcendence."
 OMEGA = PREFIX + "Deep.Absolute.PPOmegaAction"
 OMEGA_SHA = "5f21f6e356de98a0829ffaedbdc5bdd422fc8cef38fbd263d593fefd0dbff9cc"
 SLICE_SHA = "0ced8fea7d618af69a69493375f9629238d4c0137e413f398c7475ee359e1d9b"
+PROJ = PREFIX + "Deep.Absolute.PPProjective"
+PROJ_SHA = "7c10e8e9a4ec6074e0f7bb91b0e8135fe8d738f0779e6c3edb1c1e2e57075c49"
+HYPER_SHA = "2147b5a09661ed798144ec64bc1dbb2561ade693bfaa695159b19c57a36c59f3"
+CHART = PREFIX + "Deep.Relative.ChartModel"
+CHART_SHA = "46ff6ed4372280c452203eb53698d6cd64c5210209cba528a86776879254bdcb"
+CHART_SLICE_SHA = "f47bec773c9dcb46e26111fe5e29530e4b91afb7003f336174f65289c216f757"
 ROOTS = {PREFIX + name for name in [
     "Proofs.CommonPeriodFields", "Proofs.EulerPi", "Proofs.ExponentialIndependence",
     "Proofs.ExponentialPi", "Proofs.GeometricPeriodFields",
@@ -49,7 +55,40 @@ def omega_slice(data):
     return result
 
 
-def main(repo, omit_unused=False):
+def chart_slice(data):
+    """Remove the unreferenced toBundle_apply, leaving wrapped_nat and wrapped_apply intact."""
+    if hashlib.sha256(data).hexdigest() != CHART_SHA:
+        raise ValueError("Unexpected ChartModel source")
+    lines = data.splitlines(keepends=True)
+    result = b"".join(lines[:163] + lines[168:])
+    if hashlib.sha256(result).hexdigest() != CHART_SLICE_SHA:
+        raise ValueError("Unexpected ChartModel slice")
+    return result
+
+
+def projective_factor(data):
+    """Factor two expensive definitional equalities at the level of sheaf theories."""
+    if hashlib.sha256(data).hexdigest() != PROJ_SHA:
+        raise ValueError("Unexpected PPProjective source")
+    aux = (ROOT / "adapt" / "HyperView.lean.in").read_text(encoding="utf8").rstrip()
+    source = data.decode("utf8").replace("def openView :", aux + "\n\ndef openView :")
+    source = source.replace(
+        "  Piece.view Z Y i (coeffs (ofSFT (Sp (Qpbar p))))",
+        "  hyperView304 DiffSpace.deRham (spaces (ofSFT (Sp (Qpbar p)))) Z Y i",
+    ).replace(
+        """  view_over X Y i (openF p) (Q := coeffs (ofSFT _))
+    (DMap.ofHom (SnPair.logJNat _)).coeffArrow x""",
+        """  hyperView304_over DiffSpace.deRham (spaces (snF p))
+    (spaces (ofSFT (Sp (Qpbar p)))) (openF p)
+    (DMap.ofHom (SnPair.logJNat (Sp (Qpbar p)))).spacesMap X Y i x""",
+    )
+    result = source.encode("utf8")
+    if hashlib.sha256(result).hexdigest() != HYPER_SHA:
+        raise ValueError("Unexpected PPProjective output")
+    return result
+
+
+def main(repo, omit_unused=False, low_memory=False):
     todo = ROOTS.copy()
     for local in (ROOT / "FourRows").rglob("*.lean"):
         todo |= {x for x in imports(local.read_text(encoding="utf8")) if x.startswith("OAI.")}
@@ -89,9 +128,15 @@ def main(repo, omit_unused=False):
             name = mod.replace(".", "/") + ".lean"
             data = blob(name)
             seen[mod] = hashlib.sha256(data).hexdigest()
-            if omit_unused and mod == OMEGA:
+            if (omit_unused or low_memory) and mod == OMEGA:
                 data = omega_slice(data)
                 print("Omitted two unused declarations in", mod, SLICE_SHA)
+            if low_memory and mod == PROJ:
+                data = projective_factor(data)
+                print("Factored hypercohomology comparison in", mod, HYPER_SHA)
+            if low_memory and mod == CHART:
+                data = chart_slice(data)
+                print("Omitted one unused declaration in", mod, CHART_SLICE_SHA)
             write_if_new(ROOT / name, data)
             for dep in imports(data.decode("utf8")):
                 if dep.startswith("OAI."):
@@ -127,7 +172,9 @@ if __name__ == "__main__":
     parser.add_argument("--mathlib-cache", action="store_true", help="fetch official Mathlib cache")
     parser.add_argument("--omit-unused", action="store_true",
                         help="omit two unused, memory-intensive lemmas in PPOmegaAction")
+    parser.add_argument("--low-memory", action="store_true",
+                        help="omit three unused lemmas and factor the PPProjective comparison")
     options = parser.parse_args()
-    main(options.repo, options.omit_unused)
+    main(options.repo, options.omit_unused, options.low_memory)
     if options.mathlib_cache:
         populate_cache()

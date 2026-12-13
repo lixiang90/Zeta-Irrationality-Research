@@ -7,14 +7,15 @@ import re
 import subprocess
 import sys
 
-from prepare import MANIFEST, OMEGA, OMEGA_SHA, SLICE_SHA
+from prepare import (MANIFEST, OMEGA, OMEGA_SHA, SLICE_SHA, PROJ, PROJ_SHA,
+                     HYPER_SHA, CHART, CHART_SHA, CHART_SLICE_SHA)
 
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def check_export():
-    """Require the original source closure or the explicit two-declaration slice."""
+    """Check every file against the pin and the exact low-memory adaptations."""
     manifest = (ROOT / "upstream.sha256").read_bytes()
     if hashlib.sha256(manifest).hexdigest() != MANIFEST:
         raise ValueError("Run prepare.py to regenerate the pinned source manifest")
@@ -22,17 +23,27 @@ def check_export():
     paths = {p.relative_to(ROOT).as_posix() for p in (ROOT / "OAI").rglob("*.lean")}
     if paths != entries.keys():
         raise ValueError(f"Unexpected or missing OAI file: {paths ^ entries.keys()}")
-    mode = "original"
+    changes = []
     for name, expected in entries.items():
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         if actual == expected:
             continue
         if (name == OMEGA.replace(".", "/") + ".lean" and
                 expected == OMEGA_SHA and actual == SLICE_SHA):
-            mode = f"two unused declarations omitted in {OMEGA}, SHA256 {actual}"
+            changes.append(f"two unused declarations omitted in {OMEGA}, SHA256 {actual}")
+            continue
+        if (name == PROJ.replace(".", "/") + ".lean" and
+                expected == PROJ_SHA and actual == HYPER_SHA):
+            changes.append(f"factored comparison in {PROJ}, SHA256 {actual}")
+            continue
+        if (name == CHART.replace(".", "/") + ".lean" and
+                expected == CHART_SHA and actual == CHART_SLICE_SHA):
+            changes.append(f"one unused declaration omitted in {CHART}, SHA256 {actual}")
             continue
         raise ValueError(f"Unexpected OAI source contents: {name}")
-    print(f"Checked {len(entries)} upstream files, {mode}", flush=True)
+    print(f"Checked {len(entries)} upstream files, {len(changes)} adaptations", flush=True)
+    for change in changes:
+        print(change, flush=True)
 
 
 def verify(weights, gamma=False):
