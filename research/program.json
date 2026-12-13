@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 52,
+  "revision": 54,
   "updated_at": "2026-12-13",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -31,36 +31,34 @@
     "evidence": "research/gamma_basis_round303.md"
   },
   "current_task": {
-    "id": "round303_gamma_conductor_basis",
-    "round": 303,
-    "status": "completed",
-    "route_id": "gamma_conductor_basis",
-    "window_id": "gamma_conductor_basis_303",
-    "entry": "research/gamma_basis_round303.md",
-    "deliverable": "四行数族的全分母 Γ 参数表、整数还原、二倍关系、系数域界、条件性数值结论及 Lean 蕴含。",
-    "next_decisive_question": "如何在固定上游 Lean 环境中把 Γ 标签、费马曲线周期、Kummer 对数及 Dirichlet 全族的证明项直接实例化？",
-    "pass_condition": "整除层同时相容、完整整数格及数域边界已核清。上游假设、已编译推论与数值证明分开。",
-    "stop_condition": "一轮完成并正式复盘。未把已知整格、条件性联合推论或额外形式核验当作新的无条件数值突破。",
+    "id": "round304_four_rows_formal",
+    "round": 304,
+    "status": "in_progress",
+    "route_id": "four_rows_formal",
+    "window_id": "four_rows_formal_304",
+    "entry": "research/four_rows_charter_round304.md",
+    "deliverable": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性",
+    "next_decisive_question": "已验证原表的实际权列独立性。所有上游证明项能否直接闭合数值总命题并只依赖标准公理？",
+    "pass_condition": "封闭定理编译并核公理与实际指标。",
+    "stop_condition": "一轮检验后按实际闭合范围结算并复盘。",
     "must_read": [
-      "research/gamma_basis_round303.md",
-      "research/gamma_basis_proof_round303.md",
-      "research/gamma_basis_upstream_round303.md",
-      "research/gamma_basis_sources_round303.md"
+      "research/four_rows_charter_round304.md",
+      "lean304/README.md",
+      "lean304/FourRows/Full.lean",
+      "lean304/FourRows/Tower.lean"
     ],
     "expected_outputs": [
-      "research/gamma_basis_round303.md",
-      "research/gamma_basis_proof_round303.md",
-      "research/gamma_basis_cm_review_round303.md",
-      "research/gamma_basis_upstream_round303.md",
-      "research/gamma_basis_sources_round303.md",
-      "research/GammaBasis303.lean",
-      "research/prepare_gamma_basis_lean303.py",
-      "research/verify_gamma_basis_round303.py",
-      "research/gamma_basis_charter_round303.md"
+      "research/four_rows_charter_round304.md",
+      "lean304/README.md",
+      "lean304/FourRows/Full.lean",
+      "lean304/FourRows/Tower.lean",
+      "lean304/AuditWeights.lean",
+      "lean304/prepare.py",
+      "lean304/verify.py"
     ],
     "next_actions": [
-      "四行问题若继续做形式认证，先固定上游环境并核几何系统及周期域实例，不能以一般源码扫描代替。",
-      "长期目标下一项先审一般 Dirichlet 与 Γ 判据的已知覆盖，再准入新数值。第301轮需要独立算术输入方可重开。"
+      "完成固定提交的大型 Lean 构建，核对实际代码和每项公理输出。",
+      "在全局复盘中区分形式化成果、已有覆盖和新数值准入。"
     ]
   },
   "routes": [
@@ -620,6 +618,24 @@
       ],
       "gap": "各分母整基和整数还原已给出。联合独立性仍以明确上游输入为前提，相容整基有 Conrad 先例。",
       "reopen_condition": "上游几何与数值输入的完整形式衔接，或真正在现有覆盖之外的新数值准入。"
+    },
+    {
+      "id": "four_rows_formal",
+      "name": "四行联合代数无关性的 Lean 形式化",
+      "status": "investigating",
+      "target": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性",
+      "source_key": "openai_period_lean_integration",
+      "evidence": [
+        "research/four_rows_charter_round304.md",
+        "lean304/README.md",
+        "lean304/FourRows/Full.lean",
+        "lean304/FourRows/Tower.lean",
+        "lean304/AuditWeights.lean",
+        "lean304/prepare.py",
+        "lean304/verify.py"
+      ],
+      "gap": "全分母原表权向量、四行系数域推论已编译。剩余固定上游闭包和数值总定理的构建及公理核验。",
+      "reopen_condition": "补足上游实例或构建证据。"
     }
   ],
   "claims": [
@@ -8445,6 +8461,56 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c304_weights",
+      "type": "reviewed_written_structure",
+      "statement": "全部原表参数的中心化分圆权在有理数上独立，逐点有理筛选不删一项。该 Γ 参数集无限。",
+      "scope": "原表（含所有奇素数半组及 1/4）和实际分圆自同构。只涉及权向量，非数值独立性。",
+      "dependencies": [
+        "c303_lattice"
+      ],
+      "evidence": [
+        {
+          "path": "lean304/FourRows/Full.lean",
+          "position": "isolate、original_independent、selected_eq_offered 及无限实例",
+          "sha256": "967c755457def20ea4dd44158e9fefe72cc6d41f541b2b462f71503bda459c72"
+        },
+        {
+          "path": "lean304/AuditWeights.lean",
+          "position": "直接重放权命题与检查数值族定义",
+          "sha256": "572d167ad765f8b33ca3f467962c14438a2e50e8b37c2156335e6361ee1109ce"
+        }
+      ],
+      "audit": "Lean 4.34.1 执行 python verify.py --weights，7 个公理报告均只有标准三项。用本原奇特征投影和按单独位置数的三角分离直接证明，不以旧整格结论作形式前提。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c304_tower",
+      "type": "conditional",
+      "statement": "在 Γ 与 π 的秩准则、对数在纯域上独立、Γ 与 π 对两域代数、对数属于一动机域以及 Dirichlet 全族在该域上独立的前提下，原数值族独立性等价于权向量独立。",
+      "scope": "数值、相对系数域和实际索引的一般 Lean 蕴含。两域无需彼此包含。",
+      "dependencies": [
+        "c303_lean"
+      ],
+      "evidence": [
+        {
+          "path": "lean304/FourRows/Tower.lean",
+          "position": "tower_iff",
+          "sha256": "1c61bd4727f637af918939c0e872571f429bf0fa9684280e07b53790ee8a8874"
+        },
+        {
+          "path": "lean304/AuditWeights.lean",
+          "position": "实际数值下标与系数域逐项对应",
+          "sha256": "572d167ad765f8b33ca3f467962c14438a2e50e8b37c2156335e6361ee1109ce"
+        }
+      ],
+      "audit": "Lean 4.34.1 通过。tower_iff 的显式前提须由完整工程实例化。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -10009,6 +10075,38 @@
         "research/gamma_basis_charter_round303.md"
       ],
       "scope": "当轮结束，已处理两轮未改善。保留上游形式核验及数值新颖性义务。"
+    },
+    {
+      "id": "d304_open",
+      "round": 304,
+      "decision": "按用户指定在固定上游工程检验四行数族。",
+      "claim_ids": [
+        "c303_four",
+        "c303_lean"
+      ],
+      "evidence": [
+        "research/four_rows_charter_round304.md"
+      ],
+      "scope": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性"
+    },
+    {
+      "id": "d304_weights",
+      "round": 304,
+      "decision": "已通过原表权定理和系数域合并推论，继续在同一窗口构建上游证明项。",
+      "claim_ids": [
+        "c304_weights",
+        "c304_tower"
+      ],
+      "evidence": [
+        "research/four_rows_charter_round304.md",
+        "lean304/README.md",
+        "lean304/FourRows/Full.lean",
+        "lean304/FourRows/Tower.lean",
+        "lean304/AuditWeights.lean",
+        "lean304/prepare.py",
+        "lean304/verify.py"
+      ],
+      "scope": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性"
     }
   ],
   "windows": [
@@ -10507,6 +10605,17 @@
       "completed_rounds": 1,
       "status": "closed",
       "decision_id": "d303_open"
+    },
+    {
+      "id": "four_rows_formal_304",
+      "kind": "four_rows_formal",
+      "source_key": "openai_period_lean_integration",
+      "route_id": "four_rows_formal",
+      "first_round": 304,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 0,
+      "status": "active",
+      "decision_id": "d304_open"
     }
   ],
   "completed_rounds": [
