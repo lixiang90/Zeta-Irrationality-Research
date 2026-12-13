@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 48,
-  "updated_at": "2026-12-12",
+  "revision": 50,
+  "updated_at": "2026-12-13",
   "goal": {
     "id": "specified_zeta_l_irrationality",
     "status": "active",
@@ -22,45 +22,44 @@
     ]
   },
   "review": {
-    "last_completed_round": 301,
+    "last_completed_round": 302,
     "last_global_review_round": 299,
     "default_interval": 4,
     "maximum_interval": 8,
-    "rounds_without_feasibility_progress": 0,
+    "rounds_without_feasibility_progress": 1,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
     "evidence": "research/odd_cube_content_round299.md"
   },
   "current_task": {
-    "id": "round301_dyadic_lifting",
-    "round": 301,
+    "id": "round302_joint_periods",
+    "round": 302,
     "status": "completed",
-    "route_id": "odd_cube_pure_gram",
-    "window_id": "odd_cube_dyadic_301",
-    "entry": "research/odd_cube_dyadic_round301.md",
-    "deliverable": "成对正投影的高阶二处整除及本原值判别。全盒另有仿射赋值障碍、Hankel 条件负率和一般正定修正的次阶改进。",
-    "next_decisive_question": "能否不用无理性或二进数字分布假设，独立推出某个指定奇值的本原值沿子列至多为D的固定负次幂？",
-    "pass_condition": "核算全部系数与实际正测度，给出反设奇分母的准确最低正整数，另算保留全盒的净量。",
-    "stop_condition": "一轮到期。有理反设可取等号1，无理分支仍以无理性为前提。未获得新的无理性证明。",
+    "route_id": "period_join",
+    "window_id": "period_join_302",
+    "entry": "research/period_join_round302.md",
+    "deliverable": "Γ 有理秩和互素半组判据、奇 ζ 与偶 β 的联合条件推论、Lean 特化及来源对照。",
+    "next_decisive_question": "在上游周期和 Dirichlet 结果的准确范围之外，还有哪些指定数值有可独立完成的证明入口？",
+    "pass_condition": "相对于混合周期的 Γ 秩上下界一致，核实四次分圆路径、权一 Kummer 和任意跨权关系所需的外部假设。",
+    "stop_condition": "一轮到期。两方向及其合并已可从上游结果推导，按条件推论关闭，不计新数值准入。",
     "must_read": [
-      "research/odd_cube_dyadic_round301.md",
-      "research/odd_cube_dyadic_lift_round301.md",
-      "research/odd_cube_dyadic_limit_round301.md"
+      "research/period_join_round302.md",
+      "research/period_join_proof_round302.md",
+      "research/period_join_sources_round302.md"
     ],
     "expected_outputs": [
-      "research/odd_cube_dyadic_round301.md",
-      "research/odd_cube_dyadic_lift_round301.md",
-      "research/odd_cube_dyadic_limit_round301.md",
-      "research/odd_cube_dyadic_audit_round301.md",
-      "research/odd_cube_dyadic_buffer_round301.md",
-      "research/odd_cube_dyadic_local_round301.md",
-      "research/odd_cube_dyadic_rational_round301.md",
-      "research/verify_odd_cube_dyadic_round301.py",
-      "research/odd_cube_dyadic_charter_round301.md"
+      "research/period_join_round302.md",
+      "research/period_join_proof_round302.md",
+      "research/period_join_cm_audit_round302.md",
+      "research/period_join_beta_audit_round302.md",
+      "research/period_join_sources_round302.md",
+      "research/PeriodJoin302.lean",
+      "research/prepare_period_join_lean302.py",
+      "research/verify_period_join_round302.py",
+      "research/period_join_charter_round302.md"
     ],
     "next_actions": [
-      "优先核查来自原有理部分分式的独立算术信息。用第301轮式(3)检验候选能否避开低分母有理邻域。",
-      "须推到本原值沿无界子列的幂次衰减，不能只证明本原值趋零或重复倍增轨道判别。",
-      "如无新的独立输入，按既定决策比较权七平移矩的完整既约分母。"
+      "先核实上游 DirichletOverOne 的实际依赖、数值范围和独立验证状态，再按计划复盘全路线。",
+      "将已知一般定理的指定推论从新颖性候选中分开。第301轮的本原分母路线仍须独立算术输入方可重开。"
     ]
   },
   "routes": [
@@ -580,6 +579,26 @@
       ],
       "gap": "成对投影实现模二半秩、模2^k反序平方零、准确内容2^{kN}。同一选择规则在有理反设下清整最终恰为1。未知指定值的严格本原衰减仍需独立证明。",
       "reopen_condition": "须有原部分分式或其他独立算术输入，支撑指定值的本原衰减或足够强的低分母邻域排除。仅假定二进轨道不最终周期、重做提升或增大k不够。"
+    },
+    {
+      "id": "period_join",
+      "name": "Γ 与四次分圆周期的联合轨道",
+      "status": "completed_known_corollaries",
+      "target": "π、奇素数分母半组 Γ、奇 ζ、log 2 与偶 β 的联合代数无关性",
+      "source_key": "period_orbit_cm_cyclotomic_four",
+      "evidence": [
+        "research/period_join_round302.md",
+        "research/period_join_proof_round302.md",
+        "research/period_join_cm_audit_round302.md",
+        "research/period_join_beta_audit_round302.md",
+        "research/period_join_sources_round302.md",
+        "research/PeriodJoin302.lean",
+        "research/prepare_period_join_lean302.py",
+        "research/verify_period_join_round302.py",
+        "research/period_join_charter_round302.md"
+      ],
+      "gap": "条件下两组可合并，所查上游已能覆盖。全套上游未独立复核，不计新数值定理。",
+      "reopen_condition": "须有未被 Γ 权表和 Dirichlet 全族命题覆盖的指定数值与独立的新输入。"
     }
   ],
   "claims": [
@@ -8038,6 +8057,201 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c302_prior",
+      "type": "reviewed_written_structure",
+      "statement": "Long–Le Blanc §9 与分圆文稿涉及分开的目标。openai/math 0a7d702b 还包含 DirichletOverOne.assembled 的两项独立性源码。",
+      "scope": "固定版本和列明的一手来源，区分源码、Comparator 目标及本地实编。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/period_join_sources_round302.md",
+          "position": "§1–3",
+          "sha256": "90a6b3f3f052a208d36895a442f347fabce958391f3ca3c7a8208c00f48c38ed"
+        },
+        {
+          "path": "research/period_join_proof_round302.md",
+          "position": "§2、§7",
+          "sha256": "b8aa49cc85d1568b7f5ec71ad019fd4131be0b116f6e95701f92f6985bcda138"
+        }
+      ],
+      "audit": "已对照系数域、本原性和奇偶条件。未重编全依赖，检索不保证穷尽。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_gamma",
+      "type": "conditional",
+      "statement": "对含 Tate 线的相容混合 Tate 系统，固定其实际周期后，Γ(a/N) 全表增加 φ(N)/2 维。每个奇素数分母的半组可与全部奇 ζ 同时取。",
+      "scope": "假设周期轨道定理、相容实现与奇 ζ 结果成立。N≥3，任意有限关系。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/period_join_cm_audit_round302.md",
+          "position": "§1–6",
+          "sha256": "60dc8b731dca66ae5b61dedf276c4023cedf9209b0bb5f2a59f4a867bdd018d5"
+        },
+        {
+          "path": "research/period_join_proof_round302.md",
+          "position": "§2、§6",
+          "sha256": "b8aa49cc85d1568b7f5ec71ad019fd4131be0b116f6e95701f92f6985bcda138"
+        }
+      ],
+      "audit": "独立核查曲线完整同调、二进 CM 算术群、Jordan 分解固定核及反射与乘法上界。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_beta",
+      "type": "conditional",
+      "statement": "π、素数实对数、奇 ζ 和全部偶 β 联合代数无关，包括 Catalan 常数。",
+      "scope": "采用周期轨道、相容实现及整系数比较输入，权一由有限支撑赋值检验。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/period_join_beta_audit_round302.md",
+          "position": "§1–3",
+          "sha256": "1a02f2ca80fed6126f43a06f12ddcc67a7f277f00237a68fde3b29707618c0c4"
+        },
+        {
+          "path": "research/period_join_proof_round302.md",
+          "position": "§3–5",
+          "sha256": "b8aa49cc85d1568b7f5ec71ad019fd4131be0b116f6e95701f92f6985bcda138"
+        }
+      ],
+      "audit": "复核普通终点 i、切点呈示、动机字基与洗牌、二进扩标量检测和奇素数的 Kummer 类。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_join",
+      "type": "conditional",
+      "statement": "固定 π、素数对数、奇 ζ 与偶 β 后，任意正有理真分数 Γ 子表的相对超越次数等于中心化小数部分矩阵的秩。",
+      "scope": "代数数域上的任意有限多项式，含 π 与不含 π 分别按中心化和增广矩阵处理。",
+      "dependencies": [
+        "c302_gamma",
+        "c302_beta"
+      ],
+      "evidence": [
+        {
+          "path": "research/period_join_proof_round302.md",
+          "position": "§1–6，式(1)(2)与§6.2",
+          "sha256": "b8aa49cc85d1568b7f5ec71ad019fd4131be0b116f6e95701f92f6985bcda138"
+        },
+        {
+          "path": "research/period_join_round302.md",
+          "position": "结论与边界",
+          "sha256": "f3d692096b49aadf9438507dc8605a295ffa19093654cf963201dd1aa2a54039"
+        }
+      ],
+      "audit": "已独立复核相对域的上下界方向、额外对数的投影核和整像格。未复证上游。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_rank",
+      "type": "reviewed_written_structure",
+      "statement": "互素半组的有理矩阵秩由式(5)给出。N=2p 时，2 模 p 的阶 d 偶则满秩，奇则少 (p−1)/(2d) 维。",
+      "scope": "分母 N≥3，p 为奇素数。纯有理矩阵结论，转到数值须另用联合条件定理。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/period_join_proof_round302.md",
+          "position": "§6.1",
+          "sha256": "b8aa49cc85d1568b7f5ec71ad019fd4131be0b116f6e95701f92f6985bcda138"
+        },
+        {
+          "path": "research/period_join_cm_audit_round302.md",
+          "position": "§5–6",
+          "sha256": "60dc8b731dca66ae5b61dedf276c4023cedf9209b0bb5f2a59f4a867bdd018d5"
+        }
+      ],
+      "audit": "独立反证审阅了奇特征、无贡献的模 1、2、容斥交集和 2p 分支。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_lean",
+      "type": "formal_verified",
+      "statement": "从显式的一般 Dirichlet 独立性等假设推出奇 ζ、偶 β 的联合特化，另从非平凡特征独立性推出偶 β 在代数扩域上独立。",
+      "scope": "仅认证 PeriodJoin302.joint 和 betaOverAlgebraic 的条件蕴含，使用所列两个上游索引模块的 4.33.1 适配。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/PeriodJoin302.lean",
+          "position": "两个定理及公理表",
+          "sha256": "626eb2ec14f3be25d2ee2a66b25df3804aa45ab462b6c605d853bd4a48539e0c"
+        },
+        {
+          "path": "research/prepare_period_join_lean302.py",
+          "position": "版本、blob 校验与兼容改写",
+          "sha256": "2a694687d547cad0b14561de2e159cdd8edb0458e470a789da121f1633c26762"
+        },
+        {
+          "path": "research/period_join_round302.md",
+          "position": "可重跑的核查",
+          "sha256": "f3d692096b49aadf9438507dc8605a295ffa19093654cf963201dd1aa2a54039"
+        }
+      ],
+      "audit": "本地 lake env lean 编译成功。两项仅用 propext、Classical.choice、Quot.sound。未认证一般独立性、动机解释或 Γ 秩。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_relative",
+      "type": "conditional",
+      "statement": "全部偶 β 在普通收敛多重 ζ、正有理点 Γ、π 和素数对数生成域的相对代数闭包上独立。",
+      "scope": "另假设上游非平凡特征命题及 1-动机周期域识别。无需假设所有普通多重 ζ 相互独立。",
+      "dependencies": [
+        "c302_prior",
+        "c302_lean"
+      ],
+      "evidence": [
+        {
+          "path": "research/period_join_proof_round302.md",
+          "position": "§7",
+          "sha256": "b8aa49cc85d1568b7f5ec71ad019fd4131be0b116f6e95701f92f6985bcda138"
+        },
+        {
+          "path": "research/period_join_sources_round302.md",
+          "position": "§1–2",
+          "sha256": "90a6b3f3f052a208d36895a442f347fabce958391f3ca3c7a8208c00f48c38ed"
+        }
+      ],
+      "audit": "核实费马曲线闭链及 Beta 乘积给出 Γ 参数对周期域的代数性。只在导子 4 使用非平凡特征特化。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c302_tests",
+      "type": "finite_certificate",
+      "statement": "3≤N≤96 的全矩阵、形式关系、Hodge 秩和半组容斥相符。洗牌首项检验覆盖总权 0 至 10。",
+      "scope": "整数和有理数有限检验，不用数值近似，不代替一般证明。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/verify_period_join_round302.py",
+          "position": "verify、check_denominator、check_shuffle",
+          "sha256": "73675fda10631bf4cf1bea3f4f18df72d526e0e34904fefefaf961d2d9f837a6"
+        },
+        {
+          "path": "research/period_join_round302.md",
+          "position": "可重跑的核查",
+          "sha256": "f3d692096b49aadf9438507dc8605a295ffa19093654cf963201dd1aa2a54039"
+        }
+      ],
+      "audit": "已运行并复核 14、62、混合分母 420 与提升到 840，139 个分拆。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -9526,6 +9740,43 @@
       ],
       "scope": "本原净费用和条件判别有改进，尚未识别未知指定值的无理分支。",
       "reopen_condition": "须有原部分分式或其他独立算术输入，支撑指定值的本原衰减或足够强的低分母邻域排除。仅假定二进轨道不最终周期、重做提升或增大k不够。"
+    },
+    {
+      "id": "d302_open",
+      "round": 302,
+      "decision": "用户指定两方向。统一使用周期直和，先验证 Γ 与 ζ，再检验四次分圆 β 及合并。",
+      "claim_ids": [],
+      "evidence": [
+        "research/period_join_charter_round302.md"
+      ],
+      "scope": "π、奇素数分母半组 Γ、奇 ζ、log 2 与偶 β 的联合代数无关性"
+    },
+    {
+      "id": "d302_close",
+      "round": 302,
+      "decision": "一轮到期关闭。按已有上游的条件推论保存两方向、联合检验和额外系数域，下一阶段先核已知覆盖再复盘。",
+      "claim_ids": [
+        "c302_prior",
+        "c302_gamma",
+        "c302_beta",
+        "c302_join",
+        "c302_rank",
+        "c302_lean",
+        "c302_relative",
+        "c302_tests"
+      ],
+      "evidence": [
+        "research/period_join_round302.md",
+        "research/period_join_proof_round302.md",
+        "research/period_join_cm_audit_round302.md",
+        "research/period_join_beta_audit_round302.md",
+        "research/period_join_sources_round302.md",
+        "research/PeriodJoin302.lean",
+        "research/prepare_period_join_lean302.py",
+        "research/verify_period_join_round302.py",
+        "research/period_join_charter_round302.md"
+      ],
+      "scope": "形式认证限于带假设的特化。数值新颖性和完整上游认证均未达成，第301轮停放决定不变。"
     }
   ],
   "windows": [
@@ -10002,6 +10253,17 @@
       "status": "closed",
       "decision_id": "d301_dyadic_open",
       "reopening_decision_id": "d301_dyadic_open"
+    },
+    {
+      "id": "period_join_302",
+      "kind": "period_orbit_joint",
+      "source_key": "period_orbit_cm_cyclotomic_four",
+      "route_id": "period_join",
+      "first_round": 302,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d302_open"
     }
   ],
   "completed_rounds": [
@@ -10638,6 +10900,26 @@
         "research/odd_cube_dyadic_rational_round301.md",
         "research/verify_odd_cube_dyadic_round301.py",
         "research/odd_cube_dyadic_charter_round301.md"
+      ]
+    },
+    {
+      "round": 302,
+      "kind": "period_orbit_joint",
+      "feasibility_progress": false,
+      "numeric_admission": false,
+      "feasibility_change": "两方向可同时得到条件结论，但所查上游组合已覆盖。有限检验及条件特化均不改善独立新颖目标的准入。",
+      "window_id": "period_join_302",
+      "report": "research/period_join_round302.md",
+      "outputs": [
+        "research/period_join_round302.md",
+        "research/period_join_proof_round302.md",
+        "research/period_join_cm_audit_round302.md",
+        "research/period_join_beta_audit_round302.md",
+        "research/period_join_sources_round302.md",
+        "research/PeriodJoin302.lean",
+        "research/prepare_period_join_lean302.py",
+        "research/verify_period_join_round302.py",
+        "research/period_join_charter_round302.md"
       ]
     }
   ]

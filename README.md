@@ -4,7 +4,9 @@
 
 **当前结论：ζ(5) 的绝对版沿用固定上游形式化并完成本地桥接；本项目尚未得到 ζ(7)、3ζ(3)+ζ(5) 或后续指定 ζ/L 值的新无理性定理。** 已有成果包括已知定理的具体数值推论、全尺度结构引理、有限尺度的完整参数族排除，以及范围明确的算术和解析障碍。
 
-研究记录更新至第301轮（2026-12-12）。成对正投影使矩阵在模 2 下保留一半秩，反序后模 \(2^k\) 平方为零，全部系数的准确公因数为 \(2^{kN}\)。同一规则在有理反设下清掉实际分母后最终恰为 1，尚无矛盾。[第301轮结算](research/odd_cube_dyadic_round301.md) · [二处提升](research/odd_cube_dyadic_lift_round301.md) · [本原值判别](research/odd_cube_dyadic_limit_round301.md)
+研究记录更新至第302轮（2026-12-13）。在 OpenAI 周期轨道等上游结果成立的条件下，研究了有理点 Γ、奇 ζ、偶 Dirichlet β 和素数对数的联合代数关系，给出互素半组的模幂判据。已用 Lean 核查从一般 Dirichlet 独立性到具体级数的条件推论，未重编上游完整证明。[第302轮结算](research/period_join_round302.md) · [联合证明](research/period_join_proof_round302.md) · [已有覆盖](research/period_join_sources_round302.md)
+
+此前的行列式路线见[第301轮结算](research/odd_cube_dyadic_round301.md)。成对正投影使矩阵在模 2 下保留一半秩，反序后模 \(2^k\) 平方为零，全部系数的准确公因数为 \(2^{kN}\)。同一规则在有理反设下清掉实际分母后最终恰为 1，尚无矛盾。[二处提升](research/odd_cube_dyadic_lift_round301.md) · [本原值判别](research/odd_cube_dyadic_limit_round301.md)
 
 ## 从哪里开始
 
