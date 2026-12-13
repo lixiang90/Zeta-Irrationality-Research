@@ -12,6 +12,9 @@ TREE = "af2469e86b22f8630945633eb306d60c2b5c0575"
 MANIFEST = "910774d188bf2eeea62e010e4fa55f17f9b5310795d38b6fd9067143fec4fc7b"
 ROOT = Path(__file__).resolve().parent
 PREFIX = "OAI.NumberTheory.Transcendence."
+OMEGA = PREFIX + "Deep.Absolute.PPOmegaAction"
+OMEGA_SHA = "5f21f6e356de98a0829ffaedbdc5bdd422fc8cef38fbd263d593fefd0dbff9cc"
+SLICE_SHA = "0ced8fea7d618af69a69493375f9629238d4c0137e413f398c7475ee359e1d9b"
 ROOTS = {PREFIX + name for name in [
     "Proofs.CommonPeriodFields", "Proofs.EulerPi", "Proofs.ExponentialIndependence",
     "Proofs.ExponentialPi", "Proofs.GeometricPeriodFields",
@@ -34,7 +37,19 @@ def write_if_new(path, data):
     path.write_bytes(data)
 
 
-def main(repo):
+def omega_slice(data):
+    """Remove exactly two unused declarations. Do not replace them by assumptions."""
+    if hashlib.sha256(data).hexdigest() != OMEGA_SHA:
+        raise ValueError("Unexpected PPOmegaAction source")
+    lines = data.splitlines(keepends=True)
+    # 1-based lines 68–82 and 91–97: trunc_preserves and snTruncate_zero.
+    result = b"".join(lines[:67] + lines[82:90] + lines[97:])
+    if hashlib.sha256(result).hexdigest() != SLICE_SHA:
+        raise ValueError("Unexpected PPOmegaAction slice")
+    return result
+
+
+def main(repo, omit_unused=False):
     todo = ROOTS.copy()
     for local in (ROOT / "FourRows").rglob("*.lean"):
         todo |= {x for x in imports(local.read_text(encoding="utf8")) if x.startswith("OAI.")}
@@ -73,8 +88,11 @@ def main(repo):
                 raise ValueError(mod)
             name = mod.replace(".", "/") + ".lean"
             data = blob(name)
-            write_if_new(ROOT / name, data)
             seen[mod] = hashlib.sha256(data).hexdigest()
+            if omit_unused and mod == OMEGA:
+                data = omega_slice(data)
+                print("Omitted two unused declarations in", mod, SLICE_SHA)
+            write_if_new(ROOT / name, data)
             for dep in imports(data.decode("utf8")):
                 if dep.startswith("OAI."):
                     todo.add(dep)
@@ -107,7 +125,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path, help="openai/math Git checkout")
     parser.add_argument("--mathlib-cache", action="store_true", help="fetch official Mathlib cache")
+    parser.add_argument("--omit-unused", action="store_true",
+                        help="omit two unused, memory-intensive lemmas in PPOmegaAction")
     options = parser.parse_args()
-    main(options.repo)
+    main(options.repo, options.omit_unused)
     if options.mathlib_cache:
         populate_cache()

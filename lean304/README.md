@@ -16,12 +16,18 @@ $$
 从本研究仓库的 `lean304` 子目录运行，另准备含上述提交的 openai/math 本地 Git 仓库。Python 只用标准库。生成步骤读取固定 Git 对象，在隔离目录导出 4,054 个 OAI 模块，检查 Git 树、逐文件对象、汇总 SHA-256、工具链及 9 个依赖版本，拒绝覆盖有改动的既有源码。上游许可证一同导出。
 
 ~~~sh
-python prepare.py /path/to/math --mathlib-cache
+python prepare.py /path/to/math --omit-unused --mathlib-cache
 python verify.py --weights
 python verify.py
 ~~~
 
-`--mathlib-cache` 可省略，届时由 Lake 从源码构建缺少的依赖。初次构建耗时较长，需预留磁盘和内存。编译产物不提交。可设置 `LEAN_NUM_THREADS` 限制并发。本项目使用 `.lake/pinned` 作为依赖目录。Mathlib 的缓存会把部分辅助包解压到默认路径，脚本在请求缓存时将对应构建文件复制到使用中的包目录。
+`--mathlib-cache` 可省略，届时由 Lake 从源码构建缺少的依赖。初次构建可能需要数小时，需预留磁盘和内存。编译产物不提交。`verify.py` 默认设置 `LEAN_NUM_THREADS=2`，已有环境变量时沿用原值。该参数控制并发量，不限制单个进程的内存。本项目使用 `.lake/pinned` 作为依赖目录。Mathlib 的缓存会把部分辅助包解压到默认路径，脚本在请求缓存时将对应构建文件复制到使用中的包目录。
+
+### 此次验证使用的上游源码
+
+在本机检查两个未被引用的声明时，Lean 内核超出内存上限。为复核本命题，`--omit-unused` 只在导出副本中省去 [PPOmegaAction.lean 第 68–82 和 91–97 行](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean#L68-L97) 的 `trunc_preserves` 和 `snTruncate_zero` 两条完整声明，未添加替代声明。实际用到的 [ComparisonProof.lean](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean#L57-L130) 自行证明带显式类型转换的 `logTruncate_zero` 和 `logTruncate_preserves`。其余 4,053 个文件逐字节保留。原始 Git 仓库只读。这里不声称已验证那两个未使用的声明。
+
+`upstream.sha256` 记录固定提交的原始文件哈希。`verify.py` 在构建前重新检查文件集、清单和每个文件，只接受原始版本或 [prepare.py](prepare.py) 中固定的上述删节版本。若要尝试逐字节原版，另用干净目录省略 `--omit-unused`，注意该版本在本机出现过严重内存压力。
 
 - [AuditWeights.lean](AuditWeights.lean) 审核整张表的独立性和一般系数域推论。最后一条等价式按定义检查下标和实际值。这个测试可以先于大型几何证明构建完成。
 - [Audit.lean](Audit.lean) 审核完整命题及关键中间定理。[verify.py](verify.py) 要求每条指定声明均有公理输出，且只允许 `propext`、`Classical.choice`、`Quot.sound`。仅有条件定理的公理报告无法证明其前提。须结合[总命题的类型和证明项](FourRows.lean)阅读。

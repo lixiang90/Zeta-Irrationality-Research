@@ -24,4 +24,12 @@ theorem joint_independence :
             i.elim (Real.pi : ℂ) (fun j => Complex.Gamma (j.val.x : ℂ))))) :=
   original_iff.mpr CRT.all_pass
 
+/-- Every polynomial has finite support, with no bound on the number of
+variables or total degree. Mixed monomials involving all rows are allowed. -/
+theorem no_polynomial_relation
+    (P : MvPolynomial ((ℕ ⊕ ℕ) ⊕ Nat.Primes ⊕ Option CRT.Offered)
+      (algebraicClosure ℚ ℂ)) (hP : P ≠ 0) :
+    MvPolynomial.aeval (numerical fun i : CRT.Offered => i.val.x) P ≠ 0 :=
+  fun h => hP (joint_independence.eq_zero_of_aeval_eq_zero P h)
+
 end FourRows
