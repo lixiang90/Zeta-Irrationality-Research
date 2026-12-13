@@ -2,32 +2,32 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 50 · 更新 2026-12-13 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 52 · 更新 2026-12-13 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
 
 ## 当前窗口
 
-- 任务：`round302_joint_periods`；轮次 302；状态 `completed`；主路线 `period_join`。
-- 入口：[research/period_join_round302.md](../research/period_join_round302.md)。
-- 本阶段交付：Γ 有理秩和互素半组判据、奇 ζ 与偶 β 的联合条件推论、Lean 特化及来源对照。
-- 首问题：在上游周期和 Dirichlet 结果的准确范围之外，还有哪些指定数值有可独立完成的证明入口？
-- 通过：相对于混合周期的 Γ 秩上下界一致，核实四次分圆路径、权一 Kummer 和任意跨权关系所需的外部假设。
-- 停止：一轮到期。两方向及其合并已可从上游结果推导，按条件推论关闭，不计新数值准入。
-- 持久窗口 `period_join_302`：已完成 1/1 轮；整理和task改名不计新窗口。
+- 任务：`round303_gamma_conductor_basis`；轮次 303；状态 `completed`；主路线 `gamma_conductor_basis`。
+- 入口：[research/gamma_basis_round303.md](../research/gamma_basis_round303.md)。
+- 本阶段交付：四行数族的全分母 Γ 参数表、整数还原、二倍关系、系数域界、条件性数值结论及 Lean 蕴含。
+- 首问题：如何在固定上游 Lean 环境中把 Γ 标签、费马曲线周期、Kummer 对数及 Dirichlet 全族的证明项直接实例化？
+- 通过：整除层同时相容、完整整数格及数域边界已核清。上游假设、已编译推论与数值证明分开。
+- 停止：一轮完成并正式复盘。未把已知整格、条件性联合推论或额外形式核验当作新的无条件数值突破。
+- 持久窗口 `gamma_conductor_basis_303`：已完成 1/1 轮；整理和task改名不计新窗口。
 
 ## 宏观复盘
 
-- 完成研究轮 302；最近正式复盘 299；其后 3 轮。
-- 连续未改善可行性 1 轮；现在须复盘：否。
-- 正式复盘已处理至第299轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
-- 默认复盘 303；最迟 307；两轮核心停滞提前。
+- 完成研究轮 303；最近正式复盘 303；其后 0 轮。
+- 连续未改善可行性 2 轮；现在须复盘：否。
+- 正式复盘已处理至第303轮；计数不清零，其后有新完成轮且连续未改善达到2即提前复盘。
+- 默认复盘 307；最迟 311；两轮核心停滞提前。
 
 ## 下一动作
 
-1. 先核实上游 DirichletOverOne 的实际依赖、数值范围和独立验证状态，再按计划复盘全路线。
-2. 将已知一般定理的指定推论从新颖性候选中分开。第301轮的本原分母路线仍须独立算术输入方可重开。
+1. 四行问题若继续做形式认证，先固定上游环境并核几何系统及周期域实例，不能以一般源码扫描代替。
+2. 长期目标下一项先审一般 Dirichlet 与 Γ 判据的已知覆盖，再准入新数值。第301轮需要独立算术输入方可重开。
 
 ## 全路线状态
 
@@ -56,12 +56,14 @@
 | 四阶极点导数的纯权七矩及其既约分母 | `parked` | 显式平方的实际实率为 −C*，完整分母乘误差上界率 24.0352…>0。最高带平均约分深度能否在无界子列超过 8−C*/2 未定；最优根另有 p>4n 的行列式因子。旧等斜率的22个公共块公因数仍无上极限估计。 |
 | 全奇权立方体正积分与本原 Gram 分母 | `parked` | 成对投影实现模二半秩、模2^k反序平方零、准确内容2^{kN}。同一选择规则在有理反设下清整最终恰为1。未知指定值的严格本原衰减仍需独立证明。 |
 | Γ 与四次分圆周期的联合轨道 | `completed_known_corollaries` | 条件下两组可合并，所查上游已能覆盖。全套上游未独立复核，不计新数值定理。 |
+| 全体分母相容的 Γ 选取与整数关系 | `completed_known_corollaries` | 各分母整基和整数还原已给出。联合独立性仍以明确上游输入为前提，相容整基有 Conrad 先例。 |
 
 ## 恢复所需证据
 
-- [research/period_join_round302.md](../research/period_join_round302.md)
-- [research/period_join_proof_round302.md](../research/period_join_proof_round302.md)
-- [research/period_join_sources_round302.md](../research/period_join_sources_round302.md)
+- [research/gamma_basis_round303.md](../research/gamma_basis_round303.md)
+- [research/gamma_basis_proof_round303.md](../research/gamma_basis_proof_round303.md)
+- [research/gamma_basis_upstream_round303.md](../research/gamma_basis_upstream_round303.md)
+- [research/gamma_basis_sources_round303.md](../research/gamma_basis_sources_round303.md)
 - [长期goal](../docs/RESEARCH_GOAL.md) · [恢复协议](../AGENTS.md) · [通用组织方法](../docs/LONG_RESEARCH_WORKFLOW.md)
 
 状态检查核引用、依赖、计数和摘要一致性；不认证数学，也不替goal工具改变运行状态。恢复时另核工具的暂停/限额状态。

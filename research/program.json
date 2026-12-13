@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 50,
+  "revision": 52,
   "updated_at": "2026-12-13",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -22,44 +22,45 @@
     ]
   },
   "review": {
-    "last_completed_round": 302,
-    "last_global_review_round": 299,
+    "last_completed_round": 303,
+    "last_global_review_round": 303,
     "default_interval": 4,
     "maximum_interval": 8,
-    "rounds_without_feasibility_progress": 1,
+    "rounds_without_feasibility_progress": 2,
     "policy": "2轮未改善可行准入/净预算提前复盘；组织和诊断资产不重置。",
-    "evidence": "research/odd_cube_content_round299.md"
+    "evidence": "research/gamma_basis_round303.md"
   },
   "current_task": {
-    "id": "round302_joint_periods",
-    "round": 302,
+    "id": "round303_gamma_conductor_basis",
+    "round": 303,
     "status": "completed",
-    "route_id": "period_join",
-    "window_id": "period_join_302",
-    "entry": "research/period_join_round302.md",
-    "deliverable": "Γ 有理秩和互素半组判据、奇 ζ 与偶 β 的联合条件推论、Lean 特化及来源对照。",
-    "next_decisive_question": "在上游周期和 Dirichlet 结果的准确范围之外，还有哪些指定数值有可独立完成的证明入口？",
-    "pass_condition": "相对于混合周期的 Γ 秩上下界一致，核实四次分圆路径、权一 Kummer 和任意跨权关系所需的外部假设。",
-    "stop_condition": "一轮到期。两方向及其合并已可从上游结果推导，按条件推论关闭，不计新数值准入。",
+    "route_id": "gamma_conductor_basis",
+    "window_id": "gamma_conductor_basis_303",
+    "entry": "research/gamma_basis_round303.md",
+    "deliverable": "四行数族的全分母 Γ 参数表、整数还原、二倍关系、系数域界、条件性数值结论及 Lean 蕴含。",
+    "next_decisive_question": "如何在固定上游 Lean 环境中把 Γ 标签、费马曲线周期、Kummer 对数及 Dirichlet 全族的证明项直接实例化？",
+    "pass_condition": "整除层同时相容、完整整数格及数域边界已核清。上游假设、已编译推论与数值证明分开。",
+    "stop_condition": "一轮完成并正式复盘。未把已知整格、条件性联合推论或额外形式核验当作新的无条件数值突破。",
     "must_read": [
-      "research/period_join_round302.md",
-      "research/period_join_proof_round302.md",
-      "research/period_join_sources_round302.md"
+      "research/gamma_basis_round303.md",
+      "research/gamma_basis_proof_round303.md",
+      "research/gamma_basis_upstream_round303.md",
+      "research/gamma_basis_sources_round303.md"
     ],
     "expected_outputs": [
-      "research/period_join_round302.md",
-      "research/period_join_proof_round302.md",
-      "research/period_join_cm_audit_round302.md",
-      "research/period_join_beta_audit_round302.md",
-      "research/period_join_sources_round302.md",
-      "research/PeriodJoin302.lean",
-      "research/prepare_period_join_lean302.py",
-      "research/verify_period_join_round302.py",
-      "research/period_join_charter_round302.md"
+      "research/gamma_basis_round303.md",
+      "research/gamma_basis_proof_round303.md",
+      "research/gamma_basis_cm_review_round303.md",
+      "research/gamma_basis_upstream_round303.md",
+      "research/gamma_basis_sources_round303.md",
+      "research/GammaBasis303.lean",
+      "research/prepare_gamma_basis_lean303.py",
+      "research/verify_gamma_basis_round303.py",
+      "research/gamma_basis_charter_round303.md"
     ],
     "next_actions": [
-      "先核实上游 DirichletOverOne 的实际依赖、数值范围和独立验证状态，再按计划复盘全路线。",
-      "将已知一般定理的指定推论从新颖性候选中分开。第301轮的本原分母路线仍须独立算术输入方可重开。"
+      "四行问题若继续做形式认证，先固定上游环境并核几何系统及周期域实例，不能以一般源码扫描代替。",
+      "长期目标下一项先审一般 Dirichlet 与 Γ 判据的已知覆盖，再准入新数值。第301轮需要独立算术输入方可重开。"
     ]
   },
   "routes": [
@@ -599,6 +600,26 @@
       ],
       "gap": "条件下两组可合并，所查上游已能覆盖。全套上游未独立复核，不计新数值定理。",
       "reopen_condition": "须有未被 Γ 权表和 Dirichlet 全族命题覆盖的指定数值与独立的新输入。"
+    },
+    {
+      "id": "gamma_conductor_basis",
+      "name": "全体分母相容的 Γ 选取与整数关系",
+      "status": "completed_known_corollaries",
+      "target": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性",
+      "source_key": "primitive_conductor_integral_gamma",
+      "evidence": [
+        "research/gamma_basis_round303.md",
+        "research/gamma_basis_proof_round303.md",
+        "research/gamma_basis_cm_review_round303.md",
+        "research/gamma_basis_upstream_round303.md",
+        "research/gamma_basis_sources_round303.md",
+        "research/GammaBasis303.lean",
+        "research/prepare_gamma_basis_lean303.py",
+        "research/verify_gamma_basis_round303.py",
+        "research/gamma_basis_charter_round303.md"
+      ],
+      "gap": "各分母整基和整数还原已给出。联合独立性仍以明确上游输入为前提，相容整基有 Conrad 先例。",
+      "reopen_condition": "上游几何与数值输入的完整形式衔接，或真正在现有覆盖之外的新数值准入。"
     }
   ],
   "claims": [
@@ -8252,6 +8273,178 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c303_lattice",
+      "type": "reviewed_written_structure",
+      "statement": "对每个 N≥3，同时给出所有 d|N 的 φ(N)/2 个相容整数基列，保留全部奇素数半组和 d≥3 中 d≠12 且 d≢2 mod 4 的 1/d。原反射与乘法关系包含完整列核的二倍。",
+      "scope": "有理点、整数列格和形式关系。对任意 N 成立。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/gamma_basis_proof_round303.md",
+          "position": "§1–3",
+          "sha256": "06e0194f429713f5a28a4f554de2a3e8c86e51fac37c9ae4e48147d8f9d841de"
+        },
+        {
+          "path": "research/gamma_basis_cm_review_round303.md",
+          "position": "§1–4",
+          "sha256": "32d9e04f2be0ee7fc72430d0110e86d02ae440356ac0bae876b9bbf9f6c1e20c"
+        }
+      ],
+      "audit": "独立推导逐层提升并核查首项、单模替换、特殊因子与整体反射。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c303_constants",
+      "type": "reviewed_written_structure",
+      "statement": "未选 Γ 由所选 Γ 与 √π 的整数次幂还原。任一中心化整数列关系的 Γ/√(2π) 单项式的 2N 次幂属于实分圆域并在 N 之外为单位。",
+      "scope": "N 为公分母，取正实值。无需假定数值代数关系的逆命题。",
+      "dependencies": [
+        "c303_lattice"
+      ],
+      "evidence": [
+        {
+          "path": "research/gamma_basis_proof_round303.md",
+          "position": "§3–4，式(2)(5)(6)(8)",
+          "sha256": "06e0194f429713f5a28a4f554de2a3e8c86e51fac37c9ae4e48147d8f9d841de"
+        },
+        {
+          "path": "research/gamma_basis_cm_review_round303.md",
+          "position": "§3–4",
+          "sha256": "32d9e04f2be0ee7fc72430d0110e86d02ae440356ac0bae876b9bbf9f6c1e20c"
+        }
+      ],
+      "audit": "反证审阅二阶提升及奇 N 的相位抵消，核过 N=3、6、12。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c303_prior",
+      "type": "reviewed_written_structure",
+      "statement": "Conrad 1997 有整除层相容的奇部整基。上游固定提交有 Γ 标签、几何轨道和一般 Dirichlet 源码证明项。",
+      "scope": "查阅到的来源及外部编译报告范围，外部逐模块重放不完整。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/gamma_basis_sources_round303.md",
+          "position": "相容整格与先例",
+          "sha256": "6562364034042a67e962067f3dde865555db385aadbff44cfa8f4284514ac61f"
+        },
+        {
+          "path": "research/gamma_basis_upstream_round303.md",
+          "position": "§1–4",
+          "sha256": "395489f93aae2233b8af585f8498ee73c0f3c074f9cd73b5ab1a2d755d2c6496"
+        }
+      ],
+      "audit": "区分论文、模块编译、挑战目标、逐声明认证，未重编上游。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c303_four",
+      "type": "conditional",
+      "statement": "π、所有素数对数、选定 Γ、全部奇 ζ 与偶 β 联合代数无关。在其生成域上加入全部正有理点 Γ 恰扩张二次，添入 √π 即可。",
+      "scope": "使用第302轮条件输入，或改用主稿§5及外部核查所列 CM 标签、Kummer 与几何周期、Dirichlet 命题及其识别。",
+      "dependencies": [
+        "c302_join",
+        "c303_lattice",
+        "c303_constants",
+        "c303_prior"
+      ],
+      "evidence": [
+        {
+          "path": "research/gamma_basis_proof_round303.md",
+          "position": "§1、§5–6，式(3)(4)",
+          "sha256": "06e0194f429713f5a28a4f554de2a3e8c86e51fac37c9ae4e48147d8f9d841de"
+        },
+        {
+          "path": "research/gamma_basis_upstream_round303.md",
+          "position": "§2–4",
+          "sha256": "395489f93aae2233b8af585f8498ee73c0f3c074f9cd73b5ab1a2d755d2c6496"
+        }
+      ],
+      "audit": "分别检查相对系数域、联合群平移、域上代数性和有限关系。未完成全依赖的形式实例化。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c303_counts",
+      "type": "reviewed_written_structure",
+      "statement": "按最简分母不超过 X，选点数为 9X²/π⁴ + O(X log² X)，占全互素半组比例趋于 6/π²。",
+      "scope": "仅计数。解释成实际相对超越次数需要额外数值输入。",
+      "dependencies": [
+        "c303_lattice"
+      ],
+      "evidence": [
+        {
+          "path": "research/gamma_basis_proof_round303.md",
+          "position": "§6",
+          "sha256": "06e0194f429713f5a28a4f554de2a3e8c86e51fac37c9ae4e48147d8f9d841de"
+        }
+      ],
+      "audit": "用奇特征分拆与 Möbius 反演核验 X 上限和公分母的区别。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c303_lean",
+      "type": "formal_verified",
+      "statement": "实际 Beta 积分的代数性推出对应 Γ 值的代数性。从显式分域独立性等假设得到四行含实际级数的联合独立性。",
+      "scope": "仅 GammaBasis303.gamma_of_beta 与 four_rows 的条件命题，Lean 4.33.1 与两个上游适配索引。",
+      "dependencies": [
+        "c302_lean"
+      ],
+      "evidence": [
+        {
+          "path": "research/GammaBasis303.lean",
+          "position": "两个定理",
+          "sha256": "db5ddab3c4eedbd23d95451bd152e564e1907c72d509e6cdcbf6eaf61d80488d"
+        },
+        {
+          "path": "research/prepare_gamma_basis_lean303.py",
+          "position": "输入生成",
+          "sha256": "9381de1cab183125b81c23d2c0cd71258a30750d3d34e15373f00e5acccfa5bc"
+        },
+        {
+          "path": "research/gamma_basis_round303.md",
+          "position": "实际复算",
+          "sha256": "fe834a8877b962323636296863dfc540fe23d4f93ad3e8c67575144286c5d0f9"
+        }
+      ],
+      "audit": "本地编译通过，仅 propext、Classical.choice、Quot.sound。未形式化算术前提、整基和几何识别。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
+    },
+    {
+      "id": "c303_tests",
+      "type": "finite_certificate",
+      "statement": "到 1000 的维数检验，4162 条整数列核对，3810 条关系行格回代，420 条按本程序的关系集须乘二。",
+      "scope": "2 至 120、180、210、315、420 的半表列，行格回代限 2 至 120 和 420。",
+      "dependencies": [],
+      "evidence": [
+        {
+          "path": "research/verify_gamma_basis_round303.py",
+          "position": "verify、multiplier、relation_lattice",
+          "sha256": "96c0cb26c96c30bc17d782e09be2687685e56e750b9fa095a1f5429949f2c586"
+        },
+        {
+          "path": "research/gamma_basis_round303.md",
+          "position": "实际复算",
+          "sha256": "fe834a8877b962323636296863dfc540fe23d4f93ad3e8c67575144286c5d0f9"
+        }
+      ],
+      "audit": "直接回代原始列和反射及分布行。非数值独立性检验。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -9777,6 +9970,45 @@
         "research/period_join_charter_round302.md"
       ],
       "scope": "形式认证限于带假设的特化。数值新颖性和完整上游认证均未达成，第301轮停放决定不变。"
+    },
+    {
+      "id": "d303_open",
+      "round": 303,
+      "decision": "按用户指定研究四行数的全分母同时选取。用整格及分母整除过滤检验函数方程。",
+      "claim_ids": [
+        "c302_join",
+        "c302_rank"
+      ],
+      "evidence": [
+        "research/gamma_basis_charter_round303.md"
+      ],
+      "scope": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性"
+    },
+    {
+      "id": "d303_basis_and_review",
+      "round": 303,
+      "decision": "完成相容 Γ 选取，按已有整格和数值条件推论结算。正式比较全部 24 条路线，优先核验上游实例和覆盖，后续独立数值目标须超出已知推论。",
+      "claim_ids": [
+        "c303_lattice",
+        "c303_constants",
+        "c303_prior",
+        "c303_four",
+        "c303_counts",
+        "c303_lean",
+        "c303_tests"
+      ],
+      "evidence": [
+        "research/gamma_basis_round303.md",
+        "research/gamma_basis_proof_round303.md",
+        "research/gamma_basis_cm_review_round303.md",
+        "research/gamma_basis_upstream_round303.md",
+        "research/gamma_basis_sources_round303.md",
+        "research/GammaBasis303.lean",
+        "research/prepare_gamma_basis_lean303.py",
+        "research/verify_gamma_basis_round303.py",
+        "research/gamma_basis_charter_round303.md"
+      ],
+      "scope": "当轮结束，已处理两轮未改善。保留上游形式核验及数值新颖性义务。"
     }
   ],
   "windows": [
@@ -10264,6 +10496,17 @@
       "completed_rounds": 1,
       "status": "closed",
       "decision_id": "d302_open"
+    },
+    {
+      "id": "gamma_conductor_basis_303",
+      "kind": "gamma_conductor_basis",
+      "source_key": "primitive_conductor_integral_gamma",
+      "route_id": "gamma_conductor_basis",
+      "first_round": 303,
+      "maximum_completed_rounds": 1,
+      "completed_rounds": 1,
+      "status": "closed",
+      "decision_id": "d303_open"
     }
   ],
   "completed_rounds": [
@@ -10920,6 +11163,26 @@
         "research/prepare_period_join_lean302.py",
         "research/verify_period_join_round302.py",
         "research/period_join_charter_round302.md"
+      ]
+    },
+    {
+      "round": 303,
+      "kind": "gamma_conductor_basis",
+      "feasibility_progress": false,
+      "numeric_admission": false,
+      "feasibility_change": "构造覆盖全整除层的选取、整数消元与精确数域描述，核实相容整格先例及上游覆盖。未增加长期目标要求的新数值准入。",
+      "window_id": "gamma_conductor_basis_303",
+      "report": "research/gamma_basis_round303.md",
+      "outputs": [
+        "research/gamma_basis_round303.md",
+        "research/gamma_basis_proof_round303.md",
+        "research/gamma_basis_cm_review_round303.md",
+        "research/gamma_basis_upstream_round303.md",
+        "research/gamma_basis_sources_round303.md",
+        "research/GammaBasis303.lean",
+        "research/prepare_gamma_basis_lean303.py",
+        "research/verify_gamma_basis_round303.py",
+        "research/gamma_basis_charter_round303.md"
       ]
     }
   ]
