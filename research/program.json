@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 54,
+  "revision": 55,
   "updated_at": "2026-12-13",
   "goal": {
     "id": "specified_zeta_l_irrationality",
@@ -38,7 +38,7 @@
     "window_id": "four_rows_formal_304",
     "entry": "research/four_rows_charter_round304.md",
     "deliverable": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性",
-    "next_decisive_question": "已验证原表的实际权列独立性。所有上游证明项能否直接闭合数值总命题并只依赖标准公理？",
+    "next_decisive_question": "π 与 Γ 子族已通过无外加前提的检查。能否用实际两域和一般 Dirichlet 证明项合并其余各行并只依赖标准公理？",
     "pass_condition": "封闭定理编译并核公理与实际指标。",
     "stop_condition": "一轮检验后按实际闭合范围结算并复盘。",
     "must_read": [
@@ -54,7 +54,11 @@
       "lean304/FourRows/Tower.lean",
       "lean304/AuditWeights.lean",
       "lean304/prepare.py",
-      "lean304/verify.py"
+      "lean304/verify.py",
+      "lean304/FourRows/Gamma.lean",
+      "lean304/FourRows/PiGamma.lean",
+      "lean304/AuditGamma.lean",
+      "lean304/gamma-verification.txt"
     ],
     "next_actions": [
       "完成固定提交的大型 Lean 构建，核对实际代码和每项公理输出。",
@@ -632,9 +636,13 @@
         "lean304/FourRows/Tower.lean",
         "lean304/AuditWeights.lean",
         "lean304/prepare.py",
-        "lean304/verify.py"
+        "lean304/verify.py",
+        "lean304/FourRows/Gamma.lean",
+        "lean304/FourRows/PiGamma.lean",
+        "lean304/AuditGamma.lean",
+        "lean304/gamma-verification.txt"
       ],
-      "gap": "全分母原表权向量、四行系数域推论已编译。剩余固定上游闭包和数值总定理的构建及公理核验。",
+      "gap": "π 与整张 Γ 表已在 Lean 中封闭。待合并对数、奇 ζ、偶 β 与两域装配项，并核验总定理公理。",
       "reopen_condition": "补足上游实例或构建证据。"
     }
   ],
@@ -8511,6 +8519,41 @@
       "status": "current",
       "correction": null,
       "replaced_by": null
+    },
+    {
+      "id": "c304_piGamma",
+      "type": "formal_verified",
+      "statement": "π 和原表全部 Γ 值联合代数无关。",
+      "scope": "系数域为复数中的代数数，Γ 指标取全分母 CRT.Offered。",
+      "dependencies": [
+        "c304_weights"
+      ],
+      "evidence": [
+        {
+          "path": "lean304/FourRows/Gamma.lean",
+          "position": "piGamma_ai_iff_centered",
+          "sha256": "c44dffa1e721a0121dbfab0e477d2bd42d2d72f69e85cf033147dbc4ee0c6aab"
+        },
+        {
+          "path": "lean304/FourRows/PiGamma.lean",
+          "position": "piGamma_original",
+          "sha256": "ce6d14fa93ae6e753cdf28f2ce3c68aa2b75335810a3be362bf5dd687913a904"
+        },
+        {
+          "path": "lean304/AuditGamma.lean",
+          "position": "核查三个定理",
+          "sha256": "97b733f3d26c7b979e3a05419c3cbd5dee707c3688e3dbfdb85bcf2b66897401"
+        },
+        {
+          "path": "lean304/gamma-verification.txt",
+          "position": "Lean 公理输出",
+          "sha256": "ffe5fbac8aecd55f85db0a404695d6ea11343858e3a514460939cff27e4c4362"
+        }
+      ],
+      "audit": "Lean 4.34.1 编译并检查三项公理报告，均仅用标准三公理。此子族不导入 PPOmegaAction。",
+      "status": "current",
+      "correction": null,
+      "replaced_by": null
     }
   ],
   "decisions": [
@@ -10105,6 +10148,21 @@
         "lean304/AuditWeights.lean",
         "lean304/prepare.py",
         "lean304/verify.py"
+      ],
+      "scope": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性"
+    },
+    {
+      "id": "d304_gamma",
+      "round": 304,
+      "decision": "已核验 π 与 Γ 的数值结论。同一窗口继续构建两域与一般 Dirichlet 证明项。",
+      "claim_ids": [
+        "c304_piGamma"
+      ],
+      "evidence": [
+        "lean304/FourRows/Gamma.lean",
+        "lean304/FourRows/PiGamma.lean",
+        "lean304/AuditGamma.lean",
+        "lean304/gamma-verification.txt"
       ],
       "scope": "π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性"
     }

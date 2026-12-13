@@ -1,0 +1,11 @@
+Lean 4.34.1
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+python verify.py --gamma
+Build completed successfully (6933 jobs).
+FourRows.piGamma_original :
+  AlgebraicIndependent ↥(algebraicClosure ℚ ℂ) fun i => i.elim ↑Real.pi fun j => Complex.Gamma ↑(↑j).x
+'FourRows.CRT.original_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.piGamma_ai_iff_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRows.piGamma_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified 3 reports including FourRows.piGamma_original

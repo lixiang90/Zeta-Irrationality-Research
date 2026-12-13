@@ -1,4 +1,4 @@
-import FourRows.Full
+import FourRows.PiGamma
 import FourRows.Joint
 
 /-!

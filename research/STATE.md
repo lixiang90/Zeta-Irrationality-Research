@@ -2,7 +2,7 @@
 
 > 权威账：`program.json`。由 `python scripts/research_state.py render` 生成；不要手改本文件。
 
-修订 54 · 更新 2026-12-13 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
+修订 55 · 更新 2026-12-13 · goal `specified_zeta_l_irrationality` · 研究账状态 `active`
 
 最终目标：优先寻找对每个指定奇权 ζ(2n+1)（n≥1）适用的无理性证明方法；首项新数值成果仍须满足原定完整证明、独立复核及新颖性要求。
 数值目标已实现：否。诊断资产与组织维护不能替代此项。
@@ -12,7 +12,7 @@
 - 任务：`round304_four_rows_formal`；轮次 304；状态 `in_progress`；主路线 `four_rows_formal`。
 - 入口：[research/four_rows_charter_round304.md](../research/four_rows_charter_round304.md)。
 - 本阶段交付：π、所有素数对数、全分母相容的 Γ 子族、所有奇 ζ 与偶 β 的联合代数无关性
-- 首问题：已验证原表的实际权列独立性。所有上游证明项能否直接闭合数值总命题并只依赖标准公理？
+- 首问题：π 与 Γ 子族已通过无外加前提的检查。能否用实际两域和一般 Dirichlet 证明项合并其余各行并只依赖标准公理？
 - 通过：封闭定理编译并核公理与实际指标。
 - 停止：一轮检验后按实际闭合范围结算并复盘。
 - 持久窗口 `four_rows_formal_304`：已完成 0/1 轮；整理和task改名不计新窗口。
@@ -57,7 +57,7 @@
 | 全奇权立方体正积分与本原 Gram 分母 | `parked` | 成对投影实现模二半秩、模2^k反序平方零、准确内容2^{kN}。同一选择规则在有理反设下清整最终恰为1。未知指定值的严格本原衰减仍需独立证明。 |
 | Γ 与四次分圆周期的联合轨道 | `completed_known_corollaries` | 条件下两组可合并，所查上游已能覆盖。全套上游未独立复核，不计新数值定理。 |
 | 全体分母相容的 Γ 选取与整数关系 | `completed_known_corollaries` | 各分母整基和整数还原已给出。联合独立性仍以明确上游输入为前提，相容整基有 Conrad 先例。 |
-| 四行联合代数无关性的 Lean 形式化 | `investigating` | 全分母原表权向量、四行系数域推论已编译。剩余固定上游闭包和数值总定理的构建及公理核验。 |
+| 四行联合代数无关性的 Lean 形式化 | `investigating` | π 与整张 Γ 表已在 Lean 中封闭。待合并对数、奇 ζ、偶 β 与两域装配项，并核验总定理公理。 |
 
 ## 恢复所需证据
 

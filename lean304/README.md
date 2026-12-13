@@ -1,6 +1,6 @@
 # 四类特殊值的联合代数无关性
 
-**当前核验范围**　权向量定理、原表不删点、系数域合并的一般推论和实际数值下标已通过 Lean 4.34.1 检查。大型上游构建仍在进行。下列总命题是工程目标，尚未取得它的最终公理报告。
+**当前核验范围**　π 与全分母原表中所有 Γ 值的联合代数无关性已经通过 Lean 4.34.1 检查，见[封闭定理](FourRows/PiGamma.lean)和[公理报告](gamma-verification.txt)。素数对数、奇 ζ 与偶 β 的合并仍在构建，尚未取得下列总命题的最终公理报告。
 
 本工程使用 Lean 4.34.1、[OpenAI/math 固定提交](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean)与 [Mathlib 固定提交](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612)。[总命题](FourRows.lean)直接写出以下复数族。底域是复数中有理数的代数闭包。
 
@@ -18,6 +18,7 @@ $$
 ~~~sh
 python prepare.py /path/to/math --omit-unused --mathlib-cache
 python verify.py --weights
+python verify.py --gamma
 python verify.py
 ~~~
 
@@ -30,6 +31,7 @@ python verify.py
 `upstream.sha256` 记录固定提交的原始文件哈希。`verify.py` 在构建前重新检查文件集、清单和每个文件，只接受原始版本或 [prepare.py](prepare.py) 中固定的上述删节版本。若要尝试逐字节原版，另用干净目录省略 `--omit-unused`，注意该版本在本机出现过严重内存压力。
 
 - [AuditWeights.lean](AuditWeights.lean) 审核整张表的独立性和一般系数域推论。最后一条等价式按定义检查下标和实际值。这个测试可以先于大型几何证明构建完成。
+- [AuditGamma.lean](AuditGamma.lean) 独立检查 [π 与原表全部 Γ 值](FourRows/PiGamma.lean)的联合代数无关性。该子工程不导入上述删节模块。
 - [Audit.lean](Audit.lean) 审核完整命题及关键中间定理。[verify.py](verify.py) 要求每条指定声明均有公理输出，且只允许 `propext`、`Classical.choice`、`Quot.sound`。仅有条件定理的公理报告无法证明其前提。须结合[总命题的类型和证明项](FourRows.lean)阅读。
 
 ## 为什么不同分母之间不会相互抵消

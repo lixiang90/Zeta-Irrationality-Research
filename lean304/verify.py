@@ -35,13 +35,16 @@ def check_export():
     print(f"Checked {len(entries)} upstream files, {mode}", flush=True)
 
 
-def verify(weights):
+def verify(weights, gamma=False):
     check_export()
     os.environ.setdefault("LEAN_NUM_THREADS", "2")
-    target = "FourRows.Tower" if weights else "FourRows"
-    audit = "AuditWeights.lean" if weights else "Audit.lean"
+    if weights:
+        target, audit, required = "FourRows.Tower", "AuditWeights.lean", "FourRows.CRT.original_independent"
+    elif gamma:
+        target, audit, required = "FourRows.PiGamma", "AuditGamma.lean", "FourRows.piGamma_original"
+    else:
+        target, audit, required = "FourRows", "Audit.lean", "FourRows.joint_independence"
     names = set(re.findall(r"^#print axioms ([\w.]+)$", (ROOT / audit).read_text(encoding="utf8"), re.M))
-    required = "FourRows.CRT.original_independent" if weights else "FourRows.joint_independence"
     if required not in names:
         raise ValueError("Missing required audit target")
     subprocess.run(["lake", "build", target], cwd=ROOT, check=True)
@@ -66,5 +69,7 @@ if __name__ == "__main__":
     if sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf8")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weights", action="store_true", help="only audit the weight theorem and tower implication")
-    verify(parser.parse_args().weights)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--weights", action="store_true", help="audit the weight theorem and tower implication")
+    scope.add_argument("--gamma", action="store_true", help="audit the closed pi and Gamma subfamily")
+    verify(**vars(parser.parse_args()))
